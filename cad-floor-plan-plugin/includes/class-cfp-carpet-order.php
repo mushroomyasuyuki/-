@@ -923,6 +923,8 @@ class CFP_Carpet_Order {
     private function mark_paid(&$o, $ch) {
         $o['status'] = 'paid';
         $o['paid_at'] = current_time('mysql');
+        // 出荷予定日：工場が回答した納期（営業日）を、お支払いの日から数えた日付（工場の回答がなければ標準の20営業日）
+        $o['ship_plan'] = self::ship_plan($o);
         // 元データと選ばれた案の変換後データは、サーバーに残し、決済完了メールにダウンロードリンクを入れる
         $o['dl_key'] = wp_generate_password(32, false, false);
         $o['dl_expires'] = time() + self::DL_DAYS * DAY_IN_SECONDS;
@@ -1333,6 +1335,93 @@ class CFP_Carpet_Order {
         return $s;
     }
 
+    /** 標準の納期（営業日）。工場の回答がないときの出荷予定日に使う. */
+    const LEAD_DAYS_DEFAULT = 20;
+
+    /** お支払いの日から、工場の回答の営業日（土日・祝日・年末年始を除く）を数えた出荷予定日. */
+    public static function ship_plan($o) {
+        $days = (int) ($o['factory_reply']['days'] ?? 0);
+        $from_reply = $days > 0;
+        if (!$from_reply) {
+            $days = self::LEAD_DAYS_DEFAULT;
+        }
+        $start = substr((string) ($o['paid_at'] ?? ''), 0, 10);
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $start)) {
+            $start = current_time('Y-m-d');
+        }
+        $d = new DateTime($start, new DateTimeZone('UTC'));
+        $n = 0;
+        while ($n < $days) {
+            $d->modify('+1 day');
+            if (self::is_business_day($d)) {
+                $n++;
+            }
+        }
+        return ['date' => $d->format('Y-m-d'), 'days' => $days, 'from_reply' => $from_reply];
+    }
+
+    /** 出荷予定日を「2026年12月25日（金）」の形に. */
+    public static function ship_plan_text($plan) {
+        if (empty($plan['date'])) {
+            return '';
+        }
+        $d = new DateTime($plan['date'], new DateTimeZone('UTC'));
+        $w = ['日', '月', '火', '水', '木', '金', '土'][(int) $d->format('w')];
+        return $d->format('Y年n月j日') . '（' . $w . '）';
+    }
+
+    private static function is_business_day(DateTime $d) {
+        $w = (int) $d->format('w');
+        if ($w === 0 || $w === 6) {
+            return false;
+        }
+        $md = $d->format('m-d');
+        if ($md >= '12-29' || $md <= '01-03') { // 年末年始
+            return false;
+        }
+        return !isset(self::jp_holidays((int) $d->format('Y'))[$d->format('Y-m-d')]);
+    }
+
+    /** 日本の祝日（振替休日・国民の休日を含む）. */
+    private static function jp_holidays($y) {
+        static $cache = [];
+        if (isset($cache[$y])) {
+            return $cache[$y];
+        }
+        $nth_mon = function ($m, $nth) use ($y) {
+            $first = (int) (new DateTime(sprintf('%04d-%02d-01', $y, $m), new DateTimeZone('UTC')))->format('w');
+            $day = 1 + ((8 - $first) % 7) + ($nth - 1) * 7;
+            return sprintf('%04d-%02d-%02d', $y, $m, $day);
+        };
+        $spring = (int) floor(20.8431 + 0.242194 * ($y - 1980) - floor(($y - 1980) / 4));
+        $autumn = (int) floor(23.2488 + 0.242194 * ($y - 1980) - floor(($y - 1980) / 4));
+        $list = [
+            "$y-01-01", $nth_mon(1, 2), "$y-02-11", "$y-02-23", sprintf('%04d-03-%02d', $y, $spring),
+            "$y-04-29", "$y-05-03", "$y-05-04", "$y-05-05", $nth_mon(7, 3), "$y-08-11",
+            $nth_mon(9, 3), sprintf('%04d-09-%02d', $y, $autumn), $nth_mon(10, 2), "$y-11-03", "$y-11-23",
+        ];
+        $h = array_fill_keys($list, true);
+        // 国民の休日（祝日にはさまれた平日）
+        foreach (array_keys($h) as $k) {
+            $next2 = (new DateTime($k, new DateTimeZone('UTC')))->modify('+2 day')->format('Y-m-d');
+            $mid = (new DateTime($k, new DateTimeZone('UTC')))->modify('+1 day');
+            if (isset($h[$next2]) && !isset($h[$mid->format('Y-m-d')]) && (int) $mid->format('w') !== 0) {
+                $h[$mid->format('Y-m-d')] = true;
+            }
+        }
+        // 振替休日（日曜の祝日の次の、祝日でない日）
+        foreach (array_keys($h) as $k) {
+            $d = new DateTime($k, new DateTimeZone('UTC'));
+            if ((int) $d->format('w') === 0) {
+                do {
+                    $d->modify('+1 day');
+                } while (isset($h[$d->format('Y-m-d')]));
+                $h[$d->format('Y-m-d')] = true;
+            }
+        }
+        return $cache[$y] = $h;
+    }
+
     /** ヤマト運輸の荷物の問い合わせページ（送り状番号つき）. */
     private static function tracking_url($no) {
         return 'https://jizen.kuronekoyamato.co.jp/jizen/servlet/crjz.b.NQ0010?id=' . rawurlencode(preg_replace('/\D/', '', (string) $no));
@@ -1569,11 +1658,18 @@ class CFP_Carpet_Order {
             if (empty($o['factory_key'])) {
                 $o['factory_key'] = wp_generate_password(32, false, false);
             }
+            if (empty($o['ship_plan'])) {
+                $o['ship_plan'] = self::ship_plan($o);
+            }
+            $plan = $o['ship_plan'];
+            $paid_day = substr((string) ($o['paid_at'] ?? current_time('mysql')), 0, 10);
             $subject = '【正式発注】カーペット ' . self::no($o) . '（' . (self::MATERIALS[$o['material']] ?? '') . '・' . $o['width'] . '×' . $o['height'] . 'mm）';
             $body = $who . "いつもお世話になっております。\n下記のカーペットを正式に発注いたします。\n\n"
                 . self::spec_lines($o) . "\n使う色（" . count($o['previews'][$o['choice']]['colors']) . '色）：' . implode('、', $o['previews'][$o['choice']]['colors'])
                 . "\n階調表現（誤差拡散）：" . (int) ($o['previews'][$o['choice']]['dither'] ?? 0) . '%'
-                . "\nお届け先：" . self::pref($o['address']) . "\n\n仕上がりの確認用画像を添付します。元データと変換後データは、下のリンクからダウンロードできます。\n\n" . self::download_lines($o)
+                . "\nお届け先：" . self::pref($o['address'])
+                . "\n\n出荷予定日：" . self::ship_plan_text($plan) . '（' . ($plan['from_reply'] ? 'ご回答いただいた納期 ' : '標準の納期 ') . (int) $plan['days'] . '営業日を、お支払いの日（' . wp_date('Y年n月j日', strtotime($paid_day . ' 00:00:00 UTC'), new DateTimeZone('UTC')) . '）から数えました。土日・祝日・年末年始は除いています）'
+                . "\n\n仕上がりの確認用画像を添付します。元データと変換後データは、下のリンクからダウンロードできます。\n\n" . self::download_lines($o)
                 . "\n\n▼ 発送したら、こちらのページから送り状番号（出荷番号）を入れて「発送済み」にしてください（お客様へ発送のお知らせが届きます）：\n" . self::factory_url($o);
             $files = [self::path($o, 'preview_' . $o['choice'])];
         }
