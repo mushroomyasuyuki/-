@@ -516,6 +516,7 @@
   const state = {
     date: todayStr(),
     calMonth: "", // 月間カレンダーで表示している月(YYYY-MM)。空なら表示中の日付の月
+    calHideDone: (function () { try { return localStorage.getItem("chorei_cal_hide_done") === "1"; } catch (e) { return false; } })(), // カレンダーの終了案件(完了・キャンセル)を消すか
     records: [], scheduleRecords: [], loading: true, scheduleLoading: true, errorMsg: "" , activeTab: "営業", unreadStaffIds: [],
     allRecords: [], allScheduleRecords: [], // 「終了していない業務」用: 日付を問わない全件
     detailId: null, // 案件の詳細ウィンドウで開いている案件(日報の案件はid、進捗ページの案件は "s"+id)
@@ -607,6 +608,11 @@
       const parts = ym.split("-").map(Number);
       const d = new Date(parts[0], parts[1] - 1 + delta, 1);
       state.calMonth = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+      render();
+    },
+    toggleCalHideDone() {
+      state.calHideDone = !state.calHideDone;
+      try { localStorage.setItem("chorei_cal_hide_done", state.calHideDone ? "1" : "0"); } catch (e) {}
       render();
     },
     calPick(dateStr) { state.date = dateStr; state.calMonth = ""; loadData(); },
@@ -806,6 +812,12 @@
       const progress = t.progress === undefined || t.progress === null ? 0 : t.progress;
       pushEvent("s" + t.id, t.staffId, t.staffName || "", (progress >= 100 ? "✓" : "") + "進捗ページ", t.date, t.dueDate, progress >= 100 ? "完了" : "予定", t.dept);
     });
+    // 「終了案件を消す」がオンのときは、完了・キャンセルの案件の帯を出さない。
+    if (state.calHideDone) {
+      for (let i = events.length - 1; i >= 0; i--) {
+        if (events[i].status === "完了" || events[i].status === "キャンセル") { events.splice(i, 1); }
+      }
+    }
     // 部門の順 → 従業員の順 → 開始日(同じ開始日なら期間の長い順)
     events.sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, "ja") || a.start.localeCompare(b.start) || b.end.localeCompare(a.end));
     const today = new Date();
@@ -869,7 +881,10 @@
           <div class="cal-head">
             <button type="button" class="cal-nav" onclick="__chorei.calMove(-1)">‹ 前月</button>
             <h3>${y}年${m}月 全体カレンダー</h3>
-            <button type="button" class="cal-nav" onclick="__chorei.calMove(1)">次月 ›</button>
+            <span style="display:flex;gap:6px;">
+              <button type="button" class="cal-nav" onclick="__chorei.toggleCalHideDone()" title="完了・キャンセルした案件の帯を、カレンダーから消したり、出したりします">${state.calHideDone ? "終了案件を表示する" : "終了案件を消す"}</button>
+              <button type="button" class="cal-nav" onclick="__chorei.calMove(1)">次月 ›</button>
+            </span>
           </div>
           <div class="cal-weekdays">${dowHtml}</div>
           ${weeksHtml}
