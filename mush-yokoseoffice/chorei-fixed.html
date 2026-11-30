@@ -375,7 +375,8 @@
     #chorei-app .due-label { font-size: 8px; }
     #chorei-app .dept-head { padding: 3px 6px; font-size: 10px; }
     #chorei-app .staff-block { padding: 2px 6px; }
-    #chorei-app .rec-row { font-size: 9px; padding: 0.5px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* 長い案件名は「…」で切らず、折り返して全文を印刷する */
+    #chorei-app .rec-row { font-size: 9px; padding: 0.5px 0; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.25; }
     #chorei-app .detail-overlay, #chorei-app .lightbox-overlay { display: none !important; }
     #chorei-app .rec-days { font-size: 8px; padding: 0 3px; margin: 0 3px; }
     #chorei-app .print-hide { display: none !important; }
