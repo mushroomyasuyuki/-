@@ -221,6 +221,12 @@
   #chorei-app .staff-name.submitted { color: #1d4ed8; }
   #chorei-app .chat-mark { color: #f59e0b; }
   #chorei-app .rec-row { font-size: 12.5px; color: #475569; padding: 3px 0; border-left: 3px solid var(--plan); padding-left: 8px; margin-bottom: 3px; white-space: normal; overflow-wrap: anywhere; line-height: 1.4; }
+  /* 画面では、1つの案件を1行に収める(長い案件名は「…」で省略。全文はクリックした詳細・マウスを載せた表示で見られる)。状態・日数のタグは右端に残す */
+  @media screen {
+    #chorei-app .rec-row { display: flex; align-items: center; white-space: nowrap; overflow: hidden; }
+    #chorei-app .rec-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #chorei-app .rec-row .rec-time, #chorei-app .rec-row .rec-days, #chorei-app .rec-row .rec-tag { flex: none; }
+  }
   #chorei-app .rec-row.status-進行中 { border-left-color: var(--progress); }
   #chorei-app .rec-row.status-完了 { border-left-color: var(--done); }
   #chorei-app .rec-row.status-繰越 { border-left-color: var(--carry); }
@@ -1009,7 +1015,7 @@
           const outTag = (r.isOutside ? `<span class="rec-tag out">${r.area}・${r.travelType}</span>` : "") + flagTagsHtml(r);
           const days = dayCountText(r.date, r.dueDate, r.totalDays, r.currentDay, state.date);
           const daysTag = days ? `<span class="rec-days">${days}</span>` : "";
-          return `<div class="rec-row status-${r.status}" onclick="__chorei.openDetail('${r.id}')">${time}${label}${daysTag}<span class="rec-tag status-${r.status}">${r.status}</span>${outTag}</div>`;
+          return `<div class="rec-row status-${r.status}" onclick="__chorei.openDetail('${r.id}')">${time}<span class="rec-label" title="${escapeHtml(label)}">${label}</span>${daysTag}<span class="rec-tag status-${r.status}">${r.status}</span>${outTag}</div>`;
         }).join("");
         const schedRows = schedTasks.map(t => {
           const progress = t.progress ?? 0;
@@ -1018,11 +1024,11 @@
           const time = (t.start || t.end) ? `<span class="rec-time">${timeRangeText(t.start, t.end, "-")}</span>` : "";
           const sdays = dayCountText(t.date, t.dueDate, 0, 0, state.date);
           const sdaysTag = sdays ? `<span class="rec-days">${sdays}</span>` : "";
-          return `<div class="rec-row status-${statusText}" onclick="__chorei.openDetail('s${t.id}')">${time}${label}${sdaysTag}<span class="rec-tag status-${statusText}">${statusText}</span></div>`;
+          return `<div class="rec-row status-${statusText}" onclick="__chorei.openDetail('s${t.id}')">${time}<span class="rec-label" title="${escapeHtml(label)}">${label}</span>${sdaysTag}<span class="rec-tag status-${statusText}">${statusText}</span></div>`;
         }).join("");
         const shownIds = new Set([...recs.map(r => r.id), ...schedTasks.map(t => "s" + t.id)]);
         const copies = (unfinishedByStaff[s.id] || []).filter(u => !shownIds.has(u.recId));
-        const copyRows = copies.map((u, i) => `<div class="rec-row rec-copy status-${u.statusText}${i >= PRINT_COPY_MAX ? " print-hide" : ""}" onclick="__chorei.openDetail('${u.recId}')">${u.label}${u.days ? `<span class="rec-days">${u.days}</span>` : ""}<span class="rec-tag status-${u.statusText}">${u.statusText}</span>${u.dueDate ? `<span class="rec-time">〜${dateLabel(u.dueDate)}</span>` : ""}</div>`).join("");
+        const copyRows = copies.map((u, i) => `<div class="rec-row rec-copy status-${u.statusText}${i >= PRINT_COPY_MAX ? " print-hide" : ""}" onclick="__chorei.openDetail('${u.recId}')"><span class="rec-label" title="${escapeHtml(u.label)}">${u.label}</span>${u.days ? `<span class="rec-days">${u.days}</span>` : ""}<span class="rec-tag status-${u.statusText}">${u.statusText}</span>${u.dueDate ? `<span class="rec-time">〜${dateLabel(u.dueDate)}</span>` : ""}</div>`).join("");
         const copyHtml = copies.length > 0 ? `<div class="rec-copy-head">終了していない業務(${copies.length}件)</div>${copyRows}${copies.length > PRINT_COPY_MAX ? `<div class="print-only print-more">…他${copies.length - PRINT_COPY_MAX}件</div>` : ""}` : "";
         const hasUnreadChat = state.unreadStaffIds.includes(s.id);
         const unreadMark = hasUnreadChat ? `<span class="chat-mark" title="管理者から未読メッセージがあります">★</span> ` : "";
