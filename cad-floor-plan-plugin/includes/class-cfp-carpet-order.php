@@ -25,7 +25,8 @@ class CFP_Carpet_Order {
     const MAX_UPLOAD = 30 * 1024 * 1024;
     const RATE_PER_HOUR = 10;
     const TAX_RATE = 0.10;
-    const PRICE_PER_COLOR = 35000;
+    const PRICE_PER_COLOR = 10000; // オプションカラー（OP-xx）1色の値段（税別）
+    const PRICE_CUSTOM_COLOR = 35000; // パレットにない特注カラー1色の値段（税別）
     const FREE_OP = ['OP-03', 'OP-05']; // オプション色のうち無償の色
     // HPの初期（旧パレット）の色。特許ページの FREE_PALETTE・OP_PALETTE_RAW と同じ
     /** The name of a preview case (A案／B案／C案…). A case whose colours were chosen by hand gets its own name. */
@@ -615,7 +616,7 @@ class CFP_Carpet_Order {
             . $row('ホームページ', $url, true)
             . $row('製造', $s['company_name'])
             . $row('販売価格', 'ご注文ページの価格表と、プレビューでお選びいただく案の金額（税込・送料込み）')
-            . $row('商品代金以外の費用', '送料（1箱あたり：本州 2,000円／北海道・四国・九州 2,500円／沖縄 5,500円・税別）、有償オプションカラー（1色 35,000円・税別）')
+            . $row('商品代金以外の費用', '送料（1箱あたり：本州 2,000円／北海道・四国・九州 2,500円／沖縄 5,500円・税別）、有償オプションカラー（1色 10,000円・税別）、特注カラー（パレットにない色：1色 35,000円・税別）')
             . $row('お支払い方法', 'クレジットカード（PAY.JP）')
             . $row('お支払い時期', 'プレビューの案をお選びいただいた後、ご注文時にお支払いいただきます')
             . $row('お届け時期', 'お支払い確定後、約2週間で発送します（季節により変動します）。正確な納期（出荷日）は、データサンプル（プレビュー）をお送りするときにお伝えします')
@@ -1530,7 +1531,7 @@ class CFP_Carpet_Order {
         $p = self::price($o['material'], $o['width'], $o['height'], $o['region'], []);
         $body = $o['name'] . " 様\n\nカーペットのご注文を受け付けました。ありがとうございます。\n\n担当者が、いただいたデザインをカーペットで使える色に変換したプレビュー（色の使い方の違う案）を作成し、あらためてメールでお送りします。プレビューをご確認のうえ、ご希望の案を選んでお支払いいただくと、正式なご注文になります。\n\n"
             . self::spec_lines($o)
-            . "\n\n概算（オプションカラーを使わない場合）：" . number_format($p['total']) . "円（税込・送料込み）\n※有償のオプションカラーを使う案では、1色につき" . number_format(self::PRICE_PER_COLOR) . "円（税別）が加わります。\n\n" . self::customer_lines($o);
+            . "\n\n概算（オプションカラーを使わない場合）：" . number_format($p['total']) . "円（税込・送料込み）\n※有償のオプションカラーを使う案では、1色につき" . number_format(self::PRICE_PER_COLOR) . "円（税別）が加わります。パレットにない特注カラーは1色" . number_format(self::PRICE_CUSTOM_COLOR) . "円（税別）です。\n\n" . self::customer_lines($o);
         return self::mail_customer($o, '【ご注文（仮） ' . self::no($o) . '】ご注文（仮）を受け付けました', $body);
     }
 

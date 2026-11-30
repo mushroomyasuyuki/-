@@ -322,8 +322,8 @@
 
     <!-- ▼ オプションカラーパレット用セクション ▼ -->
     <div class="palette-box cc-pal-compact" style="border-color:#22c55e;">
-      <label style="color:#4ade80;">2. オプションカラーパレット（特注カラー・オリジナル配色／OP-01 〜 OP-30 ※OP-03・05を除く）</label>
-      <small>※<strong>オプションカラー（特注カラー・オリジナル配色）は有償</strong>です。1回のご注文につき1色 <strong>¥35,000</strong>（面積に関係なく定額）で加算されます（<strong>10㎡以上はオプションカラー3色まで無料！</strong>）。</small>
+      <label style="color:#4ade80;">2. オプションカラーパレット（有償／OP-01 〜 OP-30 ※OP-03・05を除く）</label>
+      <small>※<strong>オプションカラーは有償</strong>です。1回のご注文につき1色 <strong>¥10,000</strong>（税別・面積に関係なく定額）で加算されます（<strong>10㎡以上はオプションカラー3色まで無料！</strong>）。パレットにない色をお作りする<strong>特注カラー（オリジナル配色）は1色 ¥35,000</strong>（税別）です。</small>
       <div class="palette-controls">
         <button type="button" id="cc-btn-op-clear" class="btn-chip-action">すべて解除</button>
       </div>
@@ -392,8 +392,8 @@
     </div>
 
     <div class="palette-box" style="margin-top:20px; border-color:#3b82f6;">
-      <label style="color:#60a5fa;">2. オプションカラーパレット（特注カラー・オリジナル配色／OP-01 〜 OP-30 ※OP-03・05を除く）</label>
-      <small>※<strong>オプションカラー（特注カラー・オリジナル配色）は有償</strong>です。1回のご注文につき1色¥35,000。こちらは壁紙シミュレーション用の色見本です（実際の壁紙製品としての注文機能は含みません）。</small>
+      <label style="color:#60a5fa;">2. オプションカラーパレット（有償／OP-01 〜 OP-30 ※OP-03・05を除く）</label>
+      <small>※<strong>オプションカラーは有償</strong>です。1回のご注文につき1色¥10,000（税別）。パレットにない特注カラー（オリジナル配色）は1色¥35,000（税別）。こちらは壁紙シミュレーション用の色見本です（実際の壁紙製品としての注文機能は含みません）。</small>
       <div class="palette-controls">
         <button type="button" id="cw-btn-op-clear" class="btn-chip-action">すべて解除</button>
       </div>
@@ -523,8 +523,8 @@
 <li>使用色については、最大16色の組合せの範囲にて、以下より選択となります
 <ul>
 <li>無償カラー16色</li>
-<li>有償オプションカラー30色（別途見積）※OP-03・OP-5は無償適用</li>
-<li>有償特注色（別途見積）</li>
+<li>有償オプションカラー30色（1色 10,000円・税別）※OP-03・OP-5は無償適用</li>
+<li>有償特注色（1色 35,000円・税別）</li>
 </ul></li>
 <li>納入仕様は、カット・ループともに500mm角仕上げを標準とします（変則サイズへのカット加工も可：別途見積）</li>
 </ul>
@@ -689,34 +689,34 @@
   ];
 
   const OP_PALETTE_RAW = [
-    { rgb: [252, 195, 222], name: 'OP-01', price: 35000 },
-    { rgb: [245, 161, 199], name: 'OP-02', price: 35000 },
-    { rgb: [207, 40, 132],  name: 'OP-04', price: 35000 },
-    { rgb: [243, 167, 49], name: 'OP-06', price: 35000 },
-    { rgb: [240, 129, 14], name: 'OP-07', price: 35000 },
-    { rgb: [118, 47, 21],  name: 'OP-08', price: 35000 },
-    { rgb: [171, 29, 34],   name: 'OP-09', price: 35000 },
-    { rgb: [98, 0, 2],      name: 'OP-10', price: 35000 },
-    { rgb: [255, 250, 194], name: 'OP-11', price: 35000 },
-    { rgb: [255, 233, 140], name: 'OP-12', price: 35000 },
-    { rgb: [170, 195, 81],  name: 'OP-13', price: 35000 },
-    { rgb: [118, 157, 65],  name: 'OP-14', price: 35000 },
-    { rgb: [87, 139, 51],   name: 'OP-15', price: 35000 },
-    { rgb: [190, 233, 239], name: 'OP-16', price: 35000 },
-    { rgb: [0, 176, 206],   name: 'OP-17', price: 35000 },
-    { rgb: [0, 113, 140],   name: 'OP-18', price: 35000 },
-    { rgb: [11, 49, 143],   name: 'OP-19', price: 35000 },
-    { rgb: [36, 55, 78],    name: 'OP-20', price: 35000 },
-    { rgb: [139, 92, 163],  name: 'OP-21', price: 35000 },
-    { rgb: [99, 50, 125],   name: 'OP-22', price: 35000 },
-    { rgb: [69, 37, 102],   name: 'OP-23', price: 35000 },
-    { rgb: [50, 65, 37],    name: 'OP-24', price: 35000 },
-    { rgb: [0, 54, 45],     name: 'OP-25', price: 35000 },
-    { rgb: [192, 135, 65],  name: 'OP-26', price: 35000 },
-    { rgb: [153, 83, 37],   name: 'OP-27', price: 35000 },
-    { rgb: [85, 46, 33],    name: 'OP-28', price: 35000 },
-    { rgb: [43, 10, 5],     name: 'OP-29', price: 35000 },
-    { rgb: [247, 247, 247], name: 'OP-30', price: 35000 }
+    { rgb: [252, 195, 222], name: 'OP-01', price: 10000 },
+    { rgb: [245, 161, 199], name: 'OP-02', price: 10000 },
+    { rgb: [207, 40, 132],  name: 'OP-04', price: 10000 },
+    { rgb: [243, 167, 49], name: 'OP-06', price: 10000 },
+    { rgb: [240, 129, 14], name: 'OP-07', price: 10000 },
+    { rgb: [118, 47, 21],  name: 'OP-08', price: 10000 },
+    { rgb: [171, 29, 34],   name: 'OP-09', price: 10000 },
+    { rgb: [98, 0, 2],      name: 'OP-10', price: 10000 },
+    { rgb: [255, 250, 194], name: 'OP-11', price: 10000 },
+    { rgb: [255, 233, 140], name: 'OP-12', price: 10000 },
+    { rgb: [170, 195, 81],  name: 'OP-13', price: 10000 },
+    { rgb: [118, 157, 65],  name: 'OP-14', price: 10000 },
+    { rgb: [87, 139, 51],   name: 'OP-15', price: 10000 },
+    { rgb: [190, 233, 239], name: 'OP-16', price: 10000 },
+    { rgb: [0, 176, 206],   name: 'OP-17', price: 10000 },
+    { rgb: [0, 113, 140],   name: 'OP-18', price: 10000 },
+    { rgb: [11, 49, 143],   name: 'OP-19', price: 10000 },
+    { rgb: [36, 55, 78],    name: 'OP-20', price: 10000 },
+    { rgb: [139, 92, 163],  name: 'OP-21', price: 10000 },
+    { rgb: [99, 50, 125],   name: 'OP-22', price: 10000 },
+    { rgb: [69, 37, 102],   name: 'OP-23', price: 10000 },
+    { rgb: [50, 65, 37],    name: 'OP-24', price: 10000 },
+    { rgb: [0, 54, 45],     name: 'OP-25', price: 10000 },
+    { rgb: [192, 135, 65],  name: 'OP-26', price: 10000 },
+    { rgb: [153, 83, 37],   name: 'OP-27', price: 10000 },
+    { rgb: [85, 46, 33],    name: 'OP-28', price: 10000 },
+    { rgb: [43, 10, 5],     name: 'OP-29', price: 10000 },
+    { rgb: [247, 247, 247], name: 'OP-30', price: 10000 }
   ];
 
   const ALL_COLORS = [
@@ -819,8 +819,8 @@
     let paidCount = paidCols.length;
     let freeLimit = (area >= 10.0) ? 3 : 0;
     let chargeableCount = Math.max(0, paidCount - freeLimit);
-    // オプションカラーは「1回のご注文で1色につき¥35,000」の定額（面積には比例しない）
-    const PRICE_PER_COLOR = 35000;
+    // オプションカラーは「1回のご注文で1色につき¥10,000」の定額（面積には比例しない）
+    const PRICE_PER_COLOR = 10000;
     let totalOpAdd = chargeableCount * PRICE_PER_COLOR;
     return {
       cost: Math.round(totalOpAdd),
@@ -867,8 +867,8 @@
     if ($('cc-material-name')) $('cc-material-name').textContent = materialName + ' (500x500mm / ¥' + unitPrice.toLocaleString() + '/m² 税別・税込¥' + unitPriceTax.toLocaleString() + '/m²)';
 
     const opInfo = getOptionCost(area);
-    let opText = '¥' + opInfo.cost.toLocaleString() + ' (有料特注色 ' + opInfo.paidCount + '色';
-    if (opInfo.freeApplied > 0) opText += ' / 10㎡以上適用・特注3色無料特典適用中';
+    let opText = '¥' + opInfo.cost.toLocaleString() + ' (有料オプション色 ' + opInfo.paidCount + '色';
+    if (opInfo.freeApplied > 0) opText += ' / 10㎡以上適用・オプション3色無料特典適用中';
     opText += ')';
     if ($('cc-op-cost')) $('cc-op-cost').textContent = opText;
 
@@ -936,7 +936,7 @@
         const chip = document.createElement('div');
         chip.className = 'palette-select-chip op-chip';
         chip.style.backgroundColor = `rgb(${op.rgb[0]},${op.rgb[1]},${op.rgb[2]})`;
-        chip.title = op.name + ' (特注: 1回の注文につき¥35,000)';
+        chip.title = op.name + ' (オプション: 1回の注文につき¥10,000・税別)';
         chip.textContent = op.name;
 
         chip.addEventListener('click', () => {
