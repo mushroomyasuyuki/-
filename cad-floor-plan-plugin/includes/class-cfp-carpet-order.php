@@ -663,7 +663,7 @@ class CFP_Carpet_Order {
             'name' => $o['name'], 'material' => self::MATERIALS[$o['material']] ?? $o['material'],
             'width' => $o['width'], 'height' => $o['height'], 'region' => self::REGIONS[$o['region']][0] ?? '',
             'variants' => $vars, 'message' => $o['preview_message'] ?? '', 'choice' => $o['choice'] ?? '',
-            'amount' => $o['amount'] ?? 0, 'lead_time' => $o['lead_time'] ?? '',
+            'amount' => $o['amount'] ?? 0, 'lead_time' => $o['lead_time'] ?? '', 'ship_date' => ($o['status'] === 'paid' && !empty($o['ship_plan'])) ? self::ship_plan_text($o['ship_plan']) : '',
             'shipped' => !empty($o['shipped']) ? ['date' => $o['shipped']['date'], 'tracking' => $o['shipped']['tracking'], 'url' => self::tracking_url($o['shipped']['tracking'])] : null,
         ];
     }
@@ -970,14 +970,20 @@ class CFP_Carpet_Order {
         } catch (\Throwable $e) {
             self::log($o, '領収書を作れませんでした：' . $e->getMessage());
         }
+        if (empty($o['ship_plan'])) {
+            $o['ship_plan'] = self::ship_plan($o);
+        }
+        // お客様へ：工場の回答（なければ標準の20営業日）から数えた出荷予定日
+        $ship_line = '出荷予定日：' . self::ship_plan_text($o['ship_plan']) . 'ごろ（お支払いの日から約' . (int) $o['ship_plan']['days'] . '営業日。時期により納期は前後します）'
+            . "\nお届けは、出荷日の翌日〜数日後です（地域により異なります）。";
         self::save($o);
         $p = $o['price'];
         $lines = self::spec_lines($o) . "\n選んだ案：" . self::vlabel($o, $o['choice']) . "\n使う色：" . implode('、', $o['previews'][$o['choice']]['colors'])
             . "\n階調表現（誤差拡散）：" . (int) ($o['previews'][$o['choice']]['dither'] ?? ($o['dither'] ?? 0)) . '%'
             . "\nお支払い金額：" . number_format($p['total']) . "円（税込・うち消費税 " . number_format($p['tax']) . "円）"
             . (self::settings()['company_invoice'] !== '' ? "\n" . self::settings()['company_name'] . "（適格請求書発行事業者登録番号：" . self::settings()['company_invoice'] . "）" : '');
-        self::mail_customer($o, '【ご注文 ' . self::no($o) . '】お支払いが完了しました（正式ご注文）', $o['name'] . " 様\n\nお支払いを確認しました。正式にご注文を承りました。製作に入り、発送の準備ができましたらご連絡いたします。" . (!empty($o['lead_time']) ? "\n納期（出荷日）：お支払い確定後、" . $o['lead_time'] . "で発送します（時期により納期は前後します）。" : '') . "\n\n" . $lines . "\n\n※ご注文（発注）後3日以内は無償でキャンセルを承ります。それ以降のキャンセルはお受けできません。" . (!empty($o['receipt']) && $receipt !== '' ? "\n\n領収書（PDF）を添付いたします（領収書番号：" . $o['receipt_no'] . "）。" : ''), array_filter([self::path($o, 'preview_' . $o['choice']), !empty($o['receipt']) ? $receipt : '']));
-        self::mail_admin($o, '【カーペット注文 ' . self::no($o) . '】決済完了（正式発注）', "決済が完了しました。\n\n" . $lines . "\nPAY.JP 支払いID：" . $o['charge_id'] . "\n\n" . self::download_lines($o) . "\n\n" . self::customer_lines($o));
+        self::mail_customer($o, '【ご注文 ' . self::no($o) . '】お支払いが完了しました（正式ご注文）', $o['name'] . " 様\n\nお支払いを確認しました。正式にご注文を承りました。製作に入り、発送の準備ができましたらご連絡いたします。" . "\n" . $ship_line . "\n\n" . $lines . "\n\n※ご注文（発注）後3日以内は無償でキャンセルを承ります。それ以降のキャンセルはお受けできません。" . (!empty($o['receipt']) && $receipt !== '' ? "\n\n領収書（PDF）を添付いたします（領収書番号：" . $o['receipt_no'] . "）。" : ''), array_filter([self::path($o, 'preview_' . $o['choice']), !empty($o['receipt']) ? $receipt : '']));
+        self::mail_admin($o, '【カーペット注文 ' . self::no($o) . '】決済完了（正式発注）', "決済が完了しました。\n\n" . $ship_line . "\n\n" . $lines . "\nPAY.JP 支払いID：" . $o['charge_id'] . "\n\n" . self::download_lines($o) . "\n\n" . self::customer_lines($o));
         if (!empty(self::settings()['factory_on_paid'])) {
             self::mail_factory($o, 'order');
         }
