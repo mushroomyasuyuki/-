@@ -619,6 +619,7 @@
     login: { staffId: "", password: "", error: "", loading: false }, // ログイン画面の入力状態
     dm: { threads: [], withId: "", messages: [], loading: false, input: "", sending: false, error: "" }, // 従業員同士の個別チャット
     calendar: { month: monthStrOf(dateStrOffset(0)), records: [], loading: false, sendingReport: false, reportMsg: "" }, // 月間カレンダー
+    calendarHideDone: true, // カレンダーの終了案件(完了・キャンセル)を消すか。ページを開いたときは消した状態(ボタンで表示に切り替えられる)
     calendarScope: "self", // "self"=自分の予定だけ / "all"=全員の予定(他の人の代理登録もできる) / "staff"=選んだ従業員1人の予定
     companyHolidays: null, // 自社情報の定休曜日(weekly: 0=日〜6=土)と休日(dates: "YYYY-MM-DD")。取得前はnull
     calendarStaffId: "",  // calendarScope==="staff" のときに表示する従業員のID
@@ -1443,6 +1444,7 @@
     closeLightbox() { state.lightboxUrl = null; render(); },
     updateRecordStatus(day, id, status) { updateRecordStatus(day, id, status); },
     toggleRecordFlag(day, id, key, val) { toggleRecordFlag(day, id, key, val); },
+    toggleCalendarHideDone() { state.calendarHideDone = !state.calendarHideDone; render(); },
     addPendingImages(day, input) {
       const f = state.forms[day];
       const files = Array.from(input.files || []);
@@ -1971,7 +1973,11 @@
     deptOrder.forEach((dn, di) => {
       STAFF.filter(st => st.dept === dn).forEach((st, i) => { staffOrder[st.id] = di * 1000 + i; });
     });
-    const events = state.calendar.records.map(r => {
+    // 「終了案件を消す」がオンのときは、完了・キャンセルの案件の帯を出さない。
+    const calRecords = state.calendarHideDone
+      ? state.calendar.records.filter(r => r.status !== "完了" && r.status !== "キャンセル")
+      : state.calendar.records;
+    const events = calRecords.map(r => {
       const start = r.date > monthStart ? r.date : monthStart;
       let end = (r.dueDate && r.dueDate >= r.date) ? r.dueDate : r.date;
       if (end > monthEnd) end = monthEnd;
@@ -2068,7 +2074,10 @@
         </div>
         <div class="cal-nav">
           <button type="button" onclick="__nippo.changeMonth(-1)">‹ 前月</button>
-          <div class="cal-month-label">${y}年${m}月</div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;">
+            <div class="cal-month-label">${y}年${m}月</div>
+            <button type="button" onclick="__nippo.toggleCalendarHideDone()" title="完了・キャンセルした案件の帯を、カレンダーから消したり、出したりします">${state.calendarHideDone ? "終了案件を表示する" : "終了案件を消す"}</button>
+          </div>
           <button type="button" onclick="__nippo.changeMonth(1)">次月 ›</button>
         </div>
         <div class="cal-weekdays-header">${weekdaysHtml}</div>
