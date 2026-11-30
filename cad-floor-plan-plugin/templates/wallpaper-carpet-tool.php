@@ -93,7 +93,7 @@
     <h2 class="section-title-dark">ご注文の流れ</h2>
     <div class="step-flow-grid">
       <div class="step-box"><div class="step-badge">STEP 01</div><div class="step-icon">📐</div><div class="step-title">仕様・サイズの入力</div><div class="step-desc">パイル形状（カット／ループ）とお届け先地域を選択し、制作ご希望のミリ単位サイズを入力します。</div></div><div class="step-arrow">➔</div>
-      <div class="step-box"><div class="step-badge">STEP 02</div><div class="step-icon">🎨</div><div class="step-title">データ入稿 ＆ 減色確認</div><div class="step-desc">デザイン画像をアップロード。自動で25.4 DPI換算とカラーパレットによる減色処理を行います。</div></div><div class="step-arrow">➔</div>
+      <div class="step-box"><div class="step-badge">STEP 02</div><div class="step-icon">🎨</div><div class="step-title">データ入稿 ＆ 減色確認</div><div class="step-desc">デザイン画像（JPEG・PNG・PSD・AI など）をアップロード。自動で25.4 DPI換算とカラーパレットによる減色処理を行います。</div></div><div class="step-arrow">➔</div>
       <div class="step-box"><div class="step-badge">STEP 03</div><div class="step-icon">📩</div><div class="step-title">お見積もり確認・メール送信</div><div class="step-desc">自動計算された金額と納期目安を確認し、ご注文者様情報を入力して送信ボタンを押します（ここで決済確定となります）。</div></div><div class="step-arrow">➔</div>
       <div class="step-box highlight-step"><div class="step-badge">STEP 04</div><div class="step-icon">🏭</div><div class="step-title">印刷・出荷</div><div class="step-desc">印刷・出荷いたします。標準納期：デザイン確定から20営業日〜（時期により納期は前後します。デザイン・サイズによっても変わります。お急ぎの場合は必ず事前に納期をお問い合わせください）。</div></div>
     </div>
@@ -282,7 +282,7 @@
     <div class="file-box">
       <label for="cc-file" style="color:#4ade80;">① カーペット用デザイン画像の選択（JPEG / PNG / GIF / WebP / PSD / AI）</label>
       <input type="file" id="cc-file" accept="image/*,.psd,.psb,.ai">
-      <div class="file-note">※上の枠内をクリックして画像ファイルを選択してください。お見積り・PSD保存・ご注文はこちらのデザインが対象になります。<br>※元データの解像度が粗い（画素が少ない）場合、文字やラインが潰れてしまう場合がございます。<br>※目安として、10cm角のサイズで画数の多い漢字が表現できる程度の解像度をご用意いただくと安心です。</div>
+      <div class="file-note">※上の枠内をクリックして画像ファイルを選択してください。お見積り・PSD保存・ご注文はこちらのデザインが対象になります。<br>※PSD・AI でもご入稿いただけます（PSD は「互換性を優先」をオンにして保存、AI は「PDF 互換ファイルを作成」にチェックを入れて保存し、文字をアウトライン化してください）。ご注文のときは、元のファイルも一緒にお送りします。<br>※<strong>{{CFP_UPLOAD_HELP}}</strong><br>※元データの解像度が粗い（画素が少ない）場合、文字やラインが潰れてしまう場合がございます。<br>※目安として、10cm角のサイズで画数の多い漢字が表現できる程度の解像度をご用意いただくと安心です。</div>
     </div>
 
     <!-- 階調表現の値の入れ物（画面には出さない。3つの変換の上のスライダー cc-dither2 で操作する） -->
@@ -357,7 +357,7 @@
     <div class="file-box">
       <label for="cw-file" style="color:#60a5fa;">壁紙用デザイン画像の選択（JPEG / PNG / GIF / WebP / PSD / AI）</label>
       <input type="file" id="cw-file" accept="image/*,.psd,.psb,.ai">
-      <div class="file-note">※カーペットとは別の柄を壁紙シミュレーションに使いたい場合はこちらにアップロードしてください。<br>※元データの解像度が粗い（画素が少ない）場合、文字やラインが潰れてしまう場合がございます。<br>※目安として、10cm角のサイズで画数の多い漢字が表現できる程度の解像度をご用意いただくと安心です。</div>
+      <div class="file-note">※カーペットとは別の柄を壁紙シミュレーションに使いたい場合はこちらにアップロードしてください。<br>※PSD・AI でもご入稿いただけます。<strong>{{CFP_UPLOAD_HELP}}</strong><br>※元データの解像度が粗い（画素が少ない）場合、文字やラインが潰れてしまう場合がございます。<br>※目安として、10cm角のサイズで画数の多い漢字が表現できる程度の解像度をご用意いただくと安心です。</div>
     </div>
 
     <div class="dither-box cw-reduce-box">
@@ -1262,13 +1262,13 @@
     CFPDesignFile.toImage(file).then((r) => {
       onStatus('ok', '✅ ' + (r.kind === 'ai' ? 'AI' : 'PSD') + ' ファイルを画像にしました（' + r.width + '×' + r.height + 'px）' + r.note);
       onImage(r.file);
-    }).catch((e) => onStatus('err', '❌ ' + e.message));
+    }).catch((e) => onStatus('err', '❌ ' + e.message + ' ファイルサイズが大きい場合や、入稿できない場合はお問い合わせください。'));
     return true;
   }
 
-  function handleWallFile(file, done) {
+  function handleWallFile(file, done, src) {
     if (!file) return;
-    if (viaDesignFile(file, (f) => handleWallFile(f, done), (t, m) => setWallStatus(m))) return;
+    if (viaDesignFile(file, (f) => handleWallFile(f, done, file), (t, m) => setWallStatus(m))) return;
     setWallStatus('画像を読み込んでいます... ' + file.name);
 
     const objectUrl = URL.createObjectURL(file);
@@ -1277,6 +1277,7 @@
     img.onload = function () {
       cwState.loadedImg = img;
       cwState.file = file; // 印刷用ZIPに「元データ」として入れる
+      cwState.sourceFile = src || null; // PSD・AI で入稿したときの元のファイル（ご注文で一緒に送る）
       updateWallCanvas();
       if (typeof done === 'function') done();
       URL.revokeObjectURL(objectUrl);
@@ -1369,9 +1370,9 @@
     reprocessReduction();
   }
 
-  function handleFile(file, done) {
+  function handleFile(file, done, src) {
     if (!file) return;
-    if (viaDesignFile(file, (f) => handleFile(f, done), (t, m) => { setStatus(t === 'info' ? '' : t, t === 'info' ? '' : m); debug(m, t === 'err'); })) return;
+    if (viaDesignFile(file, (f) => handleFile(f, done, file), (t, m) => { setStatus(t === 'info' ? '' : t, t === 'info' ? '' : m); debug(m, t === 'err'); })) return;
     debug('【ファイル読込中】 ' + file.name);
     setStatus('', '');
 
@@ -1383,6 +1384,7 @@
       setStatus('ok', '✅ 画像の読み込み・プレビュー描画が完了しました');
       state.loadedImg = img;
       state.file = file; // 途中保存で保存する元画像
+      state.sourceFile = src || null; // PSD・AI で入稿したときの元のファイル（ご注文で一緒に送る）
       state.protect = []; // 守る色は画像ごと
       if (state.resetOrigZoom) state.resetOrigZoom();
       if ($('cc-protect-list')) $('cc-protect-list').innerHTML = '';
@@ -4157,6 +4159,13 @@
         uploadTasks.push(DOMailer.uploadDesignFile(wallOriginalBlob, wallOriginalFileName));
         uploadTasks.push(DOMailer.uploadDesignFile(wallReducedBlob, wallReducedFileName));
       }
+      // PSD・AI で入稿したときは、お客様のファイルそのもの（入稿データ）も送る
+      const srcExt = (f) => (/\.([a-z0-9]+)$/i.exec(f.name) || ['', 'psd'])[1].toLowerCase();
+      const floorSrc = state.sourceFile || null;
+      const wallSrc = hasWallDesign ? (cwState.sourceFile || null) : null;
+      if (floorSrc) uploadTasks.push(DOMailer.uploadDesignFile(floorSrc, 'floor_source_' + safeName + '_' + stamp + '.' + srcExt(floorSrc)));
+      if (wallSrc) uploadTasks.push(DOMailer.uploadDesignFile(wallSrc, 'wall_source_' + safeName + '_' + stamp + '.' + srcExt(wallSrc)));
+      const srcLine = (label, f) => label + ' 入稿データ：' + (f ? f.name + '（' + srcExt(f).toUpperCase() + '・' + (f.size >= 1048576 ? (f.size / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(f.size / 1024)) + 'KB') + '・お客様のファイルそのまま）' : 'なし（画像で入稿）');
 
       const uploadResults = await Promise.all(uploadTasks);
       const tokens = uploadResults.map(r => r.token);
@@ -4168,6 +4177,8 @@
         'オプションカラー：' + opCostText,
         '床（カーペット）使用カラー：' + floorColorsText,
         '床（カーペット）階調表現（誤差拡散）：' + floorDitherPct + '%',
+        srcLine('床（カーペット）', floorSrc),
+        ...(hasWallDesign ? [srcLine('壁紙', wallSrc)] : []),
         '壁紙 使用カラー：' + wallColorsText,
         '壁紙 階調表現（誤差拡散）：' + (hasWallDesign ? (isWallReduceOn() ? (wallDitherPct + '%') : '減色なし') : '未設定（壁紙用デザイン画像は未アップロード）'),
         '品質基準（マッシュオフィス・2026年01月20日制定）：全文を確認し、同意済み',

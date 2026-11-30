@@ -554,6 +554,7 @@ class CFP_Carpet_Order {
             'max_side' => self::MAX_SIDE,
             'contact'  => self::contact_text(),
             'max_source' => min(self::MAX_SOURCE, wp_max_upload_size()),
+            'upload_help' => self::upload_help_text(),
         ];
         if ($o) {
             list($pk, , $live) = self::payjp_keys();
@@ -575,6 +576,7 @@ class CFP_Carpet_Order {
         $html = str_replace('{{CFP_ASSET_URL}}', esc_url(CFP_PLUGIN_URL . 'assets/'), $html);
         $html = str_replace('{{CFP_PALETTE}}', self::palette_html(), $html);
         $html = str_replace('{{CFP_COMPANY}}', self::company_html(), $html);
+        $html = str_replace('{{CFP_UPLOAD_HELP}}', esc_html(self::upload_help_text()), $html);
         $html = CAD_Floor_Plan_Plugin::instance()->fill_badges($html);
         $html = CAD_Floor_Plan_Plugin::instance()->fill_photos($html);
         foreach (['CUT' => 'カットパイル', 'LOOP' => 'ループパイル'] as $k => $label) {
@@ -741,7 +743,7 @@ class CFP_Carpet_Order {
         }
         $f = $_FILES['image'];
         if ($f['size'] > self::MAX_UPLOAD) {
-            self::fail('画像が大きすぎます（' . size_format(self::MAX_UPLOAD) . 'まで）。');
+            self::fail('画像が大きすぎます（' . size_format(self::MAX_UPLOAD) . 'まで）。' . self::upload_help_text());
         }
         $info = @getimagesize($f['tmp_name']);
         $types = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_GIF => 'gif', IMAGETYPE_WEBP => 'webp'];
@@ -754,10 +756,10 @@ class CFP_Carpet_Order {
         if (!empty($_FILES['source']) && $_FILES['source']['error'] !== UPLOAD_ERR_NO_FILE) {
             $sf = $_FILES['source'];
             if ($sf['error'] === UPLOAD_ERR_INI_SIZE || $sf['error'] === UPLOAD_ERR_FORM_SIZE || $sf['size'] > self::MAX_SOURCE) {
-                self::fail('PSD・AI のファイルが大きすぎて受け付けられませんでした（' . size_format(min(self::MAX_SOURCE, wp_max_upload_size())) . 'まで）。JPEG・PNG で書き出してお送りください。');
+                self::fail('PSD・AI のファイルが大きすぎて受け付けられませんでした（' . size_format(min(self::MAX_SOURCE, wp_max_upload_size())) . 'まで）。JPEG・PNG で書き出してお送りください。' . self::upload_help_text());
             }
             if ($sf['error'] !== UPLOAD_ERR_OK) {
-                self::fail('PSD・AI のファイルを受け取れませんでした。もう一度お試しください。');
+                self::fail('PSD・AI のファイルを受け取れませんでした。もう一度お試しください。' . self::upload_help_text());
             }
             $head = (string) @file_get_contents($sf['tmp_name'], false, null, 0, 1024);
             $sext = strtolower(pathinfo((string) $sf['name'], PATHINFO_EXTENSION));
@@ -1190,6 +1192,19 @@ class CFP_Carpet_Order {
             $parts[] = 'お電話（' . $s['company_tel'] . '）';
         }
         return 'お手数ですが、' . ($parts ? implode('または', $parts) : 'お問い合わせ') . 'でご相談ください。';
+    }
+
+    /** 入稿の案内：ファイルが大きい・入稿できないときの問い合わせ先（注文ページ・特許ページに表示）. */
+    public static function upload_help_text() {
+        $s = self::settings();
+        $parts = [];
+        if (is_email($s['company_email'])) {
+            $parts[] = 'メール（' . $s['company_email'] . '）';
+        }
+        if ($s['company_tel'] !== '') {
+            $parts[] = 'お電話（' . $s['company_tel'] . '）';
+        }
+        return 'ファイルサイズが大きい場合や、入稿できない場合はお問い合わせください' . ($parts ? '（' . implode('または', $parts) . '）' : '') . '。';
     }
 
     private static function has_psd($o, $k) {

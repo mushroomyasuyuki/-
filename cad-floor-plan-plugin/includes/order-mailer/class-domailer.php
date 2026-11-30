@@ -147,8 +147,8 @@ class CFP_Domailer {
 			wp_send_json_error( array( 'message' => 'アップロードに失敗しました。(エラーコード: ' . intval( $file['error'] ) . ')' ), 400 );
 		}
 
-		$allowed_ext = apply_filters( 'domailer_allowed_extensions', array( 'psd', 'png', 'jpg', 'jpeg', 'gif', 'webp' ) );
-		$max_size    = apply_filters( 'domailer_max_file_size', 50 * 1024 * 1024 ); // 50MB
+		$allowed_ext = apply_filters( 'domailer_allowed_extensions', array( 'psd', 'psb', 'ai', 'png', 'jpg', 'jpeg', 'gif', 'webp' ) );
+		$max_size    = apply_filters( 'domailer_max_file_size', 100 * 1024 * 1024 ); // 100MB（入稿データの PSD・AI もそのまま受け取るため）
 
 		$original_name = sanitize_file_name( $file['name'] );
 		$ext           = strtolower( pathinfo( $original_name, PATHINFO_EXTENSION ) );

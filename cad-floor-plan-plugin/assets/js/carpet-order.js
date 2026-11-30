@@ -23,7 +23,7 @@
       x.onload = () => {
         let j = null;
         try { j = JSON.parse(x.responseText); } catch (e) { j = null; }
-        if (!j && x.status === 413) { reject(new Error('ファイルが大きすぎて、サーバーが受け付けませんでした。JPEG・PNG で書き出すか、ファイルを小さくしてお送りください。')); return; }
+        if (!j && x.status === 413) { reject(new Error('ファイルが大きすぎて、サーバーが受け付けませんでした。JPEG・PNG で書き出すか、ファイルを小さくしてお送りください。' + (cfg.upload_help ? ' ' + cfg.upload_help : ''))); return; }
         if (!j) { reject(new Error('サーバーの応答を読み取れませんでした（HTTP ' + x.status + '）。')); return; }
         if (!j.success) { reject(new Error((j.data ? j.data.message : '') || '失敗しました。')); return; }
         resolve(j.data);
@@ -81,6 +81,7 @@
   let img = null;
   let imgFile = null; // 送る画像（PSD・AI のときは、ブラウザで作った確認用の画像）
   const MAX_SOURCE = Number(cfg.max_source) || 100 * 1024 * 1024; // PSD・AI の元のファイルの上限
+  const HELP = ' ' + (cfg.upload_help || 'ファイルサイズが大きい場合や、入稿できない場合はお問い合わせください。');
   const calm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
   let revealTimer = 0;
 
@@ -220,7 +221,7 @@
       let file = f;
       // PSD・AI は、ブラウザの中で確認用の画像に変える（元のファイルも一緒にお送りする）
       if (window.CFPDesignFile && CFPDesignFile.isDesignFile(f)) {
-        if (f.size > MAX_SOURCE) { status(st, 'err', 'ファイルが大きすぎます（' + Math.round(MAX_SOURCE / 1048576) + 'MBまで）。JPEG・PNG で書き出してお送りください。'); return; }
+        if (f.size > MAX_SOURCE) { status(st, 'err', 'ファイルが大きすぎます（' + Math.round(MAX_SOURCE / 1048576) + 'MBまで）。JPEG・PNG で書き出してお送りください。' + HELP); return; }
         status(st, 'info', (/\.ai$/i.test(f.name) ? 'AI' : 'PSD') + ' ファイルを読み込んでいます…（大きなファイルは少し時間がかかります）');
         try {
           const r = await CFPDesignFile.toImage(f);
@@ -228,7 +229,7 @@
           file = r.file;
           status(st, 'ok', (r.kind === 'ai' ? 'AI' : 'PSD') + ' ファイルを読み込みました（' + r.width + '×' + r.height + 'px）' + r.note + '。元のファイルも一緒にお送りします。');
         } catch (e) {
-          status(st, 'err', e.message);
+          status(st, 'err', e.message + HELP);
           return;
         }
       } else {
@@ -238,7 +239,7 @@
       const url = URL.createObjectURL(file);
       const im = new Image();
       im.onload = () => { img = im; estimate(true); };
-      im.onerror = () => { imgFile = null; status(st, 'err', '画像として読み込めませんでした。JPEG・PNG・GIF・WebP・PSD・AI のファイルを選んでください。'); };
+      im.onerror = () => { imgFile = null; status(st, 'err', '画像として読み込めませんでした。JPEG・PNG・GIF・WebP・PSD・AI のファイルを選んでください。' + HELP); };
       im.src = url;
     };
     initQuality();
@@ -367,8 +368,8 @@
     if (!f) { status(st, 'err', 'デザイン画像を選んでください。'); return; }
     const isSrc = !!(window.CFPDesignFile && CFPDesignFile.isDesignFile(f));
     if (!imgFile) { status(st, 'err', isSrc ? 'ファイルの読み込みが終わってから送信してください（読めなかったときは、JPEG・PNG で書き出してお送りください）。' : '画像を読み込めませんでした。別の画像を選んでください。'); return; }
-    if (isSrc && f.size > MAX_SOURCE) { status(st, 'err', 'ファイルが大きすぎます（' + Math.round(MAX_SOURCE / 1048576) + 'MBまで）。'); return; }
-    if (imgFile.size > 30 * 1024 * 1024) { status(st, 'err', '画像が大きすぎます（30MBまで）。'); return; }
+    if (isSrc && f.size > MAX_SOURCE) { status(st, 'err', 'ファイルが大きすぎます（' + Math.round(MAX_SOURCE / 1048576) + 'MBまで）。' + HELP); return; }
+    if (imgFile.size > 30 * 1024 * 1024) { status(st, 'err', '画像が大きすぎます（30MBまで）。' + HELP); return; }
     for (const [id, label] of need) {
       if (!$(id).value.trim()) { status(st, 'err', label + 'を入力してください。'); $(id).focus(); return; }
     }
