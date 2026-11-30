@@ -226,6 +226,8 @@
     #chorei-app .rec-row { display: flex; align-items: center; white-space: nowrap; overflow: hidden; }
     #chorei-app .rec-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     #chorei-app .rec-row .rec-time, #chorei-app .rec-row .rec-days, #chorei-app .rec-row .rec-tag { flex: none; }
+    /* 画面の一覧では、日数(1/1日など)は出さない(案件名を長く見せるため)。詳細ウィンドウと印刷には出る */
+    #chorei-app .rec-row .rec-days { display: none; }
   }
   #chorei-app .rec-row.status-進行中 { border-left-color: var(--progress); }
   #chorei-app .rec-row.status-完了 { border-left-color: var(--done); }
