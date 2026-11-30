@@ -282,7 +282,7 @@
     <div class="file-box">
       <label for="cc-file" style="color:#4ade80;">① カーペット用デザイン画像の選択（JPEG / PNG / GIF / WebP / PSD / AI）</label>
       <input type="file" id="cc-file" accept="image/*,.psd,.psb,.ai">
-      <div class="file-note">※上の枠内をクリックして画像ファイルを選択してください。お見積り・PSD保存・ご注文はこちらのデザインが対象になります。<br>※PSD・AI でもご入稿いただけます（PSD は「互換性を優先」をオンにして保存、AI は「PDF 互換ファイルを作成」にチェックを入れて保存し、文字をアウトライン化してください）。ご注文のときは、元のファイルも一緒にお送りします。<br>※<strong>{{CFP_UPLOAD_HELP}}</strong><br>※元データの解像度が粗い（画素が少ない）場合、文字やラインが潰れてしまう場合がございます。<br>※目安として、10cm角のサイズで画数の多い漢字が表現できる程度の解像度をご用意いただくと安心です。</div>
+      <div class="file-note">※上の枠内をクリックして画像ファイルを選択してください。お見積り・PSD保存・ご注文はこちらのデザインが対象になります。<br>※PSD・AI でもご入稿いただけます（PSD は「互換性を優先」をオンにして保存、AI は「PDF 互換ファイルを作成」にチェックを入れて保存し、文字をアウトライン化してください）。ご注文のときは、元のファイルも一緒にお送りします。<br>※<strong>小さいデータですと印刷が荒くなる場合がございます。</strong><br>※<strong>{{CFP_UPLOAD_HELP}}</strong><br>※元データの解像度が粗い（画素が少ない）場合、文字やラインが潰れてしまう場合がございます。<br>※目安として、10cm角のサイズで画数の多い漢字が表現できる程度の解像度をご用意いただくと安心です。</div>
     </div>
 
     <!-- 階調表現の値の入れ物（画面には出さない。3つの変換の上のスライダー cc-dither2 で操作する） -->
@@ -357,7 +357,7 @@
     <div class="file-box">
       <label for="cw-file" style="color:#60a5fa;">壁紙用デザイン画像の選択（JPEG / PNG / GIF / WebP / PSD / AI）</label>
       <input type="file" id="cw-file" accept="image/*,.psd,.psb,.ai">
-      <div class="file-note">※カーペットとは別の柄を壁紙シミュレーションに使いたい場合はこちらにアップロードしてください。<br>※PSD・AI でもご入稿いただけます。<strong>{{CFP_UPLOAD_HELP}}</strong><br>※元データの解像度が粗い（画素が少ない）場合、文字やラインが潰れてしまう場合がございます。<br>※目安として、10cm角のサイズで画数の多い漢字が表現できる程度の解像度をご用意いただくと安心です。</div>
+      <div class="file-note">※カーペットとは別の柄を壁紙シミュレーションに使いたい場合はこちらにアップロードしてください。<br>※PSD・AI でもご入稿いただけます。<strong>小さいデータですと印刷が荒くなる場合がございます。{{CFP_UPLOAD_HELP}}</strong><br>※元データの解像度が粗い（画素が少ない）場合、文字やラインが潰れてしまう場合がございます。<br>※目安として、10cm角のサイズで画数の多い漢字が表現できる程度の解像度をご用意いただくと安心です。</div>
     </div>
 
     <div class="dither-box cw-reduce-box">
