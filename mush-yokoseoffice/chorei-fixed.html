@@ -879,11 +879,11 @@
         <div class="cal-panel">
           <div class="cal-head">
             <button type="button" class="cal-nav" onclick="__chorei.calMove(-1)">‹ 前月</button>
-            <h3>${y}年${m}月 全体カレンダー</h3>
-            <span style="display:flex;gap:6px;">
-              <button type="button" class="cal-nav" onclick="__chorei.calMove(1)">次月 ›</button>
+            <span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;">
+              <h3>${y}年${m}月 全体カレンダー</h3>
               <button type="button" class="cal-nav" onclick="__chorei.toggleCalHideDone()" title="完了・キャンセルした案件の帯を、カレンダーから消したり、出したりします">${state.calHideDone ? "終了案件を表示する" : "終了案件を消す"}</button>
             </span>
+            <button type="button" class="cal-nav" onclick="__chorei.calMove(1)">次月 ›</button>
           </div>
           <div class="cal-weekdays">${dowHtml}</div>
           ${weeksHtml}
