@@ -28,7 +28,7 @@
   const thumbs = el('div', { style: 'display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0' });
   const msg = el('textarea', { rows: '3', placeholder: 'お客様へのひとこと（任意。メールの先頭に入ります）', style: 'width:100%;background:#09090b;color:#fff;border:1px solid #52525b;border-radius:6px;padding:8px' });
   const leadWrap = el('label', { style: 'display:block;margin:8px 0 4px;color:#e4e4e7' }, '納期・出荷日（お支払い確定後）：');
-  const lead = el('input', { type: 'text', value: '約2週間', maxlength: '60', placeholder: '例：約2週間（12月10日ごろ発送）', style: 'width:100%;max-width:420px;background:#09090b;color:#fff;border:1px solid #52525b;border-radius:6px;padding:6px 8px;margin-top:4px' });
+  const lead = el('input', { type: 'text', value: '約20営業日', maxlength: '60', placeholder: '例：約20営業日（12月10日ごろ発送）', style: 'width:100%;max-width:420px;background:#09090b;color:#fff;border:1px solid #52525b;border-radius:6px;padding:6px 8px;margin-top:4px' });
   leadWrap.appendChild(lead);
   const send = el('button', { type: 'button', class: 'btn-submit', disabled: '' }, '変換が終わるまでお待ちください…');
   const st = el('div', { style: 'margin-top:8px;white-space:pre-line;color:#fde68a' });
@@ -43,7 +43,7 @@
   const lines = ['仕様：' + (cfg.spec.material === 'cut' ? 'カットパイル' : 'ループパイル') + '・' + cfg.spec.width + '×' + cfg.spec.height + 'mm', '元画像：' + cfg.original_name];
   if (cfg.memo) lines.push('お客様のご要望：' + cfg.memo);
   if (fr) {
-    lines.push('🏭 工場の納期回答（' + fr.at + '）：製作に必要な日数 ' + fr.days + '日（正式発注から出荷まで）' + (fr.comment ? '\n　コメント：' + fr.comment : '') + '\n　→ 下の「納期・出荷日」に入れました（変えられます）。');
+    lines.push('🏭 工場の納期回答（' + fr.at + '）：製作に必要な日数 ' + fr.days + '営業日（正式発注から出荷まで）' + (fr.comment ? '\n　コメント：' + fr.comment : '') + '\n　→ 下の「納期・出荷日」に入れました（変えられます）。');
   } else {
     lines.push('🏭 工場の納期回答：まだありません（回答があると、ここと「納期・出荷日」に入ります）。');
   }

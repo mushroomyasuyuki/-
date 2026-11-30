@@ -95,7 +95,7 @@
       <div class="step-box"><div class="step-badge">STEP 01</div><div class="step-icon">📐</div><div class="step-title">仕様・サイズの入力</div><div class="step-desc">パイル形状（カット／ループ）とお届け先地域を選択し、制作ご希望のミリ単位サイズを入力します。</div></div><div class="step-arrow">➔</div>
       <div class="step-box"><div class="step-badge">STEP 02</div><div class="step-icon">🎨</div><div class="step-title">データ入稿 ＆ 減色確認</div><div class="step-desc">デザイン画像をアップロード。自動で25.4 DPI換算とカラーパレットによる減色処理を行います。</div></div><div class="step-arrow">➔</div>
       <div class="step-box"><div class="step-badge">STEP 03</div><div class="step-icon">📩</div><div class="step-title">お見積もり確認・メール送信</div><div class="step-desc">自動計算された金額と納期目安を確認し、ご注文者様情報を入力して送信ボタンを押します（ここで決済確定となります）。</div></div><div class="step-arrow">➔</div>
-      <div class="step-box highlight-step"><div class="step-badge">STEP 04</div><div class="step-icon">🏭</div><div class="step-title">印刷・出荷</div><div class="step-desc">印刷・出荷いたします。標準納期：デザイン確定から2週間〜（デザイン・サイズにより変わります。お急ぎの場合は必ず事前に納期をお問い合わせください）。</div></div>
+      <div class="step-box highlight-step"><div class="step-badge">STEP 04</div><div class="step-icon">🏭</div><div class="step-title">印刷・出荷</div><div class="step-desc">印刷・出荷いたします。標準納期：デザイン確定から20営業日〜（時期により納期は前後します。デザイン・サイズによっても変わります。お急ぎの場合は必ず事前に納期をお問い合わせください）。</div></div>
     </div>
   </section>
 
@@ -474,7 +474,7 @@
     <div class="summary-row"><div class="summary-label">商品小計 (税別)</div><div class="summary-value" id="cc-subtotal">¥15,500</div></div>
     <div class="summary-row"><div class="summary-label">送料 (税別・箱数計算)</div><div class="summary-value" id="cc-shipping">¥2,000</div></div>
     <div class="summary-row"><div class="summary-label">消費税 (10%)</div><div class="summary-value" id="cc-tax">¥1,750</div></div>
-    <div class="delivery-notice-box"><div class="delivery-notice-icon">🚚</div><div><div class="delivery-notice-title">お届け目安</div><div class="delivery-notice-text">標準納期：デザイン確定から2週間〜</div><div style="font-size:12px;color:#d4d4d8;margin-top:4px;">※デザイン・サイズにより変わります。お急ぎの場合は必ず事前に納期をお問い合わせください。<br>※配送はヤマト運輸（クロネコヤマト便）にて発送いたします。</div></div></div>
+    <div class="delivery-notice-box"><div class="delivery-notice-icon">🚚</div><div><div class="delivery-notice-title">お届け目安</div><div class="delivery-notice-text">標準納期：デザイン確定から20営業日〜</div><div style="font-size:12px;color:#d4d4d8;margin-top:4px;">※時期により納期は前後します。デザイン・サイズによっても変わります。お急ぎの場合は必ず事前に納期をお問い合わせください。<br>※配送はヤマト運輸（クロネコヤマト便）にて発送いたします。</div></div></div>
     <div class="summary-row total"><div class="summary-label">合計金額 (税込)</div><div class="summary-value" id="cc-total">¥19,250</div></div>
     <div class="file-note" style="text-align:center;margin-top:12px;">※画面上でご確認いただいているプレビュー・パース表示はあくまでイメージです。実際の製品の色味・質感・見え方とは異なる場合がございます。</div>
     <div class="file-note cancel-note" style="text-align:center;margin-top:6px;">※キャンセルについて：ご注文（発注）後3日以内は無償でキャンセル承ります。それ以降のキャンセルはお受けできませんので、あらかじめご了承ください。</div>
