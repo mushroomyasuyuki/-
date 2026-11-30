@@ -23,6 +23,7 @@
       x.onload = () => {
         let j = null;
         try { j = JSON.parse(x.responseText); } catch (e) { j = null; }
+        if (!j && x.status === 413) { reject(new Error('ファイルが大きすぎて、サーバーが受け付けませんでした。JPEG・PNG で書き出すか、ファイルを小さくしてお送りください。')); return; }
         if (!j) { reject(new Error('サーバーの応答を読み取れませんでした（HTTP ' + x.status + '）。')); return; }
         if (!j.success) { reject(new Error((j.data ? j.data.message : '') || '失敗しました。')); return; }
         resolve(j.data);
@@ -78,6 +79,8 @@
   }
 
   let img = null;
+  let imgFile = null; // 送る画像（PSD・AI のときは、ブラウザで作った確認用の画像）
+  const MAX_SOURCE = Number(cfg.max_source) || 100 * 1024 * 1024; // PSD・AI の元のファイルの上限
   const calm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
   let revealTimer = 0;
 
@@ -203,19 +206,39 @@
     ['co-material', 'co-region'].forEach((id) => { $(id).onchange = estimate; });
     ['co-width', 'co-height'].forEach((id) => { $(id).onchange = () => { snap($(id)); estimate(); }; });
     $('co-address').addEventListener('change', regionFromAddress);
-    $('co-file').onchange = () => {
+    $('co-file').onchange = async () => {
       const f = $('co-file').files[0];
       img = null;
+      imgFile = null;
       const drop = document.querySelector('#cfp-co .co-drop');
       if (drop) {
         drop.classList.toggle('has-file', !!f);
         drop.querySelector('strong').textContent = f ? f.name : '画像を選ぶ';
       }
       if (!f) { estimate(); return; }
-      const url = URL.createObjectURL(f);
+      const st = $('co-status');
+      let file = f;
+      // PSD・AI は、ブラウザの中で確認用の画像に変える（元のファイルも一緒にお送りする）
+      if (window.CFPDesignFile && CFPDesignFile.isDesignFile(f)) {
+        if (f.size > MAX_SOURCE) { status(st, 'err', 'ファイルが大きすぎます（' + Math.round(MAX_SOURCE / 1048576) + 'MBまで）。JPEG・PNG で書き出してお送りください。'); return; }
+        status(st, 'info', (/\.ai$/i.test(f.name) ? 'AI' : 'PSD') + ' ファイルを読み込んでいます…（大きなファイルは少し時間がかかります）');
+        try {
+          const r = await CFPDesignFile.toImage(f);
+          if ($('co-file').files[0] !== f) return; // 読み込み中に別のファイルが選ばれた
+          file = r.file;
+          status(st, 'ok', (r.kind === 'ai' ? 'AI' : 'PSD') + ' ファイルを読み込みました（' + r.width + '×' + r.height + 'px）' + r.note + '。元のファイルも一緒にお送りします。');
+        } catch (e) {
+          status(st, 'err', e.message);
+          return;
+        }
+      } else {
+        status(st, '', '');
+      }
+      imgFile = file;
+      const url = URL.createObjectURL(file);
       const im = new Image();
       im.onload = () => { img = im; estimate(true); };
-      im.onerror = () => { status($('co-status'), 'err', '画像として読み込めませんでした。JPEG・PNG・GIF・WebP の画像を選んでください。'); };
+      im.onerror = () => { imgFile = null; status(st, 'err', '画像として読み込めませんでした。JPEG・PNG・GIF・WebP・PSD・AI のファイルを選んでください。'); };
       im.src = url;
     };
     initQuality();
@@ -342,7 +365,10 @@
     const f = $('co-file').files[0];
     const need = [['co-name', 'お名前'], ['co-tel', '電話番号'], ['co-email', 'メールアドレス'], ['co-address', 'ご住所']];
     if (!f) { status(st, 'err', 'デザイン画像を選んでください。'); return; }
-    if (f.size > 30 * 1024 * 1024) { status(st, 'err', '画像が大きすぎます（30MBまで）。'); return; }
+    const isSrc = !!(window.CFPDesignFile && CFPDesignFile.isDesignFile(f));
+    if (!imgFile) { status(st, 'err', isSrc ? 'ファイルの読み込みが終わってから送信してください（読めなかったときは、JPEG・PNG で書き出してお送りください）。' : '画像を読み込めませんでした。別の画像を選んでください。'); return; }
+    if (isSrc && f.size > MAX_SOURCE) { status(st, 'err', 'ファイルが大きすぎます（' + Math.round(MAX_SOURCE / 1048576) + 'MBまで）。'); return; }
+    if (imgFile.size > 30 * 1024 * 1024) { status(st, 'err', '画像が大きすぎます（30MBまで）。'); return; }
     for (const [id, label] of need) {
       if (!$(id).value.trim()) { status(st, 'err', label + 'を入力してください。'); $(id).focus(); return; }
     }
@@ -359,7 +385,7 @@
         material: $('co-material').value, width: $('co-width').value, height: $('co-height').value, region: $('co-region').value,
         name: $('co-name').value, company: $('co-company').value, tel: $('co-tel').value, email: $('co-email').value.trim(),
         address: $('co-address').value, memo: $('co-memo').value, receipt: $('co-receipt').checked ? '1' : '',
-        copyright_ok: '1', quality_ok: '1', page_url: cfg.page_url, image: f
+        copyright_ok: '1', quality_ok: '1', page_url: cfg.page_url, image: imgFile, ...(isSrc ? { source: f } : {})
       }, (r) => status(st, 'info', '送信しています… ' + Math.round(r * 100) + '%'));
       status(st, 'ok', 'ご注文を受け付けました（ご注文番号：' + res.no + '）。\n確認のメールをお送りしました。担当者が色の変換プレビューを作成し、あらためてメールでお送りします。');
       btn.textContent = '受け付けました';

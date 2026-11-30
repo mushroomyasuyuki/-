@@ -23,6 +23,7 @@ class CFP_Carpet_Order {
     const OPT = 'cfp_co_settings';
     const META = '_cfp_co';
     const MAX_UPLOAD = 30 * 1024 * 1024;
+    const MAX_SOURCE = 100 * 1024 * 1024; // 入稿データ（PSD・AI）の元のファイルの上限
     const RATE_PER_HOUR = 10;
     const TAX_RATE = 0.10;
     const PRICE_PER_COLOR = 10000; // オプションカラー（OP-xx）1色の値段（税別）
@@ -506,7 +507,12 @@ class CFP_Carpet_Order {
             $px = $sz ? '・' . $sz[0] . '×' . $sz[1] . 'px' : '';
         }
         $out = '▼ データのダウンロード（' . wp_date('Y年n月j日', (int) $o['dl_expires']) . 'まで有効）';
-        $out .= "\n元データ（" . $o['original_name'] . '・' . $o['image_px'][0] . '×' . $o['image_px'][1] . 'px）：' . "\n" . self::download_url($o, 'original');
+        if (self::has_source($o)) {
+            $out .= "\n入稿データ（お客様のファイルそのまま：" . $o['original_name'] . '・' . size_format((int) $o['source_size']) . '）：' . "\n" . self::download_url($o, 'source');
+            $out .= "\n元データ（入稿データから作った画像・" . $o['image_px'][0] . '×' . $o['image_px'][1] . 'px）：' . "\n" . self::download_url($o, 'original');
+        } else {
+            $out .= "\n元データ（" . $o['original_name'] . '・' . $o['image_px'][0] . '×' . $o['image_px'][1] . 'px）：' . "\n" . self::download_url($o, 'original');
+        }
         $out .= "\n変換後データ（" . self::vlabel($o, $k) . '・' . count($c['colors'] ?? []) . '色・階調表現 ' . (int) ($c['dither'] ?? 0) . '%' . $px . '）：' . "\n" . self::download_url($o, 'preview_' . $k);
         if (self::has_psd($o, $k)) {
             $ps = $c['psd'];
@@ -547,6 +553,7 @@ class CFP_Carpet_Order {
             'max_area' => self::MAX_AREA,
             'max_side' => self::MAX_SIDE,
             'contact'  => self::contact_text(),
+            'max_source' => min(self::MAX_SOURCE, wp_max_upload_size()),
         ];
         if ($o) {
             list($pk, , $live) = self::payjp_keys();
@@ -558,7 +565,8 @@ class CFP_Carpet_Order {
                 wp_enqueue_script('payjp', 'https://js.pay.jp/v2/pay.js', [], null, true);
             }
         }
-        wp_enqueue_script('cfp-carpet-order', CFP_PLUGIN_URL . 'assets/js/carpet-order.js', [], CFP_VERSION, true);
+        wp_enqueue_script('cfp-design-file', CFP_PLUGIN_URL . 'assets/js/design-file.js', [], CFP_VERSION, true);
+        wp_enqueue_script('cfp-carpet-order', CFP_PLUGIN_URL . 'assets/js/carpet-order.js', ['cfp-design-file'], CFP_VERSION, true);
         wp_localize_script('cfp-carpet-order', 'cfpCarpetOrderConfig', $cfg);
         $html = file_get_contents($file);
         // 品質基準の全文は、シミュレーターと同じ文面を使う
@@ -741,6 +749,26 @@ class CFP_Carpet_Order {
             self::fail('JPEG・PNG・GIF・WebP の画像を選んでください。');
         }
         $ext = $types[$info[2]];
+        // 入稿データ（PSD・AI）の元のファイル：ブラウザで作った確認用の画像（image）と一緒に届く
+        $src = null;
+        if (!empty($_FILES['source']) && $_FILES['source']['error'] !== UPLOAD_ERR_NO_FILE) {
+            $sf = $_FILES['source'];
+            if ($sf['error'] === UPLOAD_ERR_INI_SIZE || $sf['error'] === UPLOAD_ERR_FORM_SIZE || $sf['size'] > self::MAX_SOURCE) {
+                self::fail('PSD・AI のファイルが大きすぎて受け付けられませんでした（' . size_format(min(self::MAX_SOURCE, wp_max_upload_size())) . 'まで）。JPEG・PNG で書き出してお送りください。');
+            }
+            if ($sf['error'] !== UPLOAD_ERR_OK) {
+                self::fail('PSD・AI のファイルを受け取れませんでした。もう一度お試しください。');
+            }
+            $head = (string) @file_get_contents($sf['tmp_name'], false, null, 0, 1024);
+            $sext = strtolower(pathinfo((string) $sf['name'], PATHINFO_EXTENSION));
+            if (strpos($head, '8BPS') === 0 && in_array($sext, ['psd', 'psb'], true)) {
+                $src = ['ext' => $sext, 'f' => $sf];
+            } elseif ($sext === 'ai' && (strpos($head, '%PDF') !== false || strpos($head, '%!PS-Adobe') !== false)) {
+                $src = ['ext' => 'ai', 'f' => $sf];
+            } else {
+                self::fail('PSD・AI のファイルとして確認できませんでした。');
+            }
+        }
         $page_url = esc_url_raw(self::text('page_url'));
         if ($page_url === '' || wp_parse_url($page_url, PHP_URL_HOST) !== wp_parse_url(home_url(), PHP_URL_HOST)) {
             $page_url = self::find_page_with('[' . self::SHORTCODE) ?: home_url('/');
@@ -755,12 +783,20 @@ class CFP_Carpet_Order {
             wp_delete_post($id, true);
             self::fail('画像を保存できませんでした。');
         }
+        $source = '';
+        if ($src) {
+            $source = 'source.' . $src['ext'];
+            if (!move_uploaded_file($src['f']['tmp_name'], $dir . '/' . $source)) {
+                $source = '';
+            }
+        }
         $o = [
             'id' => $id, 'status' => 'received', 'token' => wp_generate_password(32, false, false),
             'created' => current_time('mysql'), 'material' => $material, 'width' => $w, 'height' => $h, 'region' => $region,
             'name' => $name, 'company' => $company, 'tel' => $tel, 'email' => $email, 'address' => $address,
             'memo' => $memo, 'receipt' => $receipt, 'page_url' => $page_url,
-            'original' => $orig, 'original_name' => sanitize_file_name($f['name']), 'image_px' => [$info[0], $info[1]],
+            'original' => $orig, 'original_name' => sanitize_file_name($src ? $src['f']['name'] : $f['name']), 'image_px' => [$info[0], $info[1]],
+            'source' => $source, 'source_size' => $source !== '' ? (int) $src['f']['size'] : 0,
             'previews' => [], 'log' => [],
         ];
         self::log($o, '発注（受付）');
@@ -1018,14 +1054,14 @@ class CFP_Carpet_Order {
         $key = (string) ($_GET['k'] ?? '');
         if ($admin) {
             $o = self::get($id);
-            $allowed = ['preview_std', 'preview_op3', 'preview_max', 'original', 'psd_std', 'psd_op3', 'psd_max'];
+            $allowed = ['preview_std', 'preview_op3', 'preview_max', 'original', 'source', 'psd_std', 'psd_op3', 'psd_max'];
         } elseif ($key !== '') {
             // 決済後のダウンロードリンク：支払い済みの注文の、元データと選ばれた案の変換後データだけ（期限つき）
             $o = self::get($id);
             if ($o && (($o['status'] ?? '') !== 'paid' || empty($o['dl_key']) || !hash_equals((string) $o['dl_key'], $key) || time() > (int) ($o['dl_expires'] ?? 0))) {
                 $o = null;
             }
-            $allowed = $o ? ['original', 'preview_' . $o['choice'], 'psd_' . $o['choice']] : [];
+            $allowed = $o ? ['original', 'source', 'preview_' . $o['choice'], 'psd_' . $o['choice']] : [];
         } else {
             $o = self::by_token($id, (string) ($_GET['t'] ?? ''));
             $allowed = ['preview_std', 'preview_op3', 'preview_max'];
@@ -1043,14 +1079,19 @@ class CFP_Carpet_Order {
             status_header(404);
             exit;
         }
-        $mime = preg_match('/\.ps[db]$/i', $path) ? 'image/vnd.adobe.photoshop' : (wp_check_filetype($path)['type'] ?: 'application/octet-stream');
+        $mime = preg_match('/\.ps[db]$/i', $path) ? 'image/vnd.adobe.photoshop' : (preg_match('/\.ai$/i', $path) ? 'application/postscript' : (wp_check_filetype($path)['type'] ?: 'application/octet-stream'));
+        if ($f === 'source') {
+            $_GET['dl'] = 1; // 入稿データは、いつも保存（ダウンロード）にする
+        }
         nocache_headers();
         header('Content-Type: ' . $mime);
         header('Content-Length: ' . filesize($path));
         header('X-Content-Type-Options: nosniff');
         if (!empty($_GET['dl'])) {
             $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
-            if ($f === 'original') {
+            if ($f === 'source') {
+                $name = self::no($o) . '_入稿データ_' . pathinfo((string) $o['original_name'], PATHINFO_FILENAME) . '.' . $ext;
+            } elseif ($f === 'original') {
                 $name = self::no($o) . '_元データ_' . pathinfo((string) $o['original_name'], PATHINFO_FILENAME) . '.' . $ext;
             } elseif (strpos($f, 'psd_') === 0) {
                 $c = $o['previews'][substr($f, 4)] ?? [];
@@ -1060,16 +1101,25 @@ class CFP_Carpet_Order {
                 $name = self::no($o) . '_変換後_' . mb_substr(self::vlabel($o, substr($f, 8)), 0, 2) . '_' . count($c['colors'] ?? []) . '色_階調' . (int) ($c['dither'] ?? 0) . '.' . $ext;
             }
             $name = str_replace(['"', '\\', '/', "\r", "\n"], '', $name);
-            header('Content-Disposition: attachment; filename="' . self::no($o) . '-' . ($f === 'original' ? 'original' : (strpos($f, 'psd_') === 0 ? 'layout' : 'converted')) . '.' . $ext . '"; filename*=UTF-8\'\'' . rawurlencode($name));
+            header('Content-Disposition: attachment; filename="' . self::no($o) . '-' . ($f === 'original' ? 'original' : ($f === 'source' ? 'source' : (strpos($f, 'psd_') === 0 ? 'layout' : 'converted'))) . '.' . $ext . '"; filename*=UTF-8\'\'' . rawurlencode($name));
         }
         readfile($path);
         exit;
+    }
+
+    /** お客様が PSD・AI で入稿した注文か（元のファイルがサーバーにある）. */
+    private static function has_source($o) {
+        $p = self::path($o, 'source');
+        return $p !== '' && is_readable($p);
     }
 
     private static function path($o, $f) {
         $dir = self::base_dir() . '/order-' . (int) $o['id'];
         if ($f === 'original') {
             return $dir . '/' . $o['original'];
+        }
+        if ($f === 'source') {
+            return !empty($o['source']) ? $dir . '/' . basename($o['source']) : '';
         }
         if (strpos($f, 'preview_') === 0) {
             return $dir . '/' . $f . '.png';
@@ -1633,7 +1683,9 @@ class CFP_Carpet_Order {
     }
 
     private static function mail_admin_new($o) {
-        $body = "新ページから、カーペットの発注がありました。\n\n" . self::spec_lines($o) . "\n\n" . self::customer_lines($o)
+        $body = "新ページから、カーペットの発注がありました。\n\n" . self::spec_lines($o)
+            . (self::has_source($o) ? "\n入稿データ：" . $o['original_name'] . '（' . size_format((int) $o['source_size']) . '・お客様のファイルそのまま）' . "\n" . add_query_arg('dl', 1, self::file_url($o, 'source', false)) . "\n（管理者としてログインした状態で開いてください。特許ページでは、入稿データから作った画像で変換します）" : '')
+            . "\n\n" . self::customer_lines($o)
             . "\n\n▼ 特許ページで色を変換して、お客様へプレビューを送る：\n" . self::admin_convert_url($o)
             . "\n（管理者としてログインした状態で開いてください）";
         return self::mail_admin($o, '【カーペット注文 ' . self::no($o) . '】新しい発注（プレビューを作成してください）', $body);
@@ -1660,7 +1712,10 @@ class CFP_Carpet_Order {
             }
             $subject = '【納期のご確認】カーペット ' . self::no($o) . '（' . (self::MATERIALS[$o['material']] ?? '') . '・' . $o['width'] . '×' . $o['height'] . 'mm）';
             $body = $who . "いつもお世話になっております。\n下記のカーペットの製作について、納期のご確認をお願いいたします（まだ正式な発注ではありません。色数は確定前です）。\n\n"
-                . self::spec_lines($o) . "\nお届け先：" . self::pref($o['address']) . "\n\nデザインの元画像を添付します（" . $o['original_name'] . '・' . $o['image_px'][0] . '×' . $o['image_px'][1] . "px）。\n\n▼ 納期のご回答は、こちらのページからお願いいたします（製作に必要な日数）：\n" . self::factory_url($o) . "\n\nこのメールへのご返信でも承ります。";
+                . self::spec_lines($o) . "\nお届け先：" . self::pref($o['address']) . "\n\n" . (self::has_source($o)
+                    ? 'デザインは ' . strtoupper((string) pathinfo($o['source'], PATHINFO_EXTENSION)) . ' 形式（' . $o['original_name'] . '・' . size_format((int) $o['source_size']) . "）でご入稿いただきました。確認用に画像にしたもの（" . $o['image_px'][0] . '×' . $o['image_px'][1] . "px）を添付します。" . strtoupper((string) pathinfo($o['source'], PATHINFO_EXTENSION)) . ' のファイルそのものは、正式発注のメールでダウンロードできるようにお送りします。'
+                    : 'デザインの元画像を添付します（' . $o['original_name'] . '・' . $o['image_px'][0] . '×' . $o['image_px'][1] . 'px）。')
+                . "\n\n▼ 納期のご回答は、こちらのページからお願いいたします（製作に必要な日数）：\n" . self::factory_url($o) . "\n\nこのメールへのご返信でも承ります。";
             $files = [self::path($o, 'original')];
         } else {
             if (empty($o['factory_key'])) {
@@ -1763,6 +1818,7 @@ class CFP_Carpet_Order {
                         <td>
                             <?php if (!in_array($o['status'], ['paid', 'cancelled'], true)) : ?><a class="button button-primary" href="<?php echo esc_url(self::admin_convert_url($o)); ?>" target="_blank" rel="noopener">特許ページで変換・送信</a><?php endif; ?>
                             <a class="button" href="<?php echo esc_url(self::file_url($o, 'original', false)); ?>" target="_blank" rel="noopener">元画像</a>
+                            <?php if (self::has_source($o)) : ?><a class="button" href="<?php echo esc_url(add_query_arg('dl', 1, self::file_url($o, 'source', false))); ?>">入稿データ（<?php echo esc_html(strtoupper((string) pathinfo($o['source'], PATHINFO_EXTENSION))); ?>）を保存</a><?php endif; ?>
                             <?php if ($o['status'] === 'paid' && !empty($o['choice'])) : ?>
                             <a class="button" href="<?php echo esc_url(add_query_arg('dl', 1, self::file_url($o, 'original', false))); ?>">元データを保存</a>
                             <a class="button" href="<?php echo esc_url(add_query_arg('dl', 1, self::file_url($o, 'preview_' . $o['choice'], false))); ?>">変換後データを保存</a>

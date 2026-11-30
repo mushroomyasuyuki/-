@@ -199,7 +199,9 @@
       const r = await fetch(cfg.original, { credentials: 'same-origin' });
       if (!r.ok) throw new Error('元画像を読み込めませんでした（HTTP ' + r.status + '）。');
       const blob = await r.blob();
-      const file = new File([blob], cfg.original_name || 'original', { type: blob.type });
+      // 入稿が PSD・AI のときも、ここで読むのはサーバーで作った画像（PNG など）なので、名前の拡張子を画像に合わせる
+      const imgExt = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/gif': 'gif', 'image/webp': 'webp' }[blob.type] || 'png';
+      const file = new File([blob], String(cfg.original_name || 'original').replace(/\.(psd|psb|ai)$/i, '') .replace(/\.[^.]*$/, '') + '.' + imgExt, { type: blob.type || 'image/png' });
       api.setSpec(cfg.spec);
       await new Promise((resolve) => api.loadFile(file, resolve));
       st.textContent = '変換しています…';

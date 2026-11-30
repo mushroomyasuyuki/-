@@ -280,8 +280,8 @@
     <div class="room-sim-panel-title" style="color:#4ade80;">🟩 ① カーペット用デザイン画像（お見積り・PSD保存・ご注文はこちらのデザインが対象になります）</div>
 
     <div class="file-box">
-      <label for="cc-file" style="color:#4ade80;">① カーペット用デザイン画像の選択（JPEG / PNG / GIF / WebP）</label>
-      <input type="file" id="cc-file" accept="image/*">
+      <label for="cc-file" style="color:#4ade80;">① カーペット用デザイン画像の選択（JPEG / PNG / GIF / WebP / PSD / AI）</label>
+      <input type="file" id="cc-file" accept="image/*,.psd,.psb,.ai">
       <div class="file-note">※上の枠内をクリックして画像ファイルを選択してください。お見積り・PSD保存・ご注文はこちらのデザインが対象になります。<br>※元データの解像度が粗い（画素が少ない）場合、文字やラインが潰れてしまう場合がございます。<br>※目安として、10cm角のサイズで画数の多い漢字が表現できる程度の解像度をご用意いただくと安心です。</div>
     </div>
 
@@ -355,8 +355,8 @@
     <div class="room-sim-panel-title" style="color:#60a5fa;">🟦 ② 壁紙用デザイン画像（下の「お部屋パース」の壁面に使用されます／お見積りには含まれません）</div>
 
     <div class="file-box">
-      <label for="cw-file" style="color:#60a5fa;">壁紙用デザイン画像の選択（JPEG / PNG / GIF / WebP）</label>
-      <input type="file" id="cw-file" accept="image/*">
+      <label for="cw-file" style="color:#60a5fa;">壁紙用デザイン画像の選択（JPEG / PNG / GIF / WebP / PSD / AI）</label>
+      <input type="file" id="cw-file" accept="image/*,.psd,.psb,.ai">
       <div class="file-note">※カーペットとは別の柄を壁紙シミュレーションに使いたい場合はこちらにアップロードしてください。<br>※元データの解像度が粗い（画素が少ない）場合、文字やラインが潰れてしまう場合がございます。<br>※目安として、10cm角のサイズで画数の多い漢字が表現できる程度の解像度をご用意いただくと安心です。</div>
     </div>
 
@@ -1255,8 +1255,20 @@
     reprocessWallReduction();
   }
 
+  // PSD・AI は、ブラウザの中で画像に変えてから読み込む（design-file.js）
+  function viaDesignFile(file, onImage, onStatus) {
+    if (!(window.CFPDesignFile && CFPDesignFile.isDesignFile(file))) return false;
+    onStatus('info', (/\.ai$/i.test(file.name) ? 'AI' : 'PSD') + ' ファイルを画像にしています… ' + file.name);
+    CFPDesignFile.toImage(file).then((r) => {
+      onStatus('ok', '✅ ' + (r.kind === 'ai' ? 'AI' : 'PSD') + ' ファイルを画像にしました（' + r.width + '×' + r.height + 'px）' + r.note);
+      onImage(r.file);
+    }).catch((e) => onStatus('err', '❌ ' + e.message));
+    return true;
+  }
+
   function handleWallFile(file, done) {
     if (!file) return;
+    if (viaDesignFile(file, (f) => handleWallFile(f, done), (t, m) => setWallStatus(m))) return;
     setWallStatus('画像を読み込んでいます... ' + file.name);
 
     const objectUrl = URL.createObjectURL(file);
@@ -1359,6 +1371,7 @@
 
   function handleFile(file, done) {
     if (!file) return;
+    if (viaDesignFile(file, (f) => handleFile(f, done), (t, m) => { setStatus(t === 'info' ? '' : t, t === 'info' ? '' : m); debug(m, t === 'err'); })) return;
     debug('【ファイル読込中】 ' + file.name);
     setStatus('', '');
 
