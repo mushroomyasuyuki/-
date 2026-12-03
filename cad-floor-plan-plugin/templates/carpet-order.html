@@ -49,7 +49,8 @@
 #cfp-co .co-hero{position:relative;overflow:hidden;margin:0 calc(var(--gut) * -1);min-height:min(88vh,760px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:#0B1117;isolation:isolate;padding:120px 24px 130px}
 #cfp-co .co-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity 1.6s ease,transform 8s linear;z-index:-2}
 #cfp-co .co-slides img.is-on{opacity:1;transform:scale(1)}
-#cfp-co .co-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,12,17,.55) 0%,rgba(8,12,17,.62) 55%,rgba(8,12,17,.85) 100%)}
+#cfp-co .co-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 62% 55% at 50% 48%,rgba(8,12,17,.30),rgba(8,12,17,0) 72%),linear-gradient(180deg,rgba(8,12,17,.18) 0%,rgba(8,12,17,.12) 45%,rgba(8,12,17,.62) 100%)}
+#cfp-co .co-hero-content{text-shadow:0 2px 14px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.45)}
 #cfp-co .co-hero-eyebrow{font-family:Montserrat,var(--sans);font-weight:800;font-size:clamp(15px,2vw,26px);letter-spacing:.06em;color:var(--yellow);margin:0}
 #cfp-co .co-hero-en{font-family:Montserrat,var(--sans);font-weight:800;font-size:clamp(34px,6.4vw,84px);line-height:1.08;letter-spacing:.01em;margin:6px 0 0;text-transform:uppercase}
 #cfp-co .co-hero-rule{width:min(760px,90%);height:1px;background:rgba(255,255,255,.75);margin:22px auto 20px;border:0}
@@ -339,7 +340,7 @@
 #cfp-co .co-status.err{display:block;background:#FBE9EA;border-color:var(--red);color:#7A0D12}
 #cfp-co .co-status.info{display:block;background:#E5EEF8;border-color:var(--blue);color:#0A3A6B}
 
-/* 他社との違い */
+/* マッシュオフィスの強み（表） */
 #cfp-co .co-certs{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle}
 #cfp-co .co-certs img{height:30px;width:auto;display:block}
 #cfp-co .co-cmp-wrap{background:var(--paper);border-radius:var(--r);overflow:hidden}
@@ -348,7 +349,7 @@
 #cfp-co .co-cmp thead th{background:var(--field);color:var(--ink);font-weight:700;font-size:13.5px}
 #cfp-co .co-cmp thead th.is-us{background:var(--ink);color:var(--yellow)}
 #cfp-co .co-cmp tbody th{width:9em;color:var(--ink);font-weight:700;white-space:nowrap}
-#cfp-co .co-cmp tbody td:nth-of-type(1){width:46%;color:var(--ink);font-weight:500;background:#F3F7FC}
+#cfp-co .co-cmp tbody td:nth-of-type(1){width:auto;color:var(--ink);font-weight:500;background:#F3F7FC}
 #cfp-co .co-cmp tbody tr:last-child th,#cfp-co .co-cmp tbody tr:last-child td{border-bottom:0}
 
 /* サイズの上限の案内 */
@@ -546,13 +547,12 @@ html.cfp-co-modal-open{overflow:hidden}
 
 
   <section class="co-info co-reveal" id="co-compare">
-    <p class="co-kicker">Compare <span>Others</span></p>
-    <h2 class="co-info-h">他社のプリントカーペットとの違い</h2>
-    <p class="co-info-lead">家庭用のプリントカーペット（他社）と比べた、マッシュオフィスのタイルカーペットの特長です。</p>
-    <div class="co-cmp-wrap"><table class="co-cmp">
-      <thead><tr><th scope="col">比べること</th><th scope="col" class="is-us">マッシュオフィス</th><th scope="col">他社</th></tr></thead>
-      <tbody><tr><th scope="row">土足</th><td data-l="マッシュオフィス">使える。人の多い店舗・オフィスにも対応</td><td data-l="他社">土足は禁止（プリントが剥がれる原因になるため）</td></tr><tr><th scope="row">染め方</th><td data-l="マッシュオフィス">糸を染める。ナイロン100%で、こすれても色落ちしない</td><td data-l="他社">生地の表面にインクジェットで印刷（ポリエステル）</td></tr><tr><th scope="row">防炎・制電</th><td data-l="マッシュオフィス">防炎・制電の認定あり。<span class="co-certs"><img src="{{CFP_BADGE_BOUEN}}" alt="防炎マーク"><img src="{{CFP_BADGE_SEIDEN}}" alt="制電マーク"></span></td><td data-l="他社">表記なし</td></tr><tr><th scope="row">形</th><td data-l="マッシュオフィス">50cm角のタイル。汚れたら1枚だけ外して水洗い、傷んだら1枚だけ交換できる</td><td data-l="他社">1枚ものの敷物（最大3m）</td></tr><tr><th scope="row">厚さ・丈夫さ</th><td data-l="マッシュオフィス">全厚 約7〜9mm。裏地はガラス繊維＋塩ビで、反りやずれが起きにくい</td><td data-l="他社">厚さ2〜4mm。「角が反る」「印刷スジが入る」「濃い色は色移りする」との注意書きあり</td></tr><tr><th scope="row">広い場所</th><td data-l="マッシュオフィス">タイルを並べるので、何十㎡でも敷ける。10㎡以上は単価が下がる</td><td data-l="他社">最大3mまで</td></tr><tr><th scope="row">仕上がりの確認</th><td data-l="マッシュオフィス">担当者が色を置き換えたプレビューを3案送る。選んでから支払い。気に入らなければプレビューデータの作り直しを頼める</td><td data-l="他社">そのまま印刷できる「完全データ」で入稿。店側では直さない。画像は真ん中で自動的に切り取られる</td></tr><tr><th scope="row">キャンセル</th><td data-l="マッシュオフィス">発注から3日以内は無償</td><td data-l="他社">注文確定後はできない</td></tr><tr><th scope="row">法人向け</th><td data-l="マッシュオフィス">適格請求書発行事業者の登録番号を表示。決済後のメールに消費税額も記載</td><td data-l="他社">書類の同梱はなし</td></tr></tbody></table></div>
-    <p class="co-info-note">他社の内容は、家庭用プリントカーペットの販売ページの記載をもとにした一例です（2026年11月時点）。</p>
+    <p class="co-kicker">Our <span>Strength</span></p>
+    <h2 class="co-info-h">マッシュオフィスの強み</h2>
+    <p class="co-info-lead">店舗やオフィスで長く使える、マッシュオフィスのタイルカーペットの強みです。</p>
+    <div class="co-cmp-wrap"><table class="co-cmp co-strength">
+      <thead><tr><th scope="col">項目</th><th scope="col" class="is-us">マッシュオフィスのタイルカーペット</th></tr></thead>
+      <tbody><tr><th scope="row">土足</th><td>土足で使えます。人の多い店舗・オフィスにも対応しています。</td></tr><tr><th scope="row">染め方</th><td>糸を染めます。ナイロン100%で、こすれても色落ちしません。</td></tr><tr><th scope="row">防炎・制電</th><td>防炎・制電の認定あり。<span class="co-certs"><img src="{{CFP_BADGE_BOUEN}}" alt="防炎マーク"><img src="{{CFP_BADGE_SEIDEN}}" alt="制電マーク"></span></td></tr><tr><th scope="row">形</th><td>50cm角のタイル。汚れたら1枚だけ外して水洗い、傷んだら1枚だけ交換できます。</td></tr><tr><th scope="row">厚さ・丈夫さ</th><td>全厚 約7〜9mm。裏地はガラス繊維＋塩ビで、反りやずれが起きにくいつくりです。</td></tr><tr><th scope="row">広い場所</th><td>タイルを並べるので、何十㎡でも敷けます。10㎡以上は単価が下がります。</td></tr><tr><th scope="row">仕上がりの確認</th><td>担当者が色を置き換えたプレビューを3案お送りします。選んでからお支払い。気に入らなければ、プレビューデータの作り直しを頼めます。</td></tr><tr><th scope="row">キャンセル</th><td>発注から3日以内は無償でキャンセルできます。</td></tr><tr><th scope="row">法人向け</th><td>適格請求書発行事業者の登録番号を表示。決済後のメールに消費税額も記載します。</td></tr></tbody></table></div>
   </section>
 
 
