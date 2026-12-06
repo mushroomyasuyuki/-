@@ -392,7 +392,7 @@ class CFP_Carpet_Order {
                 }
             }
         }
-        $free_limit = $area >= 10.0 ? 3 : 0;
+        $free_limit = $area >= 50.0 ? 6 : ($area >= 10.0 ? 3 : 0); // 無料になるオプションカラーの数（10㎡以上は3色、50㎡以上は6色）
         $charge = max(0, count($paid) - $free_limit);
         $op = $charge * self::PRICE_PER_COLOR;
         $tiles_x = max(1, (int) ceil($w / 500));
@@ -1371,7 +1371,7 @@ class CFP_Carpet_Order {
             $label = self::vlabel($o, $k);
             $p = self::price($o['material'], $o['width'], $o['height'], $o['region'], $previews[$k]['colors']);
             $lines[] = '■ ' . $label . '：' . count($previews[$k]['colors']) . '色'
-                . ($p['paid_count'] ? '（有償オプション色 ' . $p['paid_count'] . '色：' . implode('・', $p['paid_colors']) . ($p['free_applied'] ? '・うち' . $p['free_applied'] . '色は10㎡以上の特典で無料' : '') . '）' : '（すべて無償色）')
+                . ($p['paid_count'] ? '（有償オプション色 ' . $p['paid_count'] . '色：' . implode('・', $p['paid_colors']) . ($p['free_applied'] ? '・うち' . $p['free_applied'] . '色は面積の特典で無料' : '') . '）' : '（すべて無償色）')
                 . "\n　合計 " . number_format($p['total']) . '円（税込・送料込み）';
             $files[] = $dir . '/preview_' . $k . '.png';
         }

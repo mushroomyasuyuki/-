@@ -323,7 +323,7 @@
     <!-- ▼ オプションカラーパレット用セクション ▼ -->
     <div class="palette-box cc-pal-compact" style="border-color:#22c55e;">
       <label style="color:#4ade80;">2. オプションカラーパレット（有償／OP-01 〜 OP-30 ※OP-03・05を除く）</label>
-      <small>※<strong>オプションカラーは有償</strong>です。1回のご注文につき1色 <strong>¥10,000</strong>（税別・面積に関係なく定額）で加算されます（<strong>10㎡以上はオプションカラー3色まで無料！</strong>）。パレットにない色をお作りする<strong>特注カラー（オリジナル配色）は1色 ¥35,000</strong>（税別）です。</small>
+      <small>※<strong>オプションカラーは有償</strong>です。1回のご注文につき1色 <strong>¥10,000</strong>（税別・面積に関係なく定額）で加算されます（<strong>10㎡以上はオプションカラー3色まで、50㎡以上は6色まで無料！</strong>）。パレットにない色をお作りする<strong>特注カラー（オリジナル配色）は1色 ¥35,000</strong>（税別）です。</small>
       <div class="palette-controls">
         <button type="button" id="cc-btn-op-clear" class="btn-chip-action">すべて解除</button>
       </div>
@@ -817,7 +817,7 @@
       if (col && col.isOp && col.price > 0) paidCols.push(idx);
     });
     let paidCount = paidCols.length;
-    let freeLimit = (area >= 10.0) ? 3 : 0;
+    let freeLimit = (area >= 50.0) ? 6 : (area >= 10.0) ? 3 : 0; // 10㎡以上は3色、50㎡以上は6色まで無料
     let chargeableCount = Math.max(0, paidCount - freeLimit);
     // オプションカラーは「1回のご注文で1色につき¥10,000」の定額（面積には比例しない）
     const PRICE_PER_COLOR = 10000;
@@ -868,7 +868,7 @@
 
     const opInfo = getOptionCost(area);
     let opText = '¥' + opInfo.cost.toLocaleString() + ' (有料オプション色 ' + opInfo.paidCount + '色';
-    if (opInfo.freeApplied > 0) opText += ' / 10㎡以上適用・オプション3色無料特典適用中';
+    if (opInfo.freeApplied > 0) opText += ' / ' + (area >= 50 ? '50㎡以上適用・オプション6色' : '10㎡以上適用・オプション3色') + '無料特典適用中';
     opText += ')';
     if ($('cc-op-cost')) $('cc-op-cost').textContent = opText;
 
