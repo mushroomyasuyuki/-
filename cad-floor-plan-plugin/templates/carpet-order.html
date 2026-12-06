@@ -383,9 +383,13 @@
 #cfp-co .co-lead-time-wide b{font-family:var(--serif);font-size:17px;margin-bottom:2px}
 
 /* 画面の下に出る「ご注文フォームへ」 */
-#cfp-co .co-fab{position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;background:var(--ink);color:#fff;font-size:14.5px;font-weight:700;box-shadow:0 14px 28px -12px rgba(8,42,73,.7);transform:translateY(140%);opacity:0;transition:transform .45s var(--ease),opacity .3s;pointer-events:none}
+#cfp-co .co-fabs{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;pointer-events:none}
+#cfp-co .co-fab{position:relative;display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;background:var(--ink);color:#fff;font-size:14.5px;font-weight:700;box-shadow:0 14px 28px -12px rgba(8,42,73,.7);transform:translateY(140%);opacity:0;transition:transform .45s var(--ease),opacity .3s;pointer-events:none}
 #cfp-co .co-fab::after{content:"→";color:var(--yellow)}
 #cfp-co .co-fab.is-on{transform:none;opacity:1;pointer-events:auto}
+#cfp-co .co-fab.co-fab-top{background:#fff;color:var(--ink);box-shadow:0 10px 24px -12px rgba(8,42,73,.6),inset 0 0 0 1.5px var(--ink)}
+#cfp-co .co-fab.co-fab-top::after{content:none}
+#cfp-co .co-fab.co-fab-top::before{content:"↑";color:var(--ink)}
 
 /* スクロールで現れる（スクリプトが動くときだけ隠す） */
 #cfp-co.js-reveal .co-reveal{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
@@ -490,7 +494,9 @@ html.cfp-co-modal-open{overflow:hidden}
   #cfp-co .co-step-body{grid-column:1/-1}
   #cfp-co .co-agree-doc,#cfp-co .co-qs-status{margin-left:0}
   #cfp-co .co-company dl{padding:6px 18px}
-  #cfp-co .co-fab{left:16px;right:16px;justify-content:center;bottom:14px}
+  #cfp-co .co-fabs{left:16px;right:16px;bottom:14px}
+  #cfp-co .co-fab{justify-content:center;flex:1}
+  #cfp-co .co-fab.co-fab-top{flex:0 0 auto;padding:13px 16px}
 }
 @media (prefers-reduced-motion:reduce){
   #cfp-co *,#cfp-co *::before,#cfp-co *::after{animation:none!important;transition:none!important}
@@ -800,7 +806,7 @@ html.cfp-co-modal-open{overflow:hidden}
   </div>
   </section>
 
-  <a class="co-fab" href="#co-form" id="co-fab" tabindex="-1">ご注文フォームへ</a>
+  <div class="co-fabs"><a class="co-fab co-fab-top" href="#" id="co-top" tabindex="-1">TOPへ戻る</a><a class="co-fab" href="#co-form" id="co-fab" tabindex="-1">ご注文フォームへ</a></div>
 </div>
 
 <!-- 案の選択とお支払い（メールのリンクから） -->

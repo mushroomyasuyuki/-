@@ -356,7 +356,13 @@
     const form = root.querySelector('.co-order');
     if (!fab || !hero || !form) return;
     let pastHero = false, atForm = false;
-    const sync = () => { fab.classList.toggle('is-on', pastHero && !atForm); fab.tabIndex = pastHero && !atForm ? 0 : -1; };
+    // 「TOPへ戻る」：見出しを過ぎたら、ご注文ボタンの左に出す（フォームの所でも出したまま）
+    const top = $('co-top');
+    if (top) top.onclick = (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); };
+    const sync = () => {
+      fab.classList.toggle('is-on', pastHero && !atForm); fab.tabIndex = pastHero && !atForm ? 0 : -1;
+      if (top) { top.classList.toggle('is-on', pastHero); top.tabIndex = pastHero ? 0 : -1; }
+    };
     new IntersectionObserver((es) => { pastHero = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; sync(); }).observe(hero);
     new IntersectionObserver((es) => { atForm = es[0].isIntersecting; sync(); }, { rootMargin: '0px 0px -30% 0px' }).observe(form);
   }
