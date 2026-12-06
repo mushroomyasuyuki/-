@@ -604,7 +604,7 @@ class CFP_Carpet_Order {
             $opt .= $chip($c, !self::is_paid_color($c[0]));
         }
         return '<h3><span class="co-sq" aria-hidden="true"></span>標準色（16色・無料）</h3><ul class="co-pal co-pal-free">' . $free . '</ul>'
-            . '<h3><span class="co-sq" aria-hidden="true"></span>オプションカラー（30色）</h3><ul class="co-pal">' . $opt . '</ul>';
+            . '<h3><span class="co-sq" aria-hidden="true"></span>有料オプションカラー（30色・一部無料）</h3><ul class="co-pal">' . $opt . '</ul>';
     }
 
     /** 注文ページに出す色名：「基本-01」は「標準色-01」と見せる（中の色名・工場への色名は「基本-01」のまま）. */
