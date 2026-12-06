@@ -99,7 +99,7 @@
     el._co = requestAnimationFrame(step);
   }
 
-  // reveal：画像を選んだとき、タイル（50cm）を斜めに1枚ずつ見せる
+  // reveal：画像を選んだとき、タイル（500mm）を斜めに1枚ずつ見せる
   function drawPreview(reveal) {
     const cv = $('co-canvas');
     const w = parseFloat($('co-width').value) || 500, h = parseFloat($('co-height').value) || 500;

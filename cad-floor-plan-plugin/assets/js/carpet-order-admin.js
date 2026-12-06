@@ -105,7 +105,7 @@
       im.src = r.canvas.toDataURL('image/png');
       c.appendChild(im);
       const paid = r.used.filter((n) => /^OP-/.test(n) && n !== 'OP-03' && n !== 'OP-05');
-      c.appendChild(el('div', { style: 'text-align:left;margin-top:4px' }, r.used.length + '色' + (paid.length ? '（有償 ' + paid.length + '色）' : '（すべて無償色）') + '：' + r.used.join('・')));
+      c.appendChild(el('div', { style: 'text-align:left;margin-top:4px' }, r.used.length + '色' + (paid.length ? '（有料 ' + paid.length + '色）' : '（すべて無料色）') + '：' + r.used.join('・')));
       // 階調表現（案ごと）
       const row = el('label', { style: 'display:block;text-align:left;margin-top:6px;color:#e4e4e7' }, '階調表現：' + cs.dither + '%');
       const sl = el('input', { type: 'range', min: '0', max: '100', value: String(cs.dither), style: 'width:100%' });
@@ -126,7 +126,7 @@
           const grid = el('div', { style: 'display:grid;grid-template-columns:repeat(auto-fill,minmax(22px,1fr));gap:3px' });
           list.forEach((col) => {
             const on = sel.has(col.i);
-            const chip = el('button', { type: 'button', title: col.name + (col.paid ? '（有償）' : '（無償）') + (on ? (used.has(col.name) ? '：使用中' : '：選択中（画像には出ていない）') : ''), 'aria-pressed': on ? 'true' : 'false',
+            const chip = el('button', { type: 'button', title: col.name + (col.paid ? '（有料）' : '（無料）') + (on ? (used.has(col.name) ? '：使用中' : '：選択中（画像には出ていない）') : ''), 'aria-pressed': on ? 'true' : 'false',
               style: 'position:relative;aspect-ratio:1;min-height:22px;padding:0;border-radius:4px;cursor:pointer;background:rgb(' + col.rgb.join(',') + ');'
                 + (on ? 'outline:2px solid #fbbf24;outline-offset:1px;border:2px solid #09090b;' : 'border:1px solid #52525b;opacity:.45;') });
             if (on) {
@@ -153,7 +153,7 @@
           });
           wrap.appendChild(grid);
         });
-        wrap.appendChild(el('div', { style: 'color:#a1a1aa;font-size:11px;margin-top:3px' }, '✓＝画像に使われている色　·＝選んだが画像に出ていない色（金額に入らない）　¥＝有償'));
+        wrap.appendChild(el('div', { style: 'color:#a1a1aa;font-size:11px;margin-top:3px' }, '✓＝画像に使われている色　·＝選んだが画像に出ていない色（金額に入らない）　¥＝有料'));
         c.appendChild(wrap);
       }
       // 画面のパレットで選んでいる色を、そのまま入れる

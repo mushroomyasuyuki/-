@@ -275,7 +275,7 @@
       for (let i = 0, j = 0; i < q.R.length; i++, j += 4) { out[j] = q.R[i]; out[j + 1] = q.G[i]; out[j + 2] = q.B[i]; out[j + 3] = q.A ? q.A[i] : 255; }
       return { parts: [m.rgba], used: q.used };
     }
-    const names = Object.assign({ cad: '①CAD画像', room: '②部屋', img: '③変換画像（減色・実寸）', grid: '④割付（50cm角）' }, m.names || {});
+    const names = Object.assign({ cad: '①CAD画像', room: '②部屋', img: '③変換画像（減色・実寸）', grid: '④割付（500mm角）' }, m.names || {});
     const wt = writePsd(m.width, m.height, q, m.info || null, names, m.bleed || 0);
     let p = wt.next();
     while (!p.done) { yield p.value; p = wt.next(); }

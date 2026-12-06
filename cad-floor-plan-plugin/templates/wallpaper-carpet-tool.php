@@ -67,7 +67,7 @@
         <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="ご自宅インテリア・ペット用" class="feature-card-img" loading="lazy">
         <div class="feature-card-body">
           <div class="feature-card-title">🏠 インテリア・愛犬ペットマット</div>
-          <div class="feature-card-text">ペットの写真や自作イラストも美しくプリント。1枚ずつ取り外して水洗いできるから清潔です。</div>
+          <div class="feature-card-text">ペットの写真や自作イラストも美しくプリント。1枚ずつ取り外してクリーニングできるから清潔です。</div>
         </div>
       </div>
     </div>
@@ -119,7 +119,7 @@
           <div class="spec-badge-caption">制電・防炎、両方の認定基準を満たした素材を使用しています。</div>
         </div>
       </div>
-      <div class="spec-card"><div class="spec-card-header">メンテナンス・使用環境</div><ul class="spec-list"><li><strong>日常のお手入れ:</strong> 掃除機によるホコリ・吸塵清掃</li><li><strong>部分洗い対応:</strong> 汚れたタイルだけを外し、中性洗剤で水洗い・日陰干しが可能</li><li><strong>推奨用途:</strong> 店舗エントランス、展示会POP、オフィスフロア、商業施設の誘導サイン</li><li><strong>耐久性能:</strong> 土足歩行・重歩行エリアに対応する高い耐摩耗構造</li></ul></div>
+      <div class="spec-card"><div class="spec-card-header">メンテナンス・使用環境</div><ul class="spec-list"><li><strong>日常のお手入れ:</strong> 掃除機によるホコリ・吸塵清掃</li><li><strong>部分洗い対応:</strong> 汚れたタイルだけを外し、中性洗剤でクリーニング・日陰干しが可能</li><li><strong>推奨用途:</strong> 店舗エントランス、展示会POP、オフィスフロア、商業施設の誘導サイン</li><li><strong>耐久性能:</strong> 土足歩行・重歩行エリアに対応する高い耐摩耗構造</li></ul></div>
     </div>
     <div class="pile-compare-container">
       <div class="compare-title">カットパイル ＆ ループパイルの構造比較</div>
@@ -298,9 +298,9 @@
   </div>
   <div class="preview-grid cc-variants">
     <div class="preview-card"><h3>元画像（オリジナル）</h3><div class="cc-orig-zoom" id="cc-orig-zoom"><canvas id="cc-original" style="cursor:crosshair;" title="クリックで守る色・ホイールで拡大縮小・ドラッグで移動・ダブルクリックで元の大きさ"></canvas></div><div class="used-colors-text" style="text-align:center;font-size:11px;">🔍 ホイールで拡大・縮小／ドラッグで移動／ダブルクリックで元に戻す</div><div class="used-colors-text" style="text-align:center;">25.4 DPI換算・元データのまま</div><div class="cc-protect"><div class="used-colors-text" style="text-align:left;">🎯 <b>守る色</b>：上の元画像で、残したい色（標識の赤など）をクリックすると、その色を3通りの変換で必ず残します（最大4色）。</div><div id="cc-protect-list" class="psd-palette-grid" style="justify-content:flex-start;"></div></div></div>
-    <div class="preview-card cc-var-card" data-var="std"><h3>① 標準色のみ</h3><div class="cc-var-sub">無償の標準色（基本16色＋OP-03・05）から選んだ16色</div><canvas id="cc-var-std"></canvas><div class="psd-palette-grid" id="cc-var-std-chips"></div><div class="used-colors-text" id="cc-var-std-text"></div><button type="button" class="btn-chip-action cc-var-btn" data-var-btn="std">この変換で進める</button></div>
-    <div class="preview-card cc-var-card" data-var="op3"><h3>② 標準色＋オプション3色</h3><div class="cc-var-sub">標準色13色＋有償オプション3色＝計16色</div><canvas id="cc-var-op3"></canvas><div class="psd-palette-grid" id="cc-var-op3-chips"></div><div class="used-colors-text" id="cc-var-op3-text"></div><button type="button" class="btn-chip-action cc-var-btn" data-var-btn="op3">この変換で進める</button></div>
-    <div class="preview-card cc-var-card" data-var="max"><h3>③ 最大表現（計16色）</h3><div class="cc-var-sub">標準色＋オプションカラーの全色から、元画像に最も近い16色を自動選択（有償色が増えると、お見積もりが上がります）</div><canvas id="cc-var-max"></canvas><div class="psd-palette-grid" id="cc-var-max-chips"></div><div class="used-colors-text" id="cc-var-max-text"></div><button type="button" class="btn-chip-action cc-var-btn" data-var-btn="max">この変換で進める</button></div>
+    <div class="preview-card cc-var-card" data-var="std"><h3>① 標準色のみ</h3><div class="cc-var-sub">無料の標準色（基本16色＋OP-03・05）から選んだ16色</div><canvas id="cc-var-std"></canvas><div class="psd-palette-grid" id="cc-var-std-chips"></div><div class="used-colors-text" id="cc-var-std-text"></div><button type="button" class="btn-chip-action cc-var-btn" data-var-btn="std">この変換で進める</button></div>
+    <div class="preview-card cc-var-card" data-var="op3"><h3>② 標準色＋オプション3色</h3><div class="cc-var-sub">標準色13色＋有料オプション3色＝計16色</div><canvas id="cc-var-op3"></canvas><div class="psd-palette-grid" id="cc-var-op3-chips"></div><div class="used-colors-text" id="cc-var-op3-text"></div><button type="button" class="btn-chip-action cc-var-btn" data-var-btn="op3">この変換で進める</button></div>
+    <div class="preview-card cc-var-card" data-var="max"><h3>③ 最大表現（計16色）</h3><div class="cc-var-sub">標準色＋オプションカラーの全色から、元画像に最も近い16色を自動選択（有料色が増えると、お見積もりが上がります）</div><canvas id="cc-var-max"></canvas><div class="psd-palette-grid" id="cc-var-max-chips"></div><div class="used-colors-text" id="cc-var-max-text"></div><button type="button" class="btn-chip-action cc-var-btn" data-var-btn="max">この変換で進める</button></div>
   </div>
   <div class="file-note cc-var-note" id="cc-var-note" style="text-align:center;margin:-6px 0 14px;">画像を選ぶと、3通りの自動変換を表示します。「この変換で進める」を押した変換が、お見積もり・PSD保存・ご注文の対象になります（色は下のパレットで手動でも変えられます）。</div>
   <div class="preview-grid cc-manual-card" id="cc-manual-card" hidden>
@@ -322,8 +322,8 @@
 
     <!-- ▼ オプションカラーパレット用セクション ▼ -->
     <div class="palette-box cc-pal-compact" style="border-color:#22c55e;">
-      <label style="color:#4ade80;">2. オプションカラーパレット（有償／OP-01 〜 OP-30 ※OP-03・05を除く）</label>
-      <small>※<strong>オプションカラーは有償</strong>です。1回のご注文につき1色 <strong>¥10,000</strong>（税別・面積に関係なく定額）で加算されます（<strong>10㎡以上はオプションカラー3色まで、50㎡以上は6色まで無料！</strong>）。パレットにない色をお作りする<strong>特注カラー（オリジナル配色）は1色 ¥35,000</strong>（税別）です。</small>
+      <label style="color:#4ade80;">2. オプションカラーパレット（有料／OP-01 〜 OP-30 ※OP-03・05を除く）</label>
+      <small>※<strong>オプションカラーは有料</strong>です。1回のご注文につき1色 <strong>¥10,000</strong>（税別・面積に関係なく定額）で加算されます（<strong>10㎡以上はオプションカラー3色まで、50㎡以上は6色まで無料！</strong>）。パレットにない色をお作りする<strong>特注カラー（オリジナル配色）は1色 ¥35,000</strong>（税別）です。</small>
       <div class="palette-controls">
         <button type="button" id="cc-btn-op-clear" class="btn-chip-action">すべて解除</button>
       </div>
@@ -392,8 +392,8 @@
     </div>
 
     <div class="palette-box" style="margin-top:20px; border-color:#3b82f6;">
-      <label style="color:#60a5fa;">2. オプションカラーパレット（有償／OP-01 〜 OP-30 ※OP-03・05を除く）</label>
-      <small>※<strong>オプションカラーは有償</strong>です。1回のご注文につき1色¥10,000（税別）。パレットにない特注カラー（オリジナル配色）は1色¥35,000（税別）。こちらは壁紙シミュレーション用の色見本です（実際の壁紙製品としての注文機能は含みません）。</small>
+      <label style="color:#60a5fa;">2. オプションカラーパレット（有料／OP-01 〜 OP-30 ※OP-03・05を除く）</label>
+      <small>※<strong>オプションカラーは有料</strong>です。1回のご注文につき1色¥10,000（税別）。パレットにない特注カラー（オリジナル配色）は1色¥35,000（税別）。こちらは壁紙シミュレーション用の色見本です（実際の壁紙製品としての注文機能は含みません）。</small>
       <div class="palette-controls">
         <button type="button" id="cw-btn-op-clear" class="btn-chip-action">すべて解除</button>
       </div>
@@ -477,7 +477,7 @@
     <div class="delivery-notice-box"><div class="delivery-notice-icon">🚚</div><div><div class="delivery-notice-title">お届け目安</div><div class="delivery-notice-text">標準納期：デザイン確定から20営業日〜</div><div style="font-size:12px;color:#d4d4d8;margin-top:4px;">※時期により納期は前後します。デザイン・サイズによっても変わります。お急ぎの場合は必ず事前に納期をお問い合わせください。<br>※配送はヤマト運輸（クロネコヤマト便）にて発送いたします。</div></div></div>
     <div class="summary-row total"><div class="summary-label">合計金額 (税込)</div><div class="summary-value" id="cc-total">¥19,250</div></div>
     <div class="file-note" style="text-align:center;margin-top:12px;">※画面上でご確認いただいているプレビュー・パース表示はあくまでイメージです。実際の製品の色味・質感・見え方とは異なる場合がございます。</div>
-    <div class="file-note cancel-note" style="text-align:center;margin-top:6px;">※キャンセルについて：ご注文（発注）後3日以内は無償でキャンセル承ります。それ以降のキャンセルはお受けできませんので、あらかじめご了承ください。</div>
+    <div class="file-note cancel-note" style="text-align:center;margin-top:6px;">※キャンセルについて：ご注文（発注）後3日以内は無料でキャンセル承ります。それ以降のキャンセルはお受けできませんので、あらかじめご了承ください。</div>
   </div>
 
   <button type="button" id="cc-delivery-inquiry" class="btn-submit" style="background:#6366f1;color:#fff;margin-top:15px;">📅 納期についてお問い合わせする（正式ご注文前に必ずご確認ください）（その他仕上がり、大口、カット等ご相談はこちら）</button>
@@ -522,9 +522,9 @@
 <li>16色特色印刷機による、文字、画像やグラデーション表現を含む製品</li>
 <li>使用色については、最大16色の組合せの範囲にて、以下より選択となります
 <ul>
-<li>無償カラー16色</li>
-<li>有償オプションカラー30色（1色 10,000円・税別）※OP-03・OP-5は無償適用</li>
-<li>有償特注色（1色 35,000円・税別）</li>
+<li>無料カラー16色</li>
+<li>有料オプションカラー30色（1色 10,000円・税別）※OP-03・OP-5は無料適用</li>
+<li>有料特注色（1色 35,000円・税別）</li>
 </ul></li>
 <li>納入仕様は、カット・ループともに500mm角仕上げを標準とします（変則サイズへのカット加工も可：別途見積）</li>
 </ul>
@@ -557,7 +557,7 @@
 <li>印刷機の解像度により文字や線の再現には最小サイズの制限があります。</li>
 <li>通常の使用環境において、意匠として大きな違和感のない状態を目安とします</li>
 </ul>
-<p class="qs-note">※完全に同一の色になることを保証するものではありません。<br>※色校正（サンプル作成）は有償にて承ります。</p>
+<p class="qs-note">※完全に同一の色になることを保証するものではありません。<br>※色校正（サンプル作成）は有料にて承ります。</p>
 <h5>5-2. 写真調画像およびグラデーション表現について</h5>
 <p>写真調画像やグラデーションにつきましては、16色特色印刷の使用範囲内にて、以下の点を目安に、見た目での確認を基準とします。</p>
 <ul>
@@ -581,7 +581,7 @@
 
 <h4>8. 色校正・意匠確認について</h4>
 <ul>
-<li>色校正（サンプル作成）は有償にて承ります。実施の要否につきましては、御取引先様のご判断にお任せいたします。</li>
+<li>色校正（サンプル作成）は有料にて承ります。実施の要否につきましては、御取引先様のご判断にお任せいたします。</li>
 <li>色味・意匠は、事前の色校正サンプルのご承認、または事前配布のカラーチャートサンプルでのご理解をもって最終決定とさせていただきます。</li>
 <li>ご承認後の色味・意匠に関するご要望につきましては、原則として再製作の対象外となります。</li>
 </ul>
@@ -1660,7 +1660,7 @@
   // ① カーペット用：3通りの自動変換（① 標準色のみ／② 標準色＋オプション3色／③ 最大表現）
   // 元画像の色の分布から、色の近さ（Lab）の合計が最も小さくなる16色を、貪欲法＋入れ替えで選ぶ。
   // ---------------------------------------------------------------------------
-  const FREE_COUNT = FREE_PALETTE.length; // 無償色（基本16色＋OP-03・05）
+  const FREE_COUNT = FREE_PALETTE.length; // 無料色（基本16色＋OP-03・05）
   const VARIANTS = {
     std: { label: '標準色のみ' },
     op3: { label: '標準色＋オプション3色' },
@@ -1975,7 +1975,7 @@
         });
         const paid = usedEntries.filter((c) => c.isOp && c.price > 0).length;
         $('cc-var-' + v + '-text').textContent = '使用 ' + usedEntries.length + '色'
-          + (paid ? '（うち有償オプション ' + paid + '色：' + usedEntries.filter((c) => c.isOp && c.price > 0).map((c) => c.name).join('・') + '）' : '（すべて無償色）')
+          + (paid ? '（うち有料オプション ' + paid + '色：' + usedEntries.filter((c) => c.isOp && c.price > 0).map((c) => c.name).join('・') + '）' : '（すべて無料色）')
           + '・階調表現 ' + pct + '%';
       });
       if (state.variantKeep) {
@@ -2591,7 +2591,7 @@
     },
     // 3通りの自動変換の色（パレット番号）
     autoSets: () => (state.variantSets ? { std: state.variantSets.std.slice(), op3: state.variantSets.op3.slice(), max: state.variantSets.max.slice() } : null),
-    // パレットの全色（番号・名前・色・有償か）。パレットの版を切り替えると色が変わるので、毎回読む
+    // パレットの全色（番号・名前・色・有料か）。パレットの版を切り替えると色が変わるので、毎回読む
     palette: () => ALL_COLORS.map((c, i) => ({ i: i, name: c.name, rgb: c.rgb.slice(), paid: c.isOp ? c.price > 0 : false })),
     // いまパレットで選んでいる色（パレット番号）と階調表現（0〜100）
     current: () => ({
@@ -2632,7 +2632,7 @@
       const data = octx.getImageData(0, 0, imageW, imageH).data;
       off.width = 1; off.height = 1;
       const res = await makeCarpetPsd({ rgba: data.buffer, width: imageW, height: imageH, palette: entries.map((e) => e.rgb), dither: factor, lut: carpetLut(entries),
-        info: null, bleed: CARPET_BLEED, names: { cad: '①CAD画像（図面）', room: '②部屋', img: '③変換画像（減色・実寸 ' + imageW + '×' + imageH + 'mm＝' + sizeW + '×' + sizeH + 'mm＋上下左右' + CARPET_BLEED + 'mm・階調表現 ' + Math.round(factor * 100) + '%）', grid: '④割付（50cm角・端で切るタイルは薄い赤・センター印）' } },
+        info: null, bleed: CARPET_BLEED, names: { cad: '①CAD画像（図面）', room: '②部屋', img: '③変換画像（減色・実寸 ' + imageW + '×' + imageH + 'mm＝' + sizeW + '×' + sizeH + 'mm＋上下左右' + CARPET_BLEED + 'mm・階調表現 ' + Math.round(factor * 100) + '%）', grid: '④割付（500mm角・端で切るタイルは薄い赤・センター印）' } },
         progress || (() => {}));
       const used = (res.used || []).map((i) => entries[i]).filter(Boolean).map((c) => ({ name: c.name, rgb: c.rgb.slice(), paid: c.isOp ? c.price > 0 : false }));
       return { blob: new Blob(res.parts, { type: 'image/vnd.adobe.photoshop' }), width: imageW, height: imageH, psb: Math.max(imageW, imageH) > 30000, used: used, dither: Math.round(factor * 100) };
@@ -2669,12 +2669,12 @@
       let opaque = false;
       for (let i = 3; i < data.length; i += 4096) { if (data[i]) { opaque = true; break; } }
       if (!opaque) throw new Error('画像を実寸に描けませんでした（ブラウザのメモリ不足の可能性があります）。カーペットのサイズを確かめて、もう一度お試しください。');
-      // CAD表示で部屋を選んでいれば、その部屋のカーペット割付（図面・部屋の形・50cm角の割付）もレイヤーに入れる
+      // CAD表示で部屋を選んでいれば、その部屋のカーペット割付（図面・部屋の形・500mm角の割付）もレイヤーに入れる
       const cadEl = document.querySelector('.cad-floor-plan-widget');
       let info = null;
       try { info = cadEl ? (cadEl.cfpWidget ? await cadEl.cfpWidget.carpetPsdInfo(sizeW, sizeH, CARPET_BLEED) : null) : null; } catch (e) { info = null; }
       const res = await makeCarpetPsd({ rgba: data.buffer, width: imageW, height: imageH, palette: activeEntries.map((e) => e.rgb), dither: ditherFactor, lut: carpetLut(activeEntries),
-        info: info, bleed: CARPET_BLEED, names: { cad: '①CAD画像（図面）', room: '②部屋' + (info ? '（' + info.name + '）' : ''), img: '③変換画像（減色・実寸 ' + imageW + '×' + imageH + 'mm＝' + sizeW + '×' + sizeH + 'mm＋上下左右' + CARPET_BLEED + 'mm' + (carpetImageScale() !== 1 ? '・画像の大きさ ' + Math.round(carpetImageScale() * 100) + '%' + (carpetImageScale() < 1 ? '・余白は透明（色なし）' : '') : '') + '）', grid: '④割付（50cm角・端で切るタイルは薄い赤・センター印）' } },
+        info: info, bleed: CARPET_BLEED, names: { cad: '①CAD画像（図面）', room: '②部屋' + (info ? '（' + info.name + '）' : ''), img: '③変換画像（減色・実寸 ' + imageW + '×' + imageH + 'mm＝' + sizeW + '×' + sizeH + 'mm＋上下左右' + CARPET_BLEED + 'mm' + (carpetImageScale() !== 1 ? '・画像の大きさ ' + Math.round(carpetImageScale() * 100) + '%' + (carpetImageScale() < 1 ? '・余白は透明（色なし）' : '') : '') + '）', grid: '④割付（500mm角・端で切るタイルは薄い赤・センター印）' } },
         (v) => { button.textContent = 'PSDを作成中… ' + Math.round(v * 100) + '%'; });
       const used = res.used.map((i) => activeEntries[i]);
       state.lastUsedColorEntries = used;
@@ -2699,7 +2699,7 @@
   // 実寸（1px = 1mm）の変換画像を PNG で保存（画面のプレビューの縮小画像ではなく、元画像を実寸にしてから変換したもの）
 
   // ---------------------------------------------------------------------------
-  // カーペットの SVG（実寸 mm・Inkscape のレイヤー付き）：①CAD画像 ②部屋 ③変換画像 ④割付（50cm角・端で切るタイル・センター）
+  // カーペットの SVG（実寸 mm・Inkscape のレイヤー付き）：①CAD画像 ②部屋 ③変換画像 ④割付（500mm角・端で切るタイル・センター）
   // ③は変換画像（実寸 1px = 1mm）を色ごとに画素の境目でなぞったベクター（パレットの色ごとのグループ・色の名前付き）。
   // 点が細かすぎる（境目が多すぎる）ときは、③を画像（PNG）で入れる。
   // ---------------------------------------------------------------------------
@@ -2824,7 +2824,7 @@
         const url = await toUrl(await pngOf(full.canvas));
         img = '<image x="0" y="0" width="' + w + '" height="' + h + '" preserveAspectRatio="none" style="image-rendering:pixelated" href="' + url + '" xlink:href="' + url + '"/>\n';
       }
-      // ④ 割付（50cm角・端で切るタイルは薄い赤・外枠・センター）
+      // ④ 割付（500mm角・端で切るタイルは薄い赤・外枠・センター）
       const tiles = [];
       if (info ? (info.tiles ? info.tiles.length : false) : false) info.tiles.forEach((t) => tiles.push(t));
       else for (let y = B; y < h - B; y += 500) for (let x = B; x < w - B; x += 500) tiles.push({ x, y, w: Math.min(500, w - B - x), h: Math.min(500, h - B - y), cut: false });
@@ -2846,7 +2846,7 @@
         + '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="' + w + 'mm" height="' + h + 'mm" viewBox="0 0 ' + w + ' ' + h + '">\n'
         + '<title>' + esc('カーペット ' + full.sizeW + '×' + full.sizeH + 'mm') + '</title>\n'
         + layer('layer1', '①CAD画像（図面）', cad) + layer('layer2', '②部屋' + (info ? '（' + info.name + '）' : ''), room)
-        + layer('layer3', imgName, img) + layer('layer4', '④割付（50cm角・端で切るタイルは薄い赤・センター）', grid)
+        + layer('layer3', imgName, img) + layer('layer4', '④割付（500mm角・端で切るタイルは薄い赤・センター）', grid)
         + '</svg>\n';
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));

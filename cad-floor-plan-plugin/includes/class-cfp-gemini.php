@@ -453,7 +453,7 @@ class CFP_Gemini {
             if (!isset($c['name'], $c['hex'])) {
                 continue;
             }
-            $lines[] = sprintf('%s %s%s', sanitize_text_field($c['name']), sanitize_text_field($c['hex']), !empty($c['paid']) ? '（有償）' : '');
+            $lines[] = sprintf('%s %s%s', sanitize_text_field($c['name']), sanitize_text_field($c['hex']), !empty($c['paid']) ? '（有料）' : '');
         }
         return implode("\n", $lines);
     }

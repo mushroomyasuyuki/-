@@ -281,7 +281,7 @@
         chips.appendChild(c);
       });
       const paid = out.usedEntries.filter((c) => (c.isOp ? c.price > 0 : false));
-      $('cfp-gemini-result-text').textContent = '使用 ' + out.usedEntries.length + '色' + (paid.length ? '（うち有償オプション ' + paid.length + '色：' + paid.map((c) => c.name).join('・') + '）' : '（すべて無償色）') + '・階調表現 ' + Math.round(dz) + '%' + (res.comment ? '\nGemini：' + res.comment : '');
+      $('cfp-gemini-result-text').textContent = '使用 ' + out.usedEntries.length + '色' + (paid.length ? '（うち有料オプション ' + paid.length + '色：' + paid.map((c) => c.name).join('・') + '）' : '（すべて無料色）') + '・階調表現 ' + Math.round(dz) + '%' + (res.comment ? '\nGemini：' + res.comment : '');
       $('cfp-gemini-result-card').hidden = false;
       last = { indices: out.usedEntries.map((e) => L.colors.indexOf(e)).filter((i) => i >= 0) };
       status('✅ 学習した癖（例 ' + (res.examples || cfg.examples || 0) + ' 件をまとめた癖）で変換しました。', 'ok');

@@ -28,7 +28,7 @@ class CFP_Carpet_Order {
     const TAX_RATE = 0.10;
     const PRICE_PER_COLOR = 10000; // オプションカラー（OP-xx）1色の値段（税別）
     const PRICE_CUSTOM_COLOR = 35000; // パレットにない特注カラー1色の値段（税別）
-    const FREE_OP = ['OP-03', 'OP-05']; // オプション色のうち無償の色
+    const FREE_OP = ['OP-03', 'OP-05']; // オプション色のうち無料の色
     // HPの初期（旧パレット）の色。特許ページの FREE_PALETTE・OP_PALETTE_RAW と同じ
     /** The name of a preview case (A案／B案／C案…). A case whose colours were chosen by hand gets its own name. */
     private static function vlabel($o, $k) {
@@ -592,7 +592,7 @@ class CFP_Carpet_Order {
     private static function palette_html() {
         // 無料の印は、オプションカラーのうち無料の色（OP-03・OP-05）にだけ付ける（標準色は見出しに無料と書く）
         $chip = function ($c, $free_mark) {
-            return '<li><span class="co-sw" style="background:' . esc_attr($c[1]) . '"></span><b>' . esc_html($c[0]) . '</b>'
+            return '<li><span class="co-sw" style="background:' . esc_attr($c[1]) . '"></span><b>' . esc_html(self::shown_name($c[0])) . '</b>'
                 . ($free_mark ? '<i>無料</i>' : '') . '</li>';
         };
         $free = '';
@@ -607,12 +607,17 @@ class CFP_Carpet_Order {
             . '<h3><span class="co-sq" aria-hidden="true"></span>オプションカラー（30色）</h3><ul class="co-pal">' . $opt . '</ul>';
     }
 
+    /** 注文ページに出す色名：「基本-01」は「標準色-01」と見せる（中の色名・工場への色名は「基本-01」のまま）. */
+    private static function shown_name($name) {
+        return preg_replace('/^基本-/u', '標準色-', (string) $name);
+    }
+
     /** 色が流れる帯：標準色とオプションカラーの2段（同じ並びを2回入れて、切れ目なく流す）. */
     private static function marquee_html() {
         $row = function ($label, $list, $rev, $sec) {
             $items = '';
             foreach ($list as $c) {
-                $items .= '<span><i style="background:' . esc_attr($c[1]) . '"></i>' . esc_html($c[0]) . '</span>';
+                $items .= '<span><i style="background:' . esc_attr($c[1]) . '"></i>' . esc_html(self::shown_name($c[0])) . '</span>';
             }
             return '<div class="co-marquee' . ($rev ? ' is-rev' : '') . '"><p class="co-marquee-label"><span class="co-sq"></span>' . esc_html($label) . '</p>'
                 . '<div class="co-marquee-view"><div class="co-marquee-track" style="--dur:' . $sec . 's">' . $items . $items . '</div></div></div>';

@@ -1,4 +1,4 @@
-<!-- CAD Floor Plan 3D Simulator v3.1.45 (embed) -->
+<!-- CAD Floor Plan 3D Simulator v3.1.46 (embed) -->
 <style>
 .cad-floor-plan-widget{max-width:1200px;margin:20px auto;color:#f4f4f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 .cad-floor-plan-widget *{box-sizing:border-box}
@@ -4243,7 +4243,7 @@
       });
       const area = CADParser.calculateArea(room.vertices);
       let text = '図面から「' + (room.name || '部屋') + '」のサイズ ' + fmtMm(w) + '×' + fmtMm(h) + ' mm を読み取り、'
-        + 'カーペットを ' + fmtMm(tileW) + '×' + fmtMm(tileH) + ' mm（50cm角を部屋の中心から割り付け、端の切れる部分も1枚として計算：横' + lay.cols + '枚×縦' + lay.rows + '枚）、'
+        + 'カーペットを ' + fmtMm(tileW) + '×' + fmtMm(tileH) + ' mm（500mm角を部屋の中心から割り付け、端の切れる部分も1枚として計算：横' + lay.cols + '枚×縦' + lay.rows + '枚）、'
         + (wallLocked
           ? 'お部屋パースの奥行を ' + fmtMm(applied['persp-floor-depth'] || h) + ' mm に設定しました（壁紙の幅・高さは、展開図で選んだ壁のサイズのままです）。'
           : 'お部屋パース・壁紙のサイズを 幅' + fmtMm(applied['persp-width'] || w)
@@ -4264,7 +4264,7 @@
       if (!room) { n.hidden = true; n.textContent = ''; return; }
       const poly = room.vertices.length !== 4 || Math.abs(area - w * h) / (w * h) > 0.01;
       n.hidden = false;
-      n.textContent = '📐 CADで指定した部屋「' + (room.name || '部屋') + '」から算出したサイズです（部屋 ' + fmtMm(w) + '×' + fmtMm(h) + ' mm → 50cm角 横' + lay.cols + '枚×縦' + lay.rows + '枚 = ' + fmtMm(lay.cols * TILE) + '×' + fmtMm(lay.rows * TILE) + ' mm）。'
+      n.textContent = '📐 CADで指定した部屋「' + (room.name || '部屋') + '」から算出したサイズです（部屋 ' + fmtMm(w) + '×' + fmtMm(h) + ' mm → 500mm角 横' + lay.cols + '枚×縦' + lay.rows + '枚 = ' + fmtMm(lay.cols * TILE) + '×' + fmtMm(lay.rows * TILE) + ' mm）。'
         + (poly ? ' ⚠️ 多角形（四角でない）の部屋です。仕様サイズは部屋に外接する四角の大きさで、実際の床面積は ' + fmtArea(area) + '㎡（部屋に敷く枚数 ' + lay.count + ' 枚）です。' : '');
     }
     // ----------------------------------------------- carpet tile layout (割付)
@@ -4441,7 +4441,7 @@
       if (previewOffset) return;
       const off = this.gridOffsets[this.roomIndex] || { x: 0, y: 0 };
       this.$('layout-note').textContent = lay.box
-        ? (this._isSample() ? '仕様サイズのサンプルの部屋（図面なし）の割付（50cm角・部屋の端から）：横 ' : '割付（50cm角・部屋の中心から）：横 ') + lay.cols + ' 枚 × 縦 ' + lay.rows + ' 枚 ＝ 見積もりサイズ ' + fmtMm(lay.cols * TILE) + ' × ' + fmtMm(lay.rows * TILE) + ' mm'
+        ? (this._isSample() ? '仕様サイズのサンプルの部屋（図面なし）の割付（500mm角・部屋の端から）：横 ' : '割付（500mm角・部屋の中心から）：横 ') + lay.cols + ' 枚 × 縦 ' + lay.rows + ' 枚 ＝ 見積もりサイズ ' + fmtMm(lay.cols * TILE) + ' × ' + fmtMm(lay.rows * TILE) + ' mm'
           + '。部屋に敷く枚数 ' + lay.count + ' 枚（うち端で切る ' + lay.cut + ' 枚、薄い赤）。'
           + (off.x || off.y ? '割付のずらし：横 ' + Math.round(off.x) + ' mm・縦 ' + Math.round(off.y) + ' mm。' : '')
           + (hasDesign ? '' : '①でカーペット用のデザイン画像を処理すると、変換画像を重ねて表示します。')
@@ -4575,7 +4575,7 @@
           { name: '①元図面', draw: draw1 },
           { name: '②部屋（' + name + '）', draw: draw2 },
           { name: '③画像（変換画像・大きさ' + Math.round(this._imgScale() * 100) + '%・割付の範囲＋上下左右' + (window.cfpCarpetBleed || 0) + 'mm）', draw: draw3 },
-          { name: '④割付（50cm角 横' + lay.cols + '×縦' + lay.rows + '枚）', draw: draw4 },
+          { name: '④割付（500mm角 横' + lay.cols + '×縦' + lay.rows + '枚）', draw: draw4 },
           { name: '⑤センター（部屋の中心・固定）', draw: draw5 },
         ], 25.4 * k, (v) => this.status('割付のPSDを作成しています… ' + Math.round(v * 100) + '%', 'loading'));
         const blob = new Blob(parts, { type: 'image/vnd.adobe.photoshop' });
