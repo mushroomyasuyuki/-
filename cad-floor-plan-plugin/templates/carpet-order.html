@@ -130,6 +130,7 @@
 #cfp-co .co-stats dd{margin:0;font-family:Montserrat,var(--sans);font-weight:800;font-size:44px;line-height:1.15;color:#fff;font-variant-numeric:tabular-nums}
 #cfp-co .co-src-help{display:block;margin-top:6px;font-weight:700;color:var(--ink)}
 #cfp-co .co-stats .co-stat-pre{font-size:.7em}
+#cfp-co .co-install-note{margin:10px auto 16px;max-width:46em;padding:10px 14px;border-radius:10px;background:#FFF6D6;border-left:4px solid var(--yellow);font-size:13.5px;line-height:1.8;color:var(--ink);font-weight:500}
 #cfp-co .co-stat-note{margin:4px 0 0;font-size:11px;line-height:1.5;color:var(--ink-2)}
 #cfp-co .co-stats small{display:inline;margin:0 0 0 4px;font-family:var(--sans);font-size:14px;font-weight:700;color:var(--yellow)}
 #cfp-co .co-band .co-index{margin-top:44px;border-top-color:var(--line)}
@@ -146,12 +147,18 @@
 #cfp-co .co-order-head .co-kicker+.co-info-h{text-align:left}
 #cfp-co .co-order-head .co-kicker+.co-info-h::after{margin-left:0}
 
-/* 基本16色が流れる帯 */
-#cfp-co .co-marquee{overflow:hidden;margin:20px 0 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-#cfp-co .co-marquee-track{display:flex;gap:30px;width:max-content;animation:co-marquee 48s linear infinite}
+/* 色が流れる帯（標準色・オプションカラー） */
+#cfp-co .co-marquees{margin:20px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#cfp-co .co-marquee{display:flex;align-items:center;gap:14px;padding:12px 0}
+#cfp-co .co-marquee+.co-marquee{border-top:1px solid var(--line)}
+#cfp-co .co-marquee-label{flex:0 0 auto;margin:0;min-width:8.5em;font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+#cfp-co .co-marquee-view{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+#cfp-co .co-marquee-track{display:flex;gap:30px;width:max-content;animation:co-marquee var(--dur,32s) linear infinite}
+#cfp-co .co-marquee.is-rev .co-marquee-track{animation-direction:reverse}
 #cfp-co .co-marquee:hover .co-marquee-track{animation-play-state:paused}
-#cfp-co .co-marquee span{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:500;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
-#cfp-co .co-marquee i{display:block;width:22px;height:22px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(8,42,73,.18)}
+#cfp-co .co-marquee-track span{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:500;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+#cfp-co .co-marquee-track i{display:block;width:22px;height:22px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(8,42,73,.18)}
+#cfp-co .co-sq{display:inline-block;width:.62em;height:.62em;background:#111;margin-right:.4em;vertical-align:.08em}
 @keyframes co-marquee{to{transform:translateX(-50%)}}
 
 /* 4つの特長 */
@@ -445,6 +452,7 @@ html.cfp-co-modal-open{overflow:hidden}
   #cfp-co .co-btn-line{padding:12px 24px}
   #cfp-co .co-index{grid-template-columns:repeat(2,minmax(0,1fr))}
   #cfp-co .co-points{grid-template-columns:1fr}
+  #cfp-co .co-marquee{flex-direction:column;align-items:stretch;gap:8px}
   #cfp-co .co-points li{display:grid;grid-template-columns:46px 1fr;gap:2px 14px;align-items:center;text-align:left}
   #cfp-co .co-pt-ic{grid-row:span 2;margin:0;align-self:start}
   #cfp-co .co-flow{grid-template-columns:1fr}
@@ -513,7 +521,7 @@ html.cfp-co-modal-open{overflow:hidden}
     <h2 class="co-info-h">マッシュオフィスのタイルカーペット</h2>
     <dl class="co-stats">
       <div><dt>タイル1枚</dt><dd>500<small>mm角</small></dd><p class="co-stat-note">カット／ループ（2種）</p></div>
-      <div><dt>選べるカラー</dt><dd>16<small>色</small></dd><p class="co-stat-note">有償色を含みます</p></div>
+      <div><dt>選べるカラー</dt><dd>46<small>色</small></dd><p class="co-stat-note">有料色を含みます</p></div>
       <div><dt>制作納期</dt><dd><span class="co-stat-pre">約</span>20<small>営業日</small></dd><p class="co-stat-note">時期により納期は前後します</p></div>
     </dl>
   <ul class="co-points co-reveal" aria-label="マッシュオフィスのタイルカーペットの特長"><li style="--d:0.00s"><span class="co-pt-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15c0-3 1-7 1-9h5l1 4c2 1 6 2 8 3 1 .5 1 2 1 3v2H4z"/><path d="M4 18h16"/></svg></span><b>土足OK・<wbr>ペットもOK</b><span class="co-pt-tx">重歩行用タイルカーペットの耐久性があるので、土足やペットのいるお部屋もOKです。フローリングと違い、ワンちゃんが滑りにくく、足腰を痛めにくくなります。</span></li><li style="--d:0.08s"><span class="co-pt-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg></span><b>防炎物品の認定</b><span class="co-pt-tx">防炎・制電の性能有り。消防法規定による防炎物品が必要な店舗や展示会、オフィスにも使えます。</span></li><li style="--d:0.16s"><span class="co-pt-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="14.5" y="14.5" width="8" height="8" rx="1" transform="rotate(-8 18.5 18.5)"/></svg></span><b>洗える・<wbr>替えられる</b><span class="co-pt-tx">500mm角のタイルなので、汚れた1枚を外してクリーニング。傷んだら、その1枚だけ交換できます。</span></li><li style="--d:0.24s"><span class="co-pt-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><b>プレビュー選択から<wbr>決定</b><span class="co-pt-tx">担当者が色を置き換えた数案をメールでお送りし、色修正も頼めます。ご予算に合わせ選んでからお支払い。</span></li></ul>
@@ -543,7 +551,7 @@ html.cfp-co-modal-open{overflow:hidden}
   </div>
 
 
-  <div class="co-marquee" aria-hidden="true"><div class="co-marquee-track"><span><i style="background:#EFEFEF"></i>基本-01</span><span><i style="background:#E8AB82"></i>基本-02</span><span><i style="background:#DB9514"></i>基本-03</span><span><i style="background:#898989"></i>基本-04</span><span><i style="background:#95B7E1"></i>基本-05</span><span><i style="background:#C8161E"></i>基本-06</span><span><i style="background:#DC5310"></i>基本-07</span><span><i style="background:#FABE00"></i>基本-08</span><span><i style="background:#218F49"></i>基本-09</span><span><i style="background:#005EAD"></i>基本-10</span><span><i style="background:#5B1131"></i>基本-11</span><span><i style="background:#5D2B17"></i>基本-12</span><span><i style="background:#322B29"></i>基本-13</span><span><i style="background:#263F22"></i>基本-14</span><span><i style="background:#082A49"></i>基本-15</span><span><i style="background:#000000"></i>基本-16</span><span><i style="background:#EFEFEF"></i>基本-01</span><span><i style="background:#E8AB82"></i>基本-02</span><span><i style="background:#DB9514"></i>基本-03</span><span><i style="background:#898989"></i>基本-04</span><span><i style="background:#95B7E1"></i>基本-05</span><span><i style="background:#C8161E"></i>基本-06</span><span><i style="background:#DC5310"></i>基本-07</span><span><i style="background:#FABE00"></i>基本-08</span><span><i style="background:#218F49"></i>基本-09</span><span><i style="background:#005EAD"></i>基本-10</span><span><i style="background:#5B1131"></i>基本-11</span><span><i style="background:#5D2B17"></i>基本-12</span><span><i style="background:#322B29"></i>基本-13</span><span><i style="background:#263F22"></i>基本-14</span><span><i style="background:#082A49"></i>基本-15</span><span><i style="background:#000000"></i>基本-16</span></div></div>
+  {{CFP_MARQUEE}}
 
 
 
@@ -554,7 +562,7 @@ html.cfp-co-modal-open{overflow:hidden}
     <p class="co-info-lead">店舗やオフィスで長く使える、マッシュオフィスの重歩行用タイルカーペットです。</p>
     <div class="co-cmp-wrap"><table class="co-cmp co-strength">
       <thead><tr><th scope="col">項目</th><th scope="col" class="is-us">マッシュオフィスのタイルカーペット</th></tr></thead>
-      <tbody><tr><th scope="row">用途</th><td>土足で使えます。重歩行用タイルカーペットにつき人の多い店舗・オフィスにも対応しています。</td></tr><tr><th scope="row">染め方</th><td>高耐久性のナイロン糸を染めます。こすれても色落ちしません。</td></tr><tr><th scope="row">防炎・制電</th><td>防炎物品認定品・制電性能あり<span class="co-certs"><img src="{{CFP_BADGE_BOUEN}}" alt="防炎マーク"><img src="{{CFP_BADGE_SEIDEN}}" alt="制電マーク"></span></td></tr><tr><th scope="row">形状</th><td>50cm角のタイル。汚れたら1枚だけ外して水洗い、傷んだら1枚だけ交換できます。</td></tr><tr><th scope="row">製品仕様</th><td>全厚 カット約9mm／ループ約7mm。裏地はガラス繊維＋塩ビで、反りやずれが起きにくく寸法精度が安定しています。</td></tr><tr><th scope="row">対応面積</th><td>タイルを並びつなげるので、何百㎡でも敷けます。受注数量により㎡単価が下がります。</td></tr><tr><th scope="row">仕上がり感の確認</th><td>色を置き換えた仕上がりイメージを3案お送りします（修正可）。選んでからお支払い。</td></tr><tr><th scope="row">キャンセル</th><td>発注から3日以内は無償でキャンセルできます。</td></tr><tr><th scope="row">法人向け</th><td>適格請求書発行事業者の登録番号を表示。決済後のメールに消費税額も記載します。</td></tr></tbody></table></div>
+      <tbody><tr><th scope="row">用途</th><td>土足で使えます。重歩行用タイルカーペットにつき人の多い店舗・オフィスにも対応しています。</td></tr><tr><th scope="row">染め方</th><td>高耐久性のナイロン糸を染めます。こすれても色落ちしません。</td></tr><tr><th scope="row">防炎・制電</th><td>防炎物品認定品・制電性能あり<span class="co-certs"><img src="{{CFP_BADGE_BOUEN}}" alt="防炎マーク"><img src="{{CFP_BADGE_SEIDEN}}" alt="制電マーク"></span></td></tr><tr><th scope="row">形状</th><td>500mm角のタイル。汚れたら1枚だけ外してクリーニング、傷んだら1枚だけ交換できます。</td></tr><tr><th scope="row">製品仕様</th><td>全厚 カット約9mm／ループ約7mm。裏地はガラス繊維＋塩ビで、反りやずれが起きにくく寸法精度が安定しています。</td></tr><tr><th scope="row">対応面積</th><td>タイルを並びつなげるので、何百㎡でも敷けます。受注数量により㎡単価が下がります。</td></tr><tr><th scope="row">仕上がり感の確認</th><td>色を置き換えた仕上がりイメージを3案お送りします（修正可）。選んでからお支払い。</td></tr><tr><th scope="row">キャンセル</th><td>発注から3日以内は無料でキャンセルできます。</td></tr><tr><th scope="row">法人向け</th><td>適格請求書発行事業者の登録番号を表示。決済後のメールに消費税額も記載します。</td></tr></tbody></table></div>
   </section>
 
 
@@ -578,18 +586,18 @@ html.cfp-co-modal-open{overflow:hidden}
     <h2 class="co-info-h">色の置き換えについて</h2>
     <p class="co-info-lead">カーペットのプリントは、紙への印刷と違い、糸（パイル）を直接染めるインクジェット捺染方法です。きれいな仕上がりと耐久性のために、ご入稿の画像をカーペット印刷の専用色（最大16色）に置き換えます。</p>
     <div class="co-two co-two-1">
-      <div class="co-card-b"><h3>糸の奥まで、鮮やかに染めるため</h3><p>細かなグラデーションや混ぜた色のまま染めると、インクがパイルの奥まで届かず、毛足が割れたときに白い地が見えてしまいます。色数を限定することで、1色ずつパイル深部までしっかり染まり、力強い発色になります。</p></div>
+      <div class="co-card-b"><h3>糸の奥まで、鮮やかに染めるため</h3><p>細かなグラデーションや混ぜた色のまま染めるとインクがパイルの奥まで届かず、毛足が割れたときに白い地が見えてしまいます。色数を限定することで、1色ずつパイル深部までしっかり染まり、力強い発色になります。</p></div>
     </div>
     <div class="co-caution">
       <b>製作上のご注意</b>
-      <ul><li>染料や捺染印刷の特性上、実際の仕上がりや風合いは、画面のイメージと異なることがあります。</li><li>濃い色は太く、薄い色は濃い色に押されて細くなりやすいです。文字は1文字10cm角くらいまでがきれいに出ます。</li></ul>
+      <ul><li>染料や捺染印刷の特性上、実際の仕上がりや風合いは、画面のイメージと異なることがあります。</li><li>濃い色は太く、薄い色は濃い色に押されて細くなりやすいです。文字は1文字10cm角くらいまでがきれいに出ます。</li><li>施工（敷き込み作業）はお受けしておりません。お客様ご自身、または内装業者様での施工をお願いいたします。</li></ul>
     </div>
   </section>
 
   <section class="co-info co-reveal" id="co-palette">
     <p class="co-kicker">Color <span>Palette</span></p>
     <h2 class="co-info-h">使える色（カラーパレット）</h2>
-    <p class="co-info-lead">ご入稿の画像は、下のカラーパレット（46色）から最大16色以内までに置き換えて印刷します。標準色とOP-03・OP-05は無償、そのほかのオプションカラーは1色につき ¥10,000（税別・10㎡以上は3色まで無料、50㎡以上は6色まで無料）です。カラーパレットにない色をお作りする場合は特注カラーとして1色 ¥35,000（税別）です。どの色を使うかは、プレビューの案でご確認いただけます。</p>
+    <p class="co-info-lead">ご入稿の画像は、下のカラーパレット（46色）から最大16色以内までに置き換えて印刷します。標準色とOP-03・OP-05は無料、そのほかのオプションカラーは1色につき ¥10,000（税別・10㎡以上は3色まで無料、50㎡以上は6色まで無料）です。カラーパレットにない色をお作りする場合は特注カラーとして1色 ¥35,000（税別）です。どの色を使うかは、プレビューの案でご確認いただけます。</p>
     <div class="co-pal-wrap">{{CFP_PALETTE}}</div>
     <p class="co-info-note">画面の色は目安です。実際の糸の色とは、モニターや光の当たり方で見え方が異なります。</p>
   </section>
@@ -623,7 +631,7 @@ html.cfp-co-modal-open{overflow:hidden}
       </div>
       <div class="co-card-b"><h3>お手入れと使う場所</h3><dl>
         <dt>ふだんのお手入れ</dt><dd>掃除機でホコリを吸い取る</dd>
-        <dt>部分洗い</dt><dd>汚れたタイルだけ外し、中性洗剤で水洗いして日陰干し</dd>
+        <dt>部分洗い</dt><dd>汚れたタイルだけ外し、中性洗剤でクリーニングして日陰干し</dd>
         <dt>おすすめの場所</dt><dd>店舗の入口、展示会のPOP、オフィス、商業施設の案内サイン</dd>
         <dt>耐久性</dt><dd>土足・人通りの多い場所にも対応</dd></dl></div>
     </div>
@@ -645,11 +653,11 @@ html.cfp-co-modal-open{overflow:hidden}
         <div><dt>ループパイル</dt><dd>¥13,300<small>／㎡</small><span>税込 ¥14,630</span></dd></div></dl></div>
     </div>
     <div class="co-two co-price-notes">
-      <div class="co-card-b"><h3>オプションカラー</h3><p>基本の16色（とOP-03・OP-05）は無償です。そのほかのオプションカラーは、1色につき1回のご注文で ¥10,000（税別）。10㎡以上のご注文は3色まで、50㎡以上は6色まで無料です。パレットにない色をお作りする特注カラーは1色 ¥35,000（税別）です。</p></div>
+      <div class="co-card-b"><h3>オプションカラー</h3><p>基本の16色（とOP-03・OP-05）は無料です。そのほかのオプションカラーは、1色につき1回のご注文で ¥10,000（税別）。10㎡以上のご注文は3色まで、50㎡以上は6色まで無料です。パレットにない色をお作りする特注カラーは1色 ¥35,000（税別）です。</p></div>
       <div class="co-card-b"><h3>送料（1箱あたり・税別）</h3><p>本州 ¥2,000／北海道・四国・九州 ¥2,500／沖縄 ¥5,500。ループパイルは1箱20枚（5㎡）、カットパイルは1箱16枚（4㎡）で数えます。ヤマト運輸でお届けします。</p></div>
     </div>
     <div class="co-lead-time co-lead-time-wide"><b>納期（出荷日）</b>お支払い確定後、約20営業日です。時期により納期は前後します。正確な納期（出荷日）は、データサンプル（プレビュー）をお送りするときにお伝えします。</div>
-    <p class="co-info-note">ご注文（発注）後3日以内は無償でキャンセルを承ります。それ以降のキャンセルはお受けできません。</p>
+    <p class="co-info-note">ご注文（発注）後3日以内は無料でキャンセルを承ります。それ以降のキャンセルはお受けできません。</p>
   </section>
 
   <section class="co-info co-reveal" id="co-quality-info">
@@ -670,6 +678,7 @@ html.cfp-co-modal-open{overflow:hidden}
   <section class="co-info co-reveal" id="co-install">
     <details class="co-fold"><summary><h2 class="co-info-h">敷き方（真割とウラ面ナンバー）</h2></summary>
     <p class="co-info-lead">裏地に重い塩ビ樹脂を使っているので、置くだけでもズレにくい製品です。裏面には敷く順番と向きを示すナンバー（矢印・番号）が入っているので、初めての方でも迷わず敷けます。きれいに仕上がるのは、部屋の中心から敷く「真割（しんわり）」です。</p>
+    <p class="co-install-note">※施工（敷き込み作業）はお受けしておりません。お客様ご自身、または内装業者様での施工をお願いいたします。</p>
     <svg viewBox="0 0 500 210" class="co-install-svg" role="img" aria-label="真割：部屋の中心から外側へ順に敷く">
       <rect x="50" y="20" width="400" height="170" fill="#FFFFFF" stroke="#082A49" stroke-width="2" rx="4"/>
       <line x1="250" y1="20" x2="250" y2="190" stroke="#DB9514" stroke-dasharray="4" stroke-width="2"/>

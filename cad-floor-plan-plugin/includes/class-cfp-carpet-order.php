@@ -308,7 +308,7 @@ class CFP_Carpet_Order {
         }
     }
 
-    const SHARE_ORDER = 'デザイン画像とサイズを送るだけ。カーペットの色に置き換えたプレビューをメールでお届けし、案を選んでカードでお支払い。50cm角のオリジナル・プリントタイルカーペットのご注文ページです。';
+    const SHARE_ORDER = 'デザイン画像とサイズを送るだけ。カーペットの色に置き換えたプレビューをメールでお届けし、案を選んでカードでお支払い。500mm角のオリジナル・プリントタイルカーペットのご注文ページです。';
     const SHARE_SIM = '写真・イラスト・ロゴを、カーペット・壁紙の色に置き換えてシミュレーション。お見積もり、お部屋のパース、CAD図面の読み込みまで、ブラウザだけで試せます。';
 
     /** Both pages' share settings (on update and when a page is created). */
@@ -519,7 +519,7 @@ class CFP_Carpet_Order {
             $out .= "\nPSD（実寸 1px＝1mm・" . (int) $ps['w'] . '×' . (int) $ps['h'] . 'px＝' . (int) $o['width'] . '×' . (int) $o['height'] . 'mm＋上下左右5mm・変換画像と割付のレイヤー・' . size_format((int) $ps['size']) . '）：' . "\n" . self::download_url($o, 'psd_' . $k);
             $out .= "\n\n▼ PSDの色（PSDを作ったときに実際に使われた色・" . count($ps['colors'] ?? []) . '色）';
             foreach ((array) ($ps['colors'] ?? []) as $pc) {
-                $out .= "\n・" . $pc['name'] . '　' . (self::is_paid_color($pc['name']) ? '有償' : '無償');
+                $out .= "\n・" . $pc['name'] . '　' . (self::is_paid_color($pc['name']) ? '有料' : '無料');
             }
             $d = (int) ($ps['dither'] ?? 0);
             $out .= "\n\n▼ PSDの階調表現（誤差拡散）：" . $d . '%'
@@ -575,6 +575,7 @@ class CFP_Carpet_Order {
         // 説明の画像（参考例・パイルの写真・制電／防炎マーク）と、無料サンプル請求のメール
         $html = str_replace('{{CFP_ASSET_URL}}', esc_url(CFP_PLUGIN_URL . 'assets/'), $html);
         $html = str_replace('{{CFP_PALETTE}}', self::palette_html(), $html);
+        $html = str_replace('{{CFP_MARQUEE}}', self::marquee_html(), $html);
         $html = str_replace('{{CFP_COMPANY}}', self::company_html(), $html);
         $html = str_replace('{{CFP_UPLOAD_HELP}}', esc_html(self::upload_help_text()), $html);
         $html = CAD_Floor_Plan_Plugin::instance()->fill_badges($html);
@@ -589,10 +590,10 @@ class CFP_Carpet_Order {
 
     /** The colour chips: the 16 standard colours and the option colours (OP-03・OP-05 are free). */
     private static function palette_html() {
-        // 無償の印は、オプションカラーのうち無償の色（OP-03・OP-05）にだけ付ける（標準色は見出しに無償と書く）
+        // 無料の印は、オプションカラーのうち無料の色（OP-03・OP-05）にだけ付ける（標準色は見出しに無料と書く）
         $chip = function ($c, $free_mark) {
             return '<li><span class="co-sw" style="background:' . esc_attr($c[1]) . '"></span><b>' . esc_html($c[0]) . '</b>'
-                . ($free_mark ? '<i>無償</i>' : '') . '</li>';
+                . ($free_mark ? '<i>無料</i>' : '') . '</li>';
         };
         $free = '';
         foreach (self::PALETTE_FREE as $c) {
@@ -602,8 +603,25 @@ class CFP_Carpet_Order {
         foreach (self::PALETTE_OPT as $c) {
             $opt .= $chip($c, !self::is_paid_color($c[0]));
         }
-        return '<h3>標準色（16色・無償）</h3><ul class="co-pal co-pal-free">' . $free . '</ul>'
-            . '<h3>オプションカラー（30色）</h3><ul class="co-pal">' . $opt . '</ul>';
+        return '<h3><span class="co-sq" aria-hidden="true"></span>標準色（16色・無料）</h3><ul class="co-pal co-pal-free">' . $free . '</ul>'
+            . '<h3><span class="co-sq" aria-hidden="true"></span>オプションカラー（30色）</h3><ul class="co-pal">' . $opt . '</ul>';
+    }
+
+    /** 色が流れる帯：標準色とオプションカラーの2段（同じ並びを2回入れて、切れ目なく流す）. */
+    private static function marquee_html() {
+        $row = function ($label, $list, $rev, $sec) {
+            $items = '';
+            foreach ($list as $c) {
+                $items .= '<span><i style="background:' . esc_attr($c[1]) . '"></i>' . esc_html($c[0]) . '</span>';
+            }
+            return '<div class="co-marquee' . ($rev ? ' is-rev' : '') . '"><p class="co-marquee-label"><span class="co-sq"></span>' . esc_html($label) . '</p>'
+                . '<div class="co-marquee-view"><div class="co-marquee-track" style="--dur:' . $sec . 's">' . $items . $items . '</div></div></div>';
+        };
+        // 速さは、前の帯（48秒で16色）の1.5倍：1色あたり 2秒
+        return '<div class="co-marquees" aria-hidden="true">'
+            . $row('標準色（16色）', self::PALETTE_FREE, false, count(self::PALETTE_FREE) * 2)
+            . $row('オプションカラー（30色）', self::PALETTE_OPT, true, count(self::PALETTE_OPT) * 2)
+            . '</div>';
     }
 
     /** 会社情報・特定商取引法に基づく表記（settings → 販売者情報）. */
@@ -626,11 +644,11 @@ class CFP_Carpet_Order {
             . $row('ホームページ', $url, true)
             . $row('製造', $s['company_name'])
             . $row('販売価格', 'ご注文ページの価格表と、プレビューでお選びいただく案の金額（税込・送料込み）')
-            . $row('商品代金以外の費用', '送料（1箱あたり：本州 2,000円／北海道・四国・九州 2,500円／沖縄 5,500円・税別）、有償オプションカラー（1色 10,000円・税別）、特注カラー（パレットにない色：1色 35,000円・税別）')
+            . $row('商品代金以外の費用', '送料（1箱あたり：本州 2,000円／北海道・四国・九州 2,500円／沖縄 5,500円・税別）、有料オプションカラー（1色 10,000円・税別）、特注カラー（パレットにない色：1色 35,000円・税別）')
             . $row('お支払い方法', 'クレジットカード（PAY.JP）')
             . $row('お支払い時期', 'プレビューの案をお選びいただいた後、ご注文時にお支払いいただきます')
             . $row('お届け時期', 'お支払い確定後、約20営業日で発送します（時期により納期は前後します）。正確な納期（出荷日）は、データサンプル（プレビュー）をお送りするときにお伝えします')
-            . $row('キャンセル', 'ご注文（発注）後3日以内は無償でキャンセルを承ります。それ以降はお受けできません')
+            . $row('キャンセル', 'ご注文（発注）後3日以内は無料でキャンセルを承ります。それ以降はお受けできません')
             . $row('返品・不良品', 'オーダーメイド品のため、お客様のご都合による返品はお受けできません。製品の不良は「品質基準について」に沿って対応します')
             . '</dl>';
     }
@@ -1021,7 +1039,7 @@ class CFP_Carpet_Order {
             . "\n階調表現（誤差拡散）：" . (int) ($o['previews'][$o['choice']]['dither'] ?? ($o['dither'] ?? 0)) . '%'
             . "\nお支払い金額：" . number_format($p['total']) . "円（税込・うち消費税 " . number_format($p['tax']) . "円）"
             . (self::settings()['company_invoice'] !== '' ? "\n" . self::settings()['company_name'] . "（適格請求書発行事業者登録番号：" . self::settings()['company_invoice'] . "）" : '');
-        self::mail_customer($o, '【ご注文 ' . self::no($o) . '】お支払いが完了しました（正式ご注文）', $o['name'] . " 様\n\nお支払いを確認しました。正式にご注文を承りました。製作に入り、発送の準備ができましたらご連絡いたします。" . "\n" . $ship_line . "\n\n" . $lines . "\n\n※ご注文（発注）後3日以内は無償でキャンセルを承ります。それ以降のキャンセルはお受けできません。" . (!empty($o['receipt']) && $receipt !== '' ? "\n\n領収書（PDF）を添付いたします（領収書番号：" . $o['receipt_no'] . "）。" : ''), array_filter([self::path($o, 'preview_' . $o['choice']), !empty($o['receipt']) ? $receipt : '']));
+        self::mail_customer($o, '【ご注文 ' . self::no($o) . '】お支払いが完了しました（正式ご注文）', $o['name'] . " 様\n\nお支払いを確認しました。正式にご注文を承りました。製作に入り、発送の準備ができましたらご連絡いたします。" . "\n" . $ship_line . "\n\n" . $lines . "\n\n※ご注文（発注）後3日以内は無料でキャンセルを承ります。それ以降のキャンセルはお受けできません。" . (!empty($o['receipt']) && $receipt !== '' ? "\n\n領収書（PDF）を添付いたします（領収書番号：" . $o['receipt_no'] . "）。" : ''), array_filter([self::path($o, 'preview_' . $o['choice']), !empty($o['receipt']) ? $receipt : '']));
         self::mail_admin($o, '【カーペット注文 ' . self::no($o) . '】決済完了（正式発注）', "決済が完了しました。\n\n出荷予定日（お客様・工場に共通）：" . self::ship_plan_text($o['ship_plan']) . '（' . ($o['ship_plan']['from_reply'] ? '工場の納期回答 ' : '工場の回答がないため標準の ') . (int) $o['ship_plan']['days'] . '営業日）'
             . "\n\n" . $lines . "\nPAY.JP 支払いID：" . $o['charge_id'] . "\n\n" . self::download_lines($o) . "\n\n" . self::customer_lines($o));
         if (!empty(self::settings()['factory_on_paid'])) {
@@ -1371,7 +1389,7 @@ class CFP_Carpet_Order {
             $label = self::vlabel($o, $k);
             $p = self::price($o['material'], $o['width'], $o['height'], $o['region'], $previews[$k]['colors']);
             $lines[] = '■ ' . $label . '：' . count($previews[$k]['colors']) . '色'
-                . ($p['paid_count'] ? '（有償オプション色 ' . $p['paid_count'] . '色：' . implode('・', $p['paid_colors']) . ($p['free_applied'] ? '・うち' . $p['free_applied'] . '色は面積の特典で無料' : '') . '）' : '（すべて無償色）')
+                . ($p['paid_count'] ? '（有料オプション色 ' . $p['paid_count'] . '色：' . implode('・', $p['paid_colors']) . ($p['free_applied'] ? '・うち' . $p['free_applied'] . '色は面積の特典で無料' : '') . '）' : '（すべて無料色）')
                 . "\n　合計 " . number_format($p['total']) . '円（税込・送料込み）';
             $files[] = $dir . '/preview_' . $k . '.png';
         }
@@ -1693,7 +1711,7 @@ class CFP_Carpet_Order {
         $p = self::price($o['material'], $o['width'], $o['height'], $o['region'], []);
         $body = $o['name'] . " 様\n\nカーペットのご注文を受け付けました。ありがとうございます。\n\n担当者が、いただいたデザインをカーペットで使える色に変換したプレビュー（色の使い方の違う案）を作成し、あらためてメールでお送りします。プレビューをご確認のうえ、ご希望の案を選んでお支払いいただくと、正式なご注文になります。\n\n"
             . self::spec_lines($o)
-            . "\n\n概算（オプションカラーを使わない場合）：" . number_format($p['total']) . "円（税込・送料込み）\n※有償のオプションカラーを使う案では、1色につき" . number_format(self::PRICE_PER_COLOR) . "円（税別）が加わります。パレットにない特注カラーは1色" . number_format(self::PRICE_CUSTOM_COLOR) . "円（税別）です。\n\n" . self::customer_lines($o);
+            . "\n\n概算（オプションカラーを使わない場合）：" . number_format($p['total']) . "円（税込・送料込み）\n※有料のオプションカラーを使う案では、1色につき" . number_format(self::PRICE_PER_COLOR) . "円（税別）が加わります。パレットにない特注カラーは1色" . number_format(self::PRICE_CUSTOM_COLOR) . "円（税別）です。\n\n" . self::customer_lines($o);
         return self::mail_customer($o, '【ご注文（仮） ' . self::no($o) . '】ご注文（仮）を受け付けました', $body);
     }
 
@@ -2000,7 +2018,7 @@ class CFP_Carpet_Order {
             ['タイルカーペット（' . (self::MATERIALS[$o['material']] ?? '') . '・' . $o['width'] . '×' . $o['height'] . 'mm・' . $p['tiles'] . '枚）', $p['base']],
         ];
         if ((int) $p['op'] > 0) {
-            $rows[] = ['オプションカラー（有償 ' . ((int) $p['paid_count'] - (int) $p['free_applied']) . '色）', $p['op']];
+            $rows[] = ['オプションカラー（有料 ' . ((int) $p['paid_count'] - (int) $p['free_applied']) . '色）', $p['op']];
         }
         $rows[] = ['送料（' . $p['boxes'] . '箱・' . (self::REGIONS[$o['region']][0] ?? '') . '）', $p['shipping']];
         foreach ($rows as $r) {

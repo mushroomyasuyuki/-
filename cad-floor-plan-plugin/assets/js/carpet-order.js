@@ -446,7 +446,7 @@
     o.variants.forEach((v) => {
       const d = document.createElement('div');
       d.className = 'co-var' + (chosen === v.key ? ' on' : '');
-      const paid = v.paid.length ? '有償オプション色 ' + v.paid.length + '色（' + v.paid.join('・') + '）' + (v.free_applied ? '・うち' + v.free_applied + '色は無料特典' : '') : 'すべて無償色';
+      const paid = v.paid.length ? '有料オプション色 ' + v.paid.length + '色（' + v.paid.join('・') + '）' + (v.free_applied ? '・うち' + v.free_applied + '色は無料特典' : '') : 'すべて無料色';
       d.innerHTML = '<h3></h3><img alt=""><div class="co-note"></div><div class="co-var-price"></div><div class="co-note">税込・送料込み</div>';
       d.querySelector('h3').textContent = v.label;
       d.querySelector('img').src = v.img;
