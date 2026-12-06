@@ -53,7 +53,7 @@
         <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="店舗POP・エントランス" class="feature-card-img" loading="lazy">
         <div class="feature-card-body">
           <div class="feature-card-title">🏬 店舗・ショップエントランス</div>
-          <div class="feature-card-text">ブランドロゴやオリジナルデザインでお客様をお出迎え。置くだけで印象的な空間演出が可能です。</div>
+          <div class="feature-card-text">ブランドロゴやオリジナルデザインでお客様をお出迎え。敷くだけで印象的な空間演出が可能です（接着材、両面テープ等で固定してください）。</div>
         </div>
       </div>
       <div class="feature-card">
