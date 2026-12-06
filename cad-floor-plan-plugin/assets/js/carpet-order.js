@@ -406,7 +406,7 @@
     const o = order;
     $('co-sel-lead').textContent = 'ご注文番号 ' + o.no + '（' + o.material + '・' + o.width + '×' + o.height + 'mm・' + o.region + '）'
       + (o.ship_date ? '\n出荷予定日：' + o.ship_date + 'ごろ（時期により納期は前後します）'
-        : (o.lead_time ? '\n納期（出荷日）：お支払い確定後、' + o.lead_time + 'で発送します（時期により納期は前後します）。' : ''));
+        : (o.lead_time ? '\n制作納期（出荷日）：お支払い確定後、' + o.lead_time + 'で発送します（時期により納期は前後します）。' : ''));
     const msg = $('co-sel-msg');
     msg.hidden = !o.message;
     msg.textContent = o.message || '';
