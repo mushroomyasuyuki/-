@@ -272,6 +272,15 @@
 /* 各欄のタイトルは中央そろえ（価格の面積・カードの見出し・制作納期・製作上のご注意・施工について） */
 #cfp-co #co-price .co-tier-area,#cfp-co .co-card-b h3,#cfp-co .co-lead-time b,#cfp-co .co-fold-static .co-fold-h{text-align:center}
 #cfp-co .co-caution>b{display:block;text-align:center;margin-bottom:6px}
+/* ご注文の流れ・色の置き換え（糸の奥まで…／製作上のご注意）・施工についての文も中央そろえ */
+#cfp-co .co-flow li{text-align:center}
+#cfp-co #co-colors .co-card-b p{text-align:center}
+#cfp-co .co-caution ul{list-style:none;padding-left:0;margin-left:0;text-align:center}
+#cfp-co .co-caution li{margin:4px 0}
+#cfp-co #co-install .co-info-lead,#cfp-co #co-install .co-install-note{text-align:center}
+#cfp-co #co-install .co-install-steps{list-style:none;padding-left:0;counter-reset:st;text-align:center}
+#cfp-co #co-install .co-install-steps li{counter-increment:st}
+#cfp-co #co-install .co-install-steps li::before{content:counter(st);display:block;font-family:var(--serif);font-size:24px;line-height:1.2;color:var(--blue);margin-bottom:4px}
 #cfp-co .co-tier.is-best dt,#cfp-co .co-tier.is-best dd small,#cfp-co .co-tier.is-best dd span{color:rgba(255,255,255,.7)}
 #cfp-co .co-tier.is-best dd{color:#fff}
 #cfp-co .co-tier-badge{position:absolute;top:-12px;right:20px;background:var(--yellow);color:var(--ink);font-size:12px;font-weight:700;padding:3px 12px;border-radius:999px}
@@ -473,7 +482,7 @@ html.cfp-co-modal-open{overflow:hidden}
   #cfp-co .co-points li{display:grid;grid-template-columns:46px 1fr;gap:2px 14px;align-items:center;text-align:left}
   #cfp-co .co-pt-ic{grid-row:span 2;margin:0;align-self:start}
   #cfp-co .co-flow{grid-template-columns:1fr}
-  #cfp-co .co-flow li{display:grid;grid-template-columns:40px 1fr;align-items:baseline;padding:16px 18px}
+  #cfp-co .co-flow li{padding:16px 18px}
   #cfp-co .co-flow b{margin:0}
   #cfp-co .co-flow li>span{grid-column:2}
   #cfp-co .co-info{padding-top:72px}
