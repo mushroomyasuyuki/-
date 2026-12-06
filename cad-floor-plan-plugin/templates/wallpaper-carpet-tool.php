@@ -161,7 +161,7 @@
     <details class="cfp-fold">
       <summary class="cfp-fold-summary"><h2 class="section-title-dark">タイルカーペットの簡単・丁寧な施工方法（真割とウラ面ナンバー）</h2></summary>
       <div class="cfp-fold-body">
-    <p class="section-lead-text">「ONE m² FLOOR ME」のカーペットは裏面に特殊な重い塩ビ樹脂バッキングを採用しているため、<strong>置くだけでもずれにくい設計</strong>になっています。さらに、<strong>ウラ面ナンバー（矢印・番号）</strong>が記載されており、パイルの向きや敷く順番に迷わず、初心者でも非常に<strong>施工しやすい</strong>仕様です。ここでは、美しく仕上がるプロの割り付け方<strong>「真割（しんわり）」</strong>の手順をご紹介します。</p>
+    <p class="section-lead-text">「ONE m² FLOOR ME」のカーペットは裏面に特殊な重い塩ビ樹脂バッキングを採用しているため、<strong>ずれにくい設計</strong>になっています。段差によるつまずき防止のため、端には見切り材をつけてください。さらに、<strong>ウラ面ナンバー（矢印・番号）</strong>が記載されており、パイルの向きや敷く順番に迷わず、初心者でも非常に<strong>施工しやすい</strong>仕様です。ここでは、美しく仕上がるプロの割り付け方<strong>「真割（しんわり）」</strong>の手順をご紹介します。</p>
     
     <div class="diagram-box" style="margin:20px 0; background:#09090b; padding:15px; border-radius:6px; border:1px solid #27272a;">
       <div style="font-size:14px; font-weight:700; color:#f39c12; margin-bottom:10px; text-align:center;">💡 プロのきれいに仕上がる貼り方：中心から始める「真割（しんわり）」の図解</div>
