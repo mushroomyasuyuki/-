@@ -60,7 +60,7 @@
         <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="オフィス・イベントスペース" class="feature-card-img" loading="lazy">
         <div class="feature-card-body">
           <div class="feature-card-title">🏢 オフィス・展示会イベント</div>
-          <div class="feature-card-text">導線サインやイベントPOPとしても大活躍。高い耐摩耗性能で人が多く行き交う場所でも安心。</div>
+          <div class="feature-card-text">導線サインやイベントPOPとしても大活躍。重歩行仕様で人が多く行き交う場所でも安心。</div>
         </div>
       </div>
       <div class="feature-card">
@@ -108,7 +108,7 @@
         <div class="spec-card-header">製品スペック・構造</div>
         <ul class="spec-list">
           <li><strong>タイルサイズ:</strong> 500mm × 500mm（1枚あたり）</li>
-          <li><strong>表地パイル:</strong> 原着ナイロン 100%（耐摩耗性・発色性に優れた高品質素材）</li>
+          <li><strong>表地パイル:</strong> 原着ナイロン 100%（重歩行仕様・発色性に優れた高品質素材）</li>
           <li><strong>バッキング（裏地）:</strong> ガラス繊維 ＋ 塩ビ樹脂（高い寸法安定性・滑り止め効果）</li>
           <li><strong>パイル形状:</strong> カットパイル（全厚 約9.0mm）／ループパイル（全厚 約7.0mm）</li>
           <li><strong>性能:</strong> 防炎物品認定品・制電性能あり</li>
@@ -119,7 +119,7 @@
           <div class="spec-badge-caption">防炎・制電、両方の基準を満たした素材を使用しています。</div>
         </div>
       </div>
-      <div class="spec-card"><div class="spec-card-header">メンテナンス・使用環境</div><ul class="spec-list"><li><strong>日常のお手入れ:</strong> 掃除機によるホコリ・吸塵清掃</li><li><strong>部分洗い対応:</strong> 汚れたタイルだけを外し、中性洗剤でクリーニング・日陰干しが可能</li><li><strong>推奨用途:</strong> 店舗エントランス、展示会POP、オフィスフロア、商業施設の誘導サイン</li><li><strong>耐久性能:</strong> 土足歩行・重歩行エリアに対応する高い耐摩耗構造</li></ul></div>
+      <div class="spec-card"><div class="spec-card-header">メンテナンス・使用環境</div><ul class="spec-list"><li><strong>日常のお手入れ:</strong> 掃除機によるホコリ・吸塵清掃</li><li><strong>部分洗い対応:</strong> 汚れたタイルだけを外し、中性洗剤でクリーニング・日陰干しが可能</li><li><strong>推奨用途:</strong> 店舗エントランス、展示会POP、オフィスフロア、商業施設の誘導サイン</li><li><strong>耐久性能:</strong> 土足歩行・重歩行エリアに対応する重歩行仕様の構造</li></ul></div>
     </div>
     <div class="pile-compare-container">
       <div class="compare-title">カットパイル ＆ ループパイルの構造比較</div>
@@ -144,7 +144,7 @@
           <li><strong>防炎性能:</strong> 防炎物品としての基準に対応（認定番号は納品書・認定書に記載）</li>
           <li><strong>制電性能:</strong> 帯電防止仕様（静電気の発生を抑制する加工）</li>
           <li><strong>防汚加工:</strong> 汚れが染み込みにくいコーティング仕上げ</li>
-          <li><strong>耐摩耗性能:</strong> 商業施設の重歩行エリアにも対応する高耐久構造</li>
+          <li><strong>重歩行仕様:</strong> 商業施設の重歩行エリアにも対応する高耐久構造</li>
         </ul>
       </div>
       <div class="spec-card">
