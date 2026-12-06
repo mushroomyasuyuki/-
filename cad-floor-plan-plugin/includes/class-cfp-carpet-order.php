@@ -1704,6 +1704,8 @@ class CFP_Carpet_Order {
 
     private static function mail_customer($o, $subject, $body, $files = []) {
         $sign = "\n\n--------------------------------------------------\n" . get_bloginfo('name') . "\n" . home_url('/') . "\nこのメールにご返信いただくと、担当者に届きます。";
+        // お客様へは、標準色の色名を「標準色-01」と書く（注文ページの表示と同じ）
+        $body = preg_replace('/基本-(\d+)/u', '標準色-$1', $body);
         return self::send_mail('お客様', $o['email'], $subject, $body . $sign, self::headers(self::admin_email()), array_filter($files, 'is_readable'));
     }
 
