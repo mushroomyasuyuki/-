@@ -111,12 +111,12 @@
           <li><strong>表地パイル:</strong> 原着ナイロン 100%（耐摩耗性・発色性に優れた高品質素材）</li>
           <li><strong>バッキング（裏地）:</strong> ガラス繊維 ＋ 塩ビ樹脂（高い寸法安定性・滑り止め効果）</li>
           <li><strong>パイル形状:</strong> カットパイル（全厚 約9.0mm）／ループパイル（全厚 約7.0mm）</li>
-          <li><strong>加工規格:</strong> 防炎物品認定／防汚加工／制電仕様</li>
+          <li><strong>性能:</strong> 防炎物品認定品・制電性能あり</li>
         </ul>
         <div class="spec-badge-row">
-          <img src="{{CFP_BADGE_SEIDEN}}" alt="制電マーク" class="spec-badge-icon">
           <img src="{{CFP_BADGE_BOUEN}}" alt="防炎マーク" class="spec-badge-icon">
-          <div class="spec-badge-caption">制電・防炎、両方の認定基準を満たした素材を使用しています。</div>
+          <img src="{{CFP_BADGE_SEIDEN}}" alt="制電マーク" class="spec-badge-icon">
+          <div class="spec-badge-caption">防炎・制電、両方の基準を満たした素材を使用しています。</div>
         </div>
       </div>
       <div class="spec-card"><div class="spec-card-header">メンテナンス・使用環境</div><ul class="spec-list"><li><strong>日常のお手入れ:</strong> 掃除機によるホコリ・吸塵清掃</li><li><strong>部分洗い対応:</strong> 汚れたタイルだけを外し、中性洗剤でクリーニング・日陰干しが可能</li><li><strong>推奨用途:</strong> 店舗エントランス、展示会POP、オフィスフロア、商業施設の誘導サイン</li><li><strong>耐久性能:</strong> 土足歩行・重歩行エリアに対応する高い耐摩耗構造</li></ul></div>
