@@ -394,7 +394,7 @@
         address: $('co-address').value, memo: $('co-memo').value, receipt: $('co-receipt').checked ? '1' : '',
         copyright_ok: '1', quality_ok: '1', page_url: cfg.page_url, image: imgFile, ...(isSrc ? { source: f } : {})
       }, (r) => status(st, 'info', '送信しています… ' + Math.round(r * 100) + '%'));
-      status(st, 'ok', 'ご注文を受け付けました（ご注文番号：' + res.no + '）。\n確認のメールをお送りしました。担当者が色の変換プレビューを作成し、あらためてメールでお送りします。');
+      status(st, 'ok', '納期確認・プレビューのご依頼を受け付けました（受付番号：' + res.no + '）。\n確認のメールをお送りしました。担当者が制作納期を確認し、仕上がりイメージを作成して、あらためてメールでお送りします。');
       btn.textContent = '受け付けました';
     } catch (e) {
       status(st, 'err', ''+ e.message);
