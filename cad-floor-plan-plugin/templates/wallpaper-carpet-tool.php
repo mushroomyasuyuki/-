@@ -110,7 +110,7 @@
           <li><strong>タイルサイズ:</strong> 500mm × 500mm（1枚あたり）</li>
           <li><strong>表地パイル:</strong> 原着ナイロン 100%（重歩行仕様・発色性に優れた高品質素材）</li>
           <li><strong>バッキング（裏地）:</strong> ガラス繊維 ＋ 塩ビ樹脂（高い寸法安定性・滑り止め効果）</li>
-          <li><strong>パイル形状:</strong> カットパイル（全厚 約9.0mm）／ループパイル（全厚 約7.0mm）</li>
+          <li><strong>パイル形状:</strong> カットパイル（全厚 約9.5mm）／ループパイル（全厚 約7.0mm）</li>
           <li><strong>性能:</strong> 防炎物品認定品・制電性能あり</li>
         </ul>
         <div class="spec-badge-row">
