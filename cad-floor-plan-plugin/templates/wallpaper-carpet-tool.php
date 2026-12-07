@@ -129,6 +129,40 @@
         <div class="pile-card loop-pile"><div class="pile-badge loop-badge">高耐久・標準仕様</div><div class="pile-card-title-text">ループパイル（Loop Pile）</div><figure class="pile-photo"><img src="{{CFP_PHOTO_LOOP}}" alt="ループパイルのカーペット（実物の写真）" loading="lazy"></figure><div class="diagram-box"><svg viewBox="0 0 300 120" class="pile-svg"><rect x="10" y="90" width="280" height="20" fill="#3f3f46" rx="3"></rect><text x="150" y="104" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">バッキング（基布・裏地）</text><path d="M20 90C20 28 34 28 34 90M52 90C52 28 66 28 66 90M84 90C84 28 98 28 98 90M116 90C116 28 130 28 130 90M148 90C148 28 162 28 162 90M180 90C180 28 194 28 194 90M212 90C212 28 226 28 226 90M244 90C244 28 258 28 258 90" stroke="#3b82f6" stroke-width="5" fill="none" stroke-linecap="round"></path><path d="M36 90C36 28 50 28 50 90M68 90C68 28 82 28 82 90M100 90C100 28 114 28 114 90M132 90C132 28 146 28 146 90M164 90C164 28 178 28 178 90M196 90C196 28 210 28 210 90M228 90C228 28 242 28 242 90M260 90C260 28 274 28 274 90" stroke="#60a5fa" stroke-width="5" fill="none" stroke-linecap="round"></path><text x="150" y="20" fill="#60a5fa" font-size="11" text-anchor="middle" font-weight="bold">🔄 連続したループ構造</text></svg></div><ul class="pile-features"><li><strong>表面:</strong> 糸が輪になって連なった面</li><li><strong>特徴:</strong> 復元力が高く、へたりにくい。擦り切れにも強い</li><li><strong>主な用途:</strong> 商業施設・オフィス・共用通路・学校・公共施設など<br><span style="font-size:12px;color:#a1a1aa;">弾力性・耐久性に優れ、歩行量の多い場所や機能性・実用性を重視する空間に適しています。</span></li><li><strong>厚さ:</strong> 全厚 約7.0mm</li></ul><div class="pile-sample"><button type="button" id="cc-sample-loop" class="btn-chip-action pile-sample-btn">📦 無料サンプル請求（ループパイル）</button></div></div>
       </div>
     </div>
+
+<style>
+.cfp-smodal{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px}
+.cfp-smodal[hidden]{display:none}
+.cfp-smodal-bg{position:absolute;inset:0;background:rgba(0,0,0,.65)}
+.cfp-smodal-box{position:relative;width:min(520px,100%);max-height:calc(100vh - 32px);overflow-y:auto;background:#18181b;border:1px solid #3f3f46;border-radius:16px;padding:26px 24px 20px;color:#e4e4e7;box-shadow:0 30px 70px -20px rgba(0,0,0,.8)}
+.cfp-smodal-box h3{margin:0 0 6px!important;font-size:20px!important;color:#fff!important}
+.cfp-smodal-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:#27272a;color:#fff;font-size:20px;cursor:pointer}
+.cfp-smodal-box label{display:block;font-size:12.5px;font-weight:700;margin:12px 0 4px;color:#e4e4e7}
+.cfp-smodal-box label b{display:inline-block;margin-left:6px;padding:0 5px;border-radius:4px;background:#dc2626;color:#fff;font-size:10.5px}
+.cfp-smodal-box input,.cfp-smodal-box select,.cfp-smodal-box textarea{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:8px;border:1px solid #3f3f46;background:#09090b;color:#fff;font-size:14px}
+.cfp-smodal-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.cfp-smodal-st{margin-top:10px;font-size:13px;line-height:1.7;white-space:pre-line}
+.cfp-smodal-st.ok{color:#34d399}.cfp-smodal-st.err{color:#f87171}.cfp-smodal-st.info{color:#a1a1aa}
+</style>
+<div class="cfp-smodal" id="cc-sample-modal" hidden>
+  <div class="cfp-smodal-bg" data-sclose></div>
+  <form class="cfp-smodal-box" id="cc-sample-form" role="dialog" aria-modal="true" aria-labelledby="cc-sample-h" novalidate>
+    <button type="button" class="cfp-smodal-x" data-sclose aria-label="閉じる">×</button>
+    <h3 id="cc-sample-h">📦 無料サンプル請求</h3>
+    <div style="font-size:12.5px;color:#a1a1aa">ご希望のサンプルとお届け先を入れて送信してください。担当者より発送いたします。</div>
+    <label for="cc-s-kind">ご希望のサンプル<b>必須</b></label><select id="cc-s-kind"><option value="cut">カットパイル</option><option value="loop">ループパイル</option><option value="both">カットパイル・ループパイルの両方</option></select>
+    <label for="cc-s-name">お名前<b>必須</b></label><input type="text" id="cc-s-name" autocomplete="name" maxlength="100">
+    <label for="cc-s-company">法人名・屋号</label><input type="text" id="cc-s-company" autocomplete="organization" maxlength="100">
+    <label for="cc-s-address">お届け先ご住所<b>必須</b></label><input type="text" id="cc-s-address" autocomplete="street-address" maxlength="200" placeholder="〒000-0000 都道府県 市区町村 番地">
+    <label for="cc-s-tel">電話番号<b>必須</b></label><input type="tel" id="cc-s-tel" autocomplete="tel" maxlength="40">
+    <label for="cc-s-email">メールアドレス<b>必須</b></label><input type="email" id="cc-s-email" autocomplete="email" maxlength="200">
+    <label for="cc-s-memo">ご要望</label><textarea id="cc-s-memo" rows="3" maxlength="1000" placeholder="使う場所・ご検討中の広さなど"></textarea>
+    <div class="cfp-smodal-hp" aria-hidden="true"><input type="text" id="cc-s-web" tabindex="-1" autocomplete="off"></div>
+    <button type="submit" class="btn-submit" id="cc-s-send" style="margin-top:16px">サンプルを請求する</button>
+    <div class="cfp-smodal-st" id="cc-s-status" role="status" aria-live="polite"></div>
+    <div style="font-size:12px;color:#a1a1aa;margin-top:6px">※サンプルの発送には数日いただく場合があります。</div>
+  </form>
+</div>
     <div class="compare-box" style="margin-top:20px; margin-bottom:0;"><div class="compare-title">カットパイルとループパイルの価格表（ボリュームディスカウント適用・すべて税別価格）</div><div class="table-scroll"><table class="compare-table"><thead><tr><th>適用ロット（面積）</th><th>カットパイル ㎡単価</th><th>ループパイル ㎡単価</th></tr></thead><tbody><tr><td>0.25〜0.75m²</td><td>¥18,400 / m²（税込¥20,240）</td><td>¥17,500 / m²（税込¥19,250）</td></tr><tr><td>1〜9.75m²</td><td>¥16,300 / m²（税込¥17,930）</td><td>¥15,500 / m²（税込¥17,050）</td></tr><tr><td>10〜49.75m²</td><td>¥14,000 / m²（税込¥15,400）</td><td>¥13,300 / m²（税込¥14,630）</td></tr></tbody></table></div><div style="font-size:12px;color:#a1a1aa;margin-top:8px;">※上記は税別価格です。消費税10%を加算した金額（税込）を併記しています。</div></div>
       </div>
     </details>
@@ -4236,20 +4270,53 @@
     window.location.href = 'mailto:' + recipient + '?subject=' + subject + '&body=' + body;
   }
 
+  // 無料サンプル請求：メールソフトではなく、ページの上に入力ウィンドウを開いて送る（注文ページと同じ受付）
   function sendSampleRequestMail(pileTypeName) {
-    const name = $('cc-name') ? $('cc-name').value.trim() : '';
-    const address = $('cc-address') ? $('cc-address').value.trim() : '';
-    const recipient = 'mushroomyasu@gmail.com';
-    const subject = encodeURIComponent('【無料サンプル請求】' + pileTypeName + ' サンプルご希望');
-    const body = encodeURIComponent([
-      pileTypeName + ' の無料サンプルを希望します。','',
-      '■ お名前：' + (name || '（ご記入ください）'),
-      '■ お届け先ご住所：' + (address || '（ご記入ください）'),
-      '■ 電話番号：（ご記入ください）','',
-      '--------------------------------------------------',
-      '※サンプルの発送には数日お時間をいただく場合がございます。'
-    ].join('\n'));
-    window.location.href = 'mailto:' + recipient + '?subject=' + subject + '&body=' + body;
+    const m = $('cc-sample-modal'), form = $('cc-sample-form');
+    if (!m || !form) return;
+    if ($('cc-s-kind')) $('cc-s-kind').value = /ループ/.test(pileTypeName) ? 'loop' : 'cut';
+    // 注文欄に入っているお名前・ご住所・電話・メールを最初から入れておく
+    [['cc-name', 'cc-s-name'], ['cc-address', 'cc-s-address'], ['cc-tel', 'cc-s-tel'], ['cc-email', 'cc-s-email'], ['cc-company', 'cc-s-company']].forEach(([from, to]) => {
+      if ($(from) && $(to) && !$(to).value) $(to).value = $(from).value.trim();
+    });
+    const st = $('cc-s-status');
+    st.textContent = ''; st.className = 'cfp-smodal-st';
+    m.hidden = false;
+    setTimeout(() => { const n = $('cc-s-name'); if (n) n.focus(); }, 30);
+    if (form.dataset.bound) return;
+    form.dataset.bound = '1';
+    let sending = false;
+    const close = () => { if (!sending) m.hidden = true; };
+    m.querySelectorAll('[data-sclose]').forEach((x) => { x.onclick = close; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !m.hidden) close(); });
+    const say = (t, msg) => { st.textContent = msg; st.className = 'cfp-smodal-st ' + t; };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const v = (id) => ($(id) ? $(id).value.trim() : '');
+      for (const [id, label] of [['cc-s-name', 'お名前'], ['cc-s-address', 'お届け先ご住所'], ['cc-s-tel', '電話番号']]) {
+        if (!v(id)) { say('err', label + 'を入力してください。'); $(id).focus(); return; }
+      }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('cc-s-email'))) { say('err', 'メールアドレスを確認してください。'); $('cc-s-email').focus(); return; }
+      const cfg = window.cfpSampleConfig || {};
+      if (!cfg.ajax_url) { say('err', '送信の準備ができていません。ページを読み込み直してください。'); return; }
+      const fd = new FormData();
+      fd.append('action', 'cfp_co_sample'); fd.append('nonce', cfg.nonce || '');
+      [['kind', 'cc-s-kind'], ['name', 'cc-s-name'], ['company', 'cc-s-company'], ['address', 'cc-s-address'], ['tel', 'cc-s-tel'], ['email', 'cc-s-email'], ['memo', 'cc-s-memo'], ['website', 'cc-s-web']].forEach(([k, id]) => fd.append(k, v(id)));
+      const btn = $('cc-s-send');
+      btn.disabled = true; sending = true;
+      say('info', '送信しています…');
+      try {
+        const r = await fetch(cfg.ajax_url, { method: 'POST', body: fd, credentials: 'same-origin' });
+        let j = null; try { j = await r.json(); } catch (x) { j = null; }
+        if (!j) throw new Error('サーバーの応答を読み取れませんでした（HTTP ' + r.status + '）。');
+        if (!j.success) throw new Error((j.data && j.data.message) || '送信できませんでした。');
+        say('ok', 'サンプルのご請求を受け付けました。確認のメールをお送りしました。担当者より発送いたします。');
+        $('cc-s-memo').value = '';
+      } catch (err) {
+        say('err', '❌ ' + err.message);
+      }
+      btn.disabled = false; sending = false;
+    });
   }
 
   function initApp() {

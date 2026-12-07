@@ -3,7 +3,7 @@
  * Plugin Name: 壁紙・カーペットシミュレーション（CAD対応）
  * Plugin URI: https://github.com/mushroomyasuyuki/-
  * Description: 壁紙・カーペットのデザイン減色・見積もり・お部屋パースのシミュレーションに、DXF / ベクターPDF / JSON / PNG・JPEG の間取り読み込み（CAD 3D表示）と、注文メール送信（Design Order Mailer 同梱）を組み合わせたプラグイン。有効化すると「壁紙・カーペットシミュレーション」固定ページを自動作成し、無効化すると削除します。
- * Version: 3.1.81
+ * Version: 3.1.82
  * Author: mushroomyasuyuki
  * License: MIT
  * Text Domain: cad-floor-plan
@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('CFP_VERSION', '3.1.81');
+define('CFP_VERSION', '3.1.82');
 define('CFP_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('CFP_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('CFP_PAGE_TITLE', '壁紙・カーペットシミュレーション');
@@ -279,6 +279,8 @@ final class CAD_Floor_Plan_Plugin {
         wp_enqueue_script('domailer-frontend');
         // 入稿データの PSD・AI を画像にする部品
         wp_enqueue_script('cfp-design-file', CFP_PLUGIN_URL . 'assets/js/design-file.js', [], CFP_VERSION, true);
+        // 無料サンプル請求（別ウィンドウ）の送り先：注文ページと同じ受付（cfp_co_sample）
+        wp_localize_script('cfp-design-file', 'cfpSampleConfig', ['ajax_url' => admin_url('admin-ajax.php'), 'nonce' => wp_create_nonce('cfp_co')]);
         // 作業の途中保存・再開
         wp_enqueue_script('cfp-resume', CFP_PLUGIN_URL . 'assets/js/resume.js', ['cfp-main'], CFP_VERSION, true);
         wp_localize_script('cfp-resume', 'cfpResumeConfig', CFP_Resume::client_config());
