@@ -394,7 +394,7 @@
         address: $('co-address').value, memo: $('co-memo').value, receipt: $('co-receipt').checked ? '1' : '',
         copyright_ok: '1', quality_ok: '1', page_url: cfg.page_url, image: imgFile, ...(isSrc ? { source: f } : {})
       }, (r) => status(st, 'info', '送信しています… ' + Math.round(r * 100) + '%'));
-      status(st, 'ok', '納期確認・プレビューのご依頼を受け付けました（受付番号：' + res.no + '）。\n確認のメールをお送りしました。担当者が制作納期を確認し、仕上がりイメージを作成して、あらためてメールでお送りします。');
+      status(st, 'ok', '概算納期確認・印刷イメージのご依頼を受け付けました（受付番号：' + res.no + '）。\n確認のメールをお送りしました。担当者が概算の制作納期を確認し、印刷イメージを作成して、あらためてメールでお送りします。');
       btn.textContent = '受け付けました';
     } catch (e) {
       status(st, 'err', ''+ e.message);

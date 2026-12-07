@@ -1759,19 +1759,19 @@ class CFP_Carpet_Order {
 
     private static function mail_received($o) {
         $p = self::price($o['material'], $o['width'], $o['height'], $o['region'], []);
-        $body = $o['name'] . " 様\n\n納期確認とプレビューのご依頼を受け付けました。ありがとうございます。\n\n担当者が工場に制作納期を確認し、いただいたデザインをカーペットの印刷色に置き換えた仕上がりイメージ（数案）を作成して、あらためてメールでお送りします。制作納期と仕上がりイメージをご確認のうえ、ご希望の案を選んでお支払いいただくと、正式なご注文になります（この時点ではお支払いは発生しません）。\n\n"
+        $body = $o['name'] . " 様\n\n概算納期の確認と印刷イメージのご依頼を受け付けました。ありがとうございます。\n\n担当者が概算の制作納期を確認し、いただいたデザインをカーペットの印刷色に置き換えた印刷イメージ（数案）を作成して、あらためてメールでお送りします。印刷イメージをご確認のうえ、ご希望の案を選んでお支払いいただくと、正式なご注文になります（この時点ではお支払いは発生しません）。\n正確な制作納期（出荷日）は、正式発注後お伝えします。\n\n"
             . self::spec_lines($o)
             . "\n\n概算（オプションカラーを使わない場合）：" . number_format($p['total']) . "円（税込・送料込み）\n※有料のオプションカラーを使う案では、1色につき" . number_format(self::PRICE_PER_COLOR) . "円（税別）が加わります。パレットにない特注カラーは1色" . number_format(self::PRICE_CUSTOM_COLOR) . "円（税別）です。\n\n" . self::customer_lines($o);
-        return self::mail_customer($o, '【納期確認 ' . self::no($o) . '】納期確認・プレビューのご依頼を受け付けました', $body);
+        return self::mail_customer($o, '【概算納期確認 ' . self::no($o) . '】概算納期確認・印刷イメージのご依頼を受け付けました', $body);
     }
 
     private static function mail_admin_new($o) {
-        $body = "新ページから、カーペットの納期確認・プレビューのご依頼がありました。\n\n" . self::spec_lines($o)
+        $body = "新ページから、カーペットの概算納期確認・印刷イメージのご依頼がありました。\n\n" . self::spec_lines($o)
             . (self::has_source($o) ? "\n入稿データ：" . $o['original_name'] . '（' . size_format((int) $o['source_size']) . '・お客様のファイルそのまま）' . "\n" . add_query_arg('dl', 1, self::file_url($o, 'source', false)) . "\n（管理者としてログインした状態で開いてください。特許ページでは、入稿データから作った画像で変換します）" : '')
             . "\n\n" . self::customer_lines($o)
             . "\n\n▼ 特許ページで色を変換して、お客様へプレビューを送る：\n" . self::admin_convert_url($o)
             . "\n（管理者としてログインした状態で開いてください）";
-        return self::mail_admin($o, '【カーペット注文 ' . self::no($o) . '】新しい納期確認・プレビュー依頼（プレビューを作成してください）', $body);
+        return self::mail_admin($o, '【カーペット注文 ' . self::no($o) . '】新しい概算納期確認・印刷イメージ依頼（プレビューを作成してください）', $body);
     }
 
     /** 工場へ：inquiry＝発注時の納期確認（元画像を添付）、order＝決済後の正式発注（選んだ案の画像を添付）。 */
