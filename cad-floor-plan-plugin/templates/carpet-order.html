@@ -648,14 +648,14 @@ html.cfp-co-modal-open{overflow:hidden}
         <figure class="co-pile-photo"><img src="{{CFP_PHOTO_CUT}}" alt="カットパイルのカーペット（実物の写真）" loading="lazy"></figure>
         <svg viewBox="0 0 300 120" class="co-pile-svg" role="img" aria-label="カットパイルの断面：糸の先端を平らに切りそろえた構造"><rect x="10" y="90" width="280" height="20" fill="#082A49" rx="3"/><text x="150" y="104" fill="#fff" font-size="11" text-anchor="middle">バッキング（裏地）</text><path d="M22 90V31M38 90V31M54 90V31M70 90V31M86 90V31M102 90V31M118 90V31M134 90V31M150 90V31M166 90V31M182 90V31M198 90V31M214 90V31M230 90V31M246 90V31M262 90V31M278 90V31" stroke="#FABE00" stroke-width="6"/><path d="M30 90V31M46 90V31M62 90V31M78 90V31M94 90V31M110 90V31M126 90V31M142 90V31M158 90V31M174 90V31M190 90V31M206 90V31M222 90V31M238 90V31M254 90V31M270 90V31" stroke="#E8A800" stroke-width="6"/><line x1="20" y1="30" x2="280" y2="30" stroke="#C8161E" stroke-dasharray="4" stroke-width="2"/><text x="150" y="20" fill="#C8161E" font-size="11" text-anchor="middle">先端を切りそろえた平らな表面</text></svg>
         <dl><dt>表面</dt><dd>糸の先端を切りそろえた、平らな面</dd><dt>特徴</dt><dd>発色が鮮やか。やわらかく上質な踏み心地</dd><dt>主な用途</dt><dd>店舗全般・ホテル・ショールーム・応接室・役員室など<span class="co-use-note">柔らかな踏み心地と上質な質感が特長で、高級感や快適性を求める空間の演出に適しています。</span></dd><dt>厚さ</dt><dd>全厚 約9.5mm</dd></dl>
-        <a class="co-link" href="{{CFP_SAMPLE_CUT}}">カットパイルの無料サンプルを請求する</a>
+        <a class="co-link co-sample-open" href="#co-sample-modal" data-sample="cut">カットパイルの無料サンプルを請求する</a>
       </div>
       <div class="co-pile">
         <h3>ループパイル <span>丈夫な標準仕様</span></h3>
         <figure class="co-pile-photo"><img src="{{CFP_PHOTO_LOOP}}" alt="ループパイルのカーペット（実物の写真）" loading="lazy"></figure>
         <svg viewBox="0 0 300 120" class="co-pile-svg" role="img" aria-label="ループパイルの断面：糸が輪になって連なる構造"><rect x="10" y="90" width="280" height="20" fill="#082A49" rx="3"/><text x="150" y="104" fill="#fff" font-size="11" text-anchor="middle">バッキング（裏地）</text><path d="M20 90C20 28 34 28 34 90M52 90C52 28 66 28 66 90M84 90C84 28 98 28 98 90M116 90C116 28 130 28 130 90M148 90C148 28 162 28 162 90M180 90C180 28 194 28 194 90M212 90C212 28 226 28 226 90M244 90C244 28 258 28 258 90" stroke="#005EAD" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M36 90C36 28 50 28 50 90M68 90C68 28 82 28 82 90M100 90C100 28 114 28 114 90M132 90C132 28 146 28 146 90M164 90C164 28 178 28 178 90M196 90C196 28 210 28 210 90M228 90C228 28 242 28 242 90M260 90C260 28 274 28 274 90" stroke="#2A7FD0" stroke-width="5" fill="none" stroke-linecap="round"/><text x="150" y="20" fill="#005EAD" font-size="11" text-anchor="middle">糸が輪になって連なる構造</text></svg>
         <dl><dt>表面</dt><dd>糸が輪になって連なった面</dd><dt>特徴</dt><dd>復元力が高く、へたりにくい。擦り切れにも強い</dd><dt>主な用途</dt><dd>商業施設・オフィス・共用通路・学校・公共施設など<span class="co-use-note">弾力性・耐久性に優れ、歩行量の多い場所や機能性・実用性を重視する空間に適しています。</span></dd><dt>厚さ</dt><dd>全厚 約7.0mm</dd></dl>
-        <a class="co-link" href="{{CFP_SAMPLE_LOOP}}">ループパイルの無料サンプルを請求する</a>
+        <a class="co-link co-sample-open" href="#co-sample-modal" data-sample="loop">ループパイルの無料サンプルを請求する</a>
       </div>
     </div>
     <div class="co-two co-spec-lists">
@@ -869,6 +869,27 @@ html.cfp-co-modal-open{overflow:hidden}
 <div id="co-bad-view" class="co-bad" hidden>
   <h1>このリンクは開けません</h1>
   <p>メールのリンクが途中で切れているか、古いリンクの可能性があります。お手数ですが、届いたメールにそのままご返信ください。</p>
+</div>
+
+<div class="co-modal" id="co-sample-modal" hidden>
+  <div class="co-modal-bg" data-sclose></div>
+  <form class="co-pay co-sample" id="co-sample-form" role="dialog" aria-modal="true" aria-labelledby="co-sample-h" novalidate>
+    <button type="button" class="co-modal-x" data-sclose aria-label="閉じる">×</button>
+    <p class="co-pay-brand">FREE SAMPLE</p>
+    <h2 id="co-sample-h">無料サンプル請求</h2>
+    <p class="co-note" style="margin:0 0 14px">ご希望のサンプルとお届け先を入れて送信してください。担当者より発送いたします。</p>
+    <div class="co-field"><label for="co-s-kind">ご希望のサンプル<span class="co-req">必須</span></label><select id="co-s-kind"><option value="cut">カットパイル</option><option value="loop">ループパイル</option><option value="both">カットパイル・ループパイルの両方</option></select></div>
+    <div class="co-field"><label for="co-s-name">お名前<span class="co-req">必須</span></label><input type="text" id="co-s-name" autocomplete="name" maxlength="100"></div>
+    <div class="co-field"><label for="co-s-company">法人名・屋号</label><input type="text" id="co-s-company" autocomplete="organization" maxlength="100"></div>
+    <div class="co-field"><label for="co-s-address">お届け先ご住所<span class="co-req">必須</span></label><input type="text" id="co-s-address" autocomplete="street-address" maxlength="200" placeholder="〒000-0000 都道府県 市区町村 番地"></div>
+    <div class="co-field"><label for="co-s-tel">電話番号<span class="co-req">必須</span></label><input type="tel" id="co-s-tel" autocomplete="tel" maxlength="40"></div>
+    <div class="co-field"><label for="co-s-email">メールアドレス<span class="co-req">必須</span></label><input type="email" id="co-s-email" autocomplete="email" maxlength="200"></div>
+    <div class="co-field"><label for="co-s-memo">ご要望</label><textarea id="co-s-memo" rows="3" maxlength="1000" placeholder="使う場所・ご検討中の広さなど"></textarea></div>
+    <div class="co-hp" aria-hidden="true"><label for="co-s-web">ウェブサイト</label><input type="text" id="co-s-web" tabindex="-1" autocomplete="off"></div>
+    <button type="submit" class="co-btn" id="co-s-send">サンプルを請求する</button>
+    <div class="co-status" id="co-s-status" role="status" aria-live="polite"></div>
+    <p class="co-note">※サンプルの発送には数日いただく場合があります。</p>
+  </form>
 </div>
 
 <section class="co-info co-contact" id="co-contact">

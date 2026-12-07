@@ -137,7 +137,7 @@ class CFP_Carpet_Order {
         });
         add_action('template_redirect', [$this, 'no_cache']);
         add_shortcode(self::SHORTCODE, [$this, 'render_page']);
-        foreach (['submit', 'select', 'pay', 'pay_finish', 'file', 'factory', 'contact'] as $a) {
+        foreach (['submit', 'select', 'pay', 'pay_finish', 'file', 'factory', 'contact', 'sample'] as $a) {
             add_action('wp_ajax_cfp_co_' . $a, [$this, 'ajax_' . $a]);
             add_action('wp_ajax_nopriv_cfp_co_' . $a, [$this, 'ajax_' . $a]);
         }
@@ -847,6 +847,37 @@ class CFP_Carpet_Order {
             $out .= '<a href="' . esc_attr('mailto:' . $s['company_email']) . '">メール ' . esc_html($s['company_email']) . '</a>';
         }
         return $out !== '' ? '<div class="co-contact-links">' . $out . '</div>' : '';
+    }
+
+    /** 無料サンプル請求（注文ページの別ウィンドウから）：管理者へ内容を送り、お客様へ受付の控えを送る. */
+    public function ajax_sample() {
+        check_ajax_referer('cfp_co', 'nonce');
+        if (self::text('website') !== '') {
+            wp_send_json_success(['ok' => true]);
+        }
+        if (!self::rate_ok('sample', 5)) {
+            self::fail('短い時間に送信が続いたため、受け付けを止めています。しばらくしてからお試しください。', 429);
+        }
+        $kinds = ['cut' => 'カットパイル', 'loop' => 'ループパイル', 'both' => 'カットパイル・ループパイルの両方'];
+        $kind = $kinds[self::text('kind')] ?? $kinds['cut'];
+        $name = mb_substr(self::text('name'), 0, 100);
+        $company = mb_substr(self::text('company'), 0, 100);
+        $address = mb_substr(self::text('address'), 0, 200);
+        $tel = mb_substr(self::text('tel'), 0, 40);
+        $email = sanitize_email(self::text('email'));
+        $memo = mb_substr(self::text('memo', true), 0, 1000);
+        if ($name === '' || $address === '' || $tel === '' || !is_email($email)) {
+            self::fail('お名前・お届け先ご住所・電話番号・メールアドレスを入力してください。');
+        }
+        $info = "ご希望のサンプル：" . $kind . "\nお名前：" . $name . ($company !== '' ? "\n法人名・屋号：" . $company : '')
+            . "\nお届け先ご住所：" . $address . "\n電話：" . $tel . "\nメール：" . $email . ($memo !== '' ? "\n\nご要望：\n" . $memo : '');
+        $ok = self::send_mail('管理者', self::admin_email(), '【無料サンプル請求】' . $kind . '（' . $name . ' 様）', "カーペット注文ページから、無料サンプルのご請求がありました。\nこのメールに返信すると、お客様に届きます。\n\n" . $info, self::headers($email));
+        if (!$ok) {
+            self::fail('送信できませんでした。お手数ですが、メールまたはお電話でご連絡ください。', 500);
+        }
+        $brand = self::settings()['company_name'] !== '' ? self::settings()['company_name'] : get_bloginfo('name');
+        self::send_mail('お客様', $email, '【' . $brand . '】無料サンプルのご請求を受け付けました', $name . " 様\n\n無料サンプルのご請求ありがとうございます。下記の内容で受け付けました。担当者より発送いたします（発送には数日いただく場合があります）。\n\n" . $info . "\n\n--------------------------------------------------\n" . get_bloginfo('name') . "\n" . home_url('/'), self::headers(self::admin_email()));
+        wp_send_json_success(['ok' => true]);
     }
 
     /** お問い合わせ欄から：管理者へ内容を送り、お客様へ受付の控えを送る. */

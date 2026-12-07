@@ -619,8 +619,55 @@
     });
   }
 
+  /* ------------------------------------------------------------ 無料サンプル請求（別ウィンドウ） */
+
+  function initSample() {
+    const m = $('co-sample-modal'), form = $('co-sample-form');
+    if (!m || !form) return;
+    let back = null, sending = false;
+    const open = (kind) => {
+      back = document.activeElement;
+      if (kind && $('co-s-kind')) $('co-s-kind').value = kind;
+      status($('co-s-status'), '', '');
+      m.hidden = false;
+      document.documentElement.classList.add('cfp-co-modal-open');
+      setTimeout(() => { const n = $('co-s-name'); if (n) n.focus(); }, 30);
+    };
+    const close = () => {
+      if (sending || m.hidden) return;
+      m.hidden = true;
+      document.documentElement.classList.remove('cfp-co-modal-open');
+      if (back && back.focus) back.focus();
+    };
+    document.querySelectorAll('#cfp-co .co-sample-open').forEach((a) => {
+      a.addEventListener('click', (e) => { e.preventDefault(); open(a.getAttribute('data-sample')); });
+    });
+    m.querySelectorAll('[data-sclose]').forEach((x) => { x.onclick = close; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const st = $('co-s-status');
+      const v = (id) => ($(id) ? $(id).value.trim() : '');
+      const need = [['co-s-name', 'お名前'], ['co-s-address', 'お届け先ご住所'], ['co-s-tel', '電話番号']];
+      for (const [id, label] of need) { if (!v(id)) { status(st, 'err', label + 'を入力してください。'); $(id).focus(); return; } }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('co-s-email'))) { status(st, 'err', 'メールアドレスを確認してください。'); $('co-s-email').focus(); return; }
+      const btn = $('co-s-send');
+      btn.disabled = true; sending = true;
+      status(st, 'info', '送信しています…');
+      try {
+        await post('cfp_co_sample', { kind: v('co-s-kind'), name: v('co-s-name'), company: v('co-s-company'), address: v('co-s-address'), tel: v('co-s-tel'), email: v('co-s-email'), memo: v('co-s-memo'), website: v('co-s-web') });
+        status(st, 'ok', 'サンプルのご請求を受け付けました。確認のメールをお送りしました。担当者より発送いたします。');
+        ['co-s-name', 'co-s-company', 'co-s-address', 'co-s-tel', 'co-s-email', 'co-s-memo'].forEach((id) => { if ($(id)) $(id).value = ''; });
+      } catch (err) {
+        status(st, 'err', err.message);
+      }
+      btn.disabled = false; sending = false;
+    });
+  }
+
   function start() {
     initContact();
+    initSample();
     if (cfg.mode === 'select') initSelect();
     else if (cfg.mode === 'bad_link') $('co-bad-view').hidden = false;
     else initOrder();
