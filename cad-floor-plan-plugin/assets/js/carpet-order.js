@@ -593,7 +593,34 @@
     renderSelect();
   }
 
+  /* ------------------------------------------------------------ お問い合わせ */
+
+  function initContact() {
+    const form = $('co-contact-form');
+    if (!form) return;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const st = $('co-c-status');
+      const v = (id) => ($(id) ? $(id).value.trim() : '');
+      if (!v('co-c-name')) { status(st, 'err', 'お名前を入力してください。'); $('co-c-name').focus(); return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('co-c-email'))) { status(st, 'err', 'メールアドレスを確認してください。'); $('co-c-email').focus(); return; }
+      if (!v('co-c-body')) { status(st, 'err', 'お問い合わせ内容を入力してください。'); $('co-c-body').focus(); return; }
+      const btn = $('co-c-send');
+      btn.disabled = true;
+      status(st, 'info', '送信しています…');
+      try {
+        await post('cfp_co_contact', { name: v('co-c-name'), company: v('co-c-company'), email: v('co-c-email'), tel: v('co-c-tel'), body: v('co-c-body'), website: v('co-c-web'), page_url: cfg.page_url || location.href });
+        status(st, 'ok', 'お問い合わせを受け付けました。確認のメールをお送りしました。担当者より折り返しご連絡いたします。');
+        form.reset();
+      } catch (err) {
+        status(st, 'err', err.message);
+      }
+      btn.disabled = false;
+    });
+  }
+
   function start() {
+    initContact();
     if (cfg.mode === 'select') initSelect();
     else if (cfg.mode === 'bad_link') $('co-bad-view').hidden = false;
     else initOrder();

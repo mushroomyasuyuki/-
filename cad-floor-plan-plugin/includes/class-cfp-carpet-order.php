@@ -137,7 +137,7 @@ class CFP_Carpet_Order {
         });
         add_action('template_redirect', [$this, 'no_cache']);
         add_shortcode(self::SHORTCODE, [$this, 'render_page']);
-        foreach (['submit', 'select', 'pay', 'pay_finish', 'file', 'factory'] as $a) {
+        foreach (['submit', 'select', 'pay', 'pay_finish', 'file', 'factory', 'contact'] as $a) {
             add_action('wp_ajax_cfp_co_' . $a, [$this, 'ajax_' . $a]);
             add_action('wp_ajax_nopriv_cfp_co_' . $a, [$this, 'ajax_' . $a]);
         }
@@ -577,6 +577,7 @@ class CFP_Carpet_Order {
         $html = str_replace('{{CFP_PALETTE}}', self::palette_html(), $html);
         $html = str_replace('{{CFP_MARQUEE}}', self::marquee_html(), $html);
         $html = str_replace('{{CFP_COMPANY}}', self::company_html(), $html);
+        $html = str_replace('{{CFP_CONTACT_LINKS}}', self::contact_links_html(), $html);
         $html = str_replace('{{CFP_UPLOAD_HELP}}', esc_html(self::upload_help_text()), $html);
         $html = CAD_Floor_Plan_Plugin::instance()->fill_badges($html);
         $html = CAD_Floor_Plan_Plugin::instance()->fill_photos($html);
@@ -833,6 +834,48 @@ class CFP_Carpet_Order {
         self::flush_mail_log($o);
         self::save($o);
         wp_send_json_success(['no' => self::no($o)]);
+    }
+
+    /** お問い合わせ欄のメール・電話のボタン（設定の会社のメール・電話）. */
+    private static function contact_links_html() {
+        $s = self::settings();
+        $out = '';
+        if ($s['company_tel'] !== '') {
+            $out .= '<a href="' . esc_attr('tel:' . preg_replace('/[^\d+]/', '', $s['company_tel'])) . '">電話 ' . esc_html($s['company_tel']) . '</a>';
+        }
+        if (is_email($s['company_email'])) {
+            $out .= '<a href="' . esc_attr('mailto:' . $s['company_email']) . '">メール ' . esc_html($s['company_email']) . '</a>';
+        }
+        return $out !== '' ? '<div class="co-contact-links">' . $out . '</div>' : '';
+    }
+
+    /** お問い合わせ欄から：管理者へ内容を送り、お客様へ受付の控えを送る. */
+    public function ajax_contact() {
+        check_ajax_referer('cfp_co', 'nonce');
+        // ボット避け：見えない欄に何か入っていたら、受け付けたふりをして何もしない
+        if (self::text('website') !== '') {
+            wp_send_json_success(['ok' => true]);
+        }
+        if (!self::rate_ok('contact', 5)) {
+            self::fail('短い時間に送信が続いたため、受け付けを止めています。しばらくしてからお試しください。', 429);
+        }
+        $name = mb_substr(self::text('name'), 0, 100);
+        $company = mb_substr(self::text('company'), 0, 100);
+        $email = sanitize_email(self::text('email'));
+        $tel = mb_substr(self::text('tel'), 0, 40);
+        $body = mb_substr(self::text('body', true), 0, 3000);
+        if ($name === '' || !is_email($email) || $body === '') {
+            self::fail('お名前・メールアドレス・お問い合わせ内容を入力してください。');
+        }
+        $info = "お名前：" . $name . ($company !== '' ? "\n法人名・屋号：" . $company : '') . "\nメール：" . $email . ($tel !== '' ? "\n電話：" . $tel : '')
+            . "\n\nお問い合わせ内容：\n" . $body;
+        $ok = self::send_mail('管理者', self::admin_email(), '【カーペット】お問い合わせ（' . $name . ' 様）', "カーペット注文ページから、お問い合わせがありました。\nこのメールに返信すると、お客様に届きます。\n\n" . $info . "\n\nページ：" . esc_url_raw(self::text('page_url')), self::headers($email));
+        if (!$ok) {
+            self::fail('送信できませんでした。お手数ですが、メールまたはお電話でお問い合わせください。', 500);
+        }
+        $sign = "\n\n--------------------------------------------------\n" . get_bloginfo('name') . "\n" . home_url('/');
+        self::send_mail('お客様', $email, '【' . (self::settings()['company_name'] !== '' ? self::settings()['company_name'] : get_bloginfo('name')) . '】お問い合わせを受け付けました', $name . " 様\n\nお問い合わせありがとうございます。下記の内容で受け付けました。担当者より折り返しご連絡いたします。\n\n" . $info . $sign, self::headers(self::admin_email()));
+        wp_send_json_success(['ok' => true]);
     }
 
     /** お客様が案を選ぶ（std/op3/max）、または どれも不可（ng＋コメント）。 */
