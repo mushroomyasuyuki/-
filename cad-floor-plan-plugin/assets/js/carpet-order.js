@@ -258,7 +258,7 @@
     const hero = document.querySelector('#cfp-co .co-hero');
     const slides = $('co-slides'), thumbs = $('co-thumbs');
     if (hero && slides) {
-      const SLIDE_MS = 6000;
+      const SLIDE_MS = 3000; // 写真が切り替わる間隔（前の倍の速さ）
       const imgs = Array.from(slides.querySelectorAll('img'));
       const btns = thumbs ? Array.from(thumbs.querySelectorAll('button')) : [];
       const mq = (q) => (window.matchMedia ? window.matchMedia(q).matches : false);

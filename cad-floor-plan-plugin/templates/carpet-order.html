@@ -47,7 +47,7 @@
 /* ───── 見出し：画面いっぱいの写真（数秒ごとに入れ替え）＋大きな英語の見出し ───── */
 #cfp-co{--gut:20px;--accent:#C99A00}
 #cfp-co .co-hero{position:relative;overflow:hidden;margin:0 calc(var(--gut) * -1);min-height:min(88vh,760px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:#0B1117;isolation:isolate;padding:120px 24px 130px}
-#cfp-co .co-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity 1.6s ease,transform 8s linear;z-index:-2}
+#cfp-co .co-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity .8s ease,transform 4s linear;z-index:-2}
 #cfp-co .co-slides img.is-on{opacity:1;transform:scale(1)}
 #cfp-co .co-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 62% 55% at 50% 48%,rgba(8,12,17,.30),rgba(8,12,17,0) 72%),linear-gradient(180deg,rgba(8,12,17,.18) 0%,rgba(8,12,17,.12) 45%,rgba(8,12,17,.62) 100%)}
 #cfp-co .co-hero-content,#cfp-co .co-hero-tag,#cfp-co .co-hero-note{text-shadow:0 0 2px #000,0 0 4px #000,0 0 7px #000,2px 3px 6px #000,0 4px 14px rgba(0,0,0,.95),0 8px 30px rgba(0,0,0,.85)}
